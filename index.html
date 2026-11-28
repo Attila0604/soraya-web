@@ -244,6 +244,15 @@
           <p class="c46-streak" id="dailyStreak" hidden></p>
         </div>
 
+        <!-- Jahreshoroskop (persoenlich, Mitglieder; Gaeste sehen die Einladung zum Konto) -->
+        <div class="card glow r7-jahr-karte" id="jahrKarte">
+          <span class="eyebrow">Neu · Persönlich für dich</span>
+          <h3 class="r7-jahr-zahl"><span class="gold" id="jahrKarteJahr">2027</span></h3>
+          <p>Dein Jahreshoroskop – Monat für Monat aus deinem Geburtshoroskop berechnet. Auch als PDF.</p>
+          <button class="btn gold member-only" type="button" onclick="sorayaOeffneJahr()">Mein Jahr öffnen</button>
+          <button class="btn gold guest-only" type="button" onclick="sorayaQuickStartCta()">Kostenlos registrieren</button>
+        </div>
+
         <div class="c4-dashboard-grid c46-dashboard-grid">
           <div class="card c4-moon-card c46-moon-card">
             <div class="card-title">
@@ -336,6 +345,7 @@
           <div class="card-title"><h4>Deutung</h4><span id="analysisSource" class="badge">bereit</span></div>
           <div class="c4-action-row">
             <button class="btn gold" id="analysisOpenButton" onclick="loadAnalysis(false)">Analyse öffnen</button>
+            <button class="text-link" id="analysisPdfButton" onclick="sorayaAnalysePdf()" style="display:none">PDF herunterladen</button>
             <button class="text-link" id="analysisRegenButton" onclick="loadAnalysis(true)" style="display:none">Neu erstellen</button>
           </div>
           <nav class="r5-toc" id="readingToc" aria-label="Inhalt der Deutung" hidden></nav>
@@ -352,6 +362,65 @@
           <div id="aspectSummary" class="c41-aspect-summary"><div class="c41-empty">Aspekte werden mit deinem Chart geladen.</div></div>
         </div>
 
+      </section>
+
+      <!-- JAHRESHOROSKOP -->
+      <section id="jahr" class="section">
+        <div class="page-title">
+          <span class="eyebrow">Jahreshoroskop</span>
+          <h2><span class="gold" id="jahrJahr">2027</span></h2>
+        </div>
+
+        <div class="card glow guest-gate guest-only">
+          <span class="eyebrow">Kostenloses Konto</span>
+          <h4>Dein Jahreshoroskop wartet auf dich</h4>
+          <p data-more="1">Mit einem kostenlosen Konto berechnet Soraya dein persönliches Jahr aus deinem Geburtshoroskop – Monat für Monat, auch als PDF.</p>
+          <button class="btn gold block" type="button" onclick="sorayaQuickStartCta()">Kostenlos registrieren</button>
+          <button class="qs-login-link" type="button" onclick="openLogin()">Schon ein Konto? Einloggen</button>
+        </div>
+
+        <div class="card glow member-only" id="jahrIntro">
+          <h4>Dein persönliches Jahr</h4>
+          <p data-more="2">Soraya berechnet, wann die großen Planeten dein Geburtshoroskop berühren, dazu Finsternisse, Neu- und Vollmonde – und schreibt daraus dein Jahr: drei große Themen, deine Sternstunden und jeden Monat mit Liebe, Arbeit und einem Tipp.</p>
+          <button class="btn gold block" type="button" onclick="sorayaStarteJahr()">Mein Jahr berechnen</button>
+          <p class="c4-muted r7-dauer">Dauert etwa 2 Minuten.</p>
+        </div>
+
+        <div class="card member-only" id="jahrLaeuft" hidden>
+          <h4>Dein Jahr entsteht</h4>
+          <div class="r7-balken"><i id="jahrBalken"></i></div>
+          <p class="c4-muted" id="jahrPhase" aria-live="polite">Dein Geburtshoroskop wird berechnet …</p>
+        </div>
+
+        <div id="jahrInhalt" hidden>
+          <div class="card glow">
+            <h3 class="r7-titel" id="jahrTitel"></h3>
+            <p id="jahrEinleitung"></p>
+            <div class="c4-action-row">
+              <button class="btn gold" type="button" onclick="sorayaJahrPdf(false)">PDF herunterladen</button>
+              <button class="text-link" type="button" onclick="sorayaJahrPdf(true)">Teilen</button>
+              <button class="text-link" type="button" onclick="sorayaTeileJahr()">Story-Bild</button>
+            </div>
+          </div>
+          <div class="r7-themen" id="jahrThemen"></div>
+          <div class="card">
+            <div class="card-title"><h4>✦ Deine Sternstunden</h4></div>
+            <ul class="r7-liste" id="jahrStern"></ul>
+          </div>
+          <div class="card">
+            <div class="card-title"><h4>☾ Hier langsamer</h4></div>
+            <ul class="r7-liste" id="jahrLangsam"></ul>
+            <p class="c4-muted" id="jahrLangsamHinweis"></p>
+          </div>
+          <div class="card">
+            <div class="card-title"><h4>Monat für Monat</h4></div>
+            <div id="jahrMonate"></div>
+          </div>
+          <div class="card r7-schluss">
+            <h4 id="jahrSchlussTitel"></h4>
+            <p id="jahrSchluss"></p>
+          </div>
+        </div>
       </section>
 
       <!-- HOROSKOP -->
