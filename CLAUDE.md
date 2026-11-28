@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v60`, `APP_VERSION` in `app.js` = `web-v60`).
+  `soraya-v61`, `APP_VERSION` in `app.js` = `web-v61`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
 - Funktionen: Schnellstart ohne Konto (Sonne/Mond), Profil, Geburtshoroskop/Radix, Tageshoroskop,
@@ -71,7 +71,9 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   OAuth-Client „Soraya Web“ (JS-Quelle app.sorayaluxuryastroguide.com), App „In Produktion“, ohne Logo (sonst Prüfung).
   Im Facebook-/Instagram-Browser blockiert Google → dort Hinweis „In Chrome öffnen“. Von Attila getestet: funktioniert.
 - Logo „Portal“ (Art-déco-Bogen mit Mond und Stern) in `brand/`, Favicons/Icons im Root.
-- **Jahreshoroskop + PDFs (28.11.):** Startseite-Karte „2027“ (`#jahrKarte`, Gäste → Registrieren), Bereich `#jahr`
+- **Jahreshoroskop + PDFs (28.11.) – vorerst OFFLINE** (Attila 28.11.: „morgen weiter“): Web `JAHR_AKTIV = false` in `app.js` +
+  `#jahrKarte hidden`; Engine nur mit Railway `JAHR_AKTIV=1`. Analyse-PDF bleibt aktiv. Echter Testlauf: ~2 Min.
+  (`/public/jahr-status`, `/public/jahr-test`). Startseite-Karte „2027“ (`#jahrKarte`, Gäste → Registrieren), Bereich `#jahr`
   (`?section=jahr`): Start/Status über `/mobile/jahr/start|status` (Hintergrund-Auftrag, ~2 Min.), Motto, 3 Themen,
   Sternstunden, „Hier langsamer“, 12 Monate als Aufklapper; Knöpfe PDF, Teilen (PDF-Datei), Story-Bild (`teileJahr`, `q=teilen-jahr`).
   Tiefen-Analyse hat „PDF herunterladen“ (`/mobile/analysis/pdf`). Engine: `jahr.py` (Swiss Ephemeris: Transite,
