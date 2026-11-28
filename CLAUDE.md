@@ -77,7 +77,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   Tiefen-Analyse hat „PDF herunterladen“ (`/mobile/analysis/pdf`). Engine: `jahr.py` (Swiss Ephemeris: Transite,
   Finsternisse, Rückläufigkeiten, Lunationen), `jahres_text.py` (Opus, Schreiben + muttersprachliche Endredaktion gegen die
   Daten; Railway `JAHR_MODEL`/`JAHR_EFFORT`), `jahres_jobs.py` (Speicher: privater Storage-Bucket `soraya-dateien`, keine
-  Tabelle), `pdf_druck.py` (WeasyPrint, Schriften in `druck/`), Limits `LIMIT_JAHR` 2/Tag je Konto, `LIMIT_JAHR_GESAMT` 40/Tag.
+  Tabelle), `pdf_druck.py` (WeasyPrint, Schriften in `druck/`), Limits `LIMIT_JAHR` 1/Tag je Konto, `LIMIT_JAHR_GESAMT` 10/Tag (max. ~5 $/Tag).
   Muster-PDF: `/public/muster/jahr.pdf?lang=hu`. Kosten ca. 0,5 $ je Jahreshoroskop (einmalig, gespeichert).
 
 ## Landingpage (`soraya-landing`)
