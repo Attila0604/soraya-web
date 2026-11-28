@@ -35,7 +35,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v58";
+  const APP_VERSION = "web-v59";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -213,7 +213,8 @@
     horoscope: "Horoskop · Soraya",
     chat: "Chat mit Soraya",
     synastry: "Partner-Vergleich · Soraya",
-    profile: "Profil · Soraya"
+    profile: "Profil · Soraya",
+    jahr: "Jahreshoroskop · Soraya"
   };
   function setPageTitle(id) {
     const title = SECTION_TITLES[id];
@@ -246,6 +247,8 @@
       url.searchParams.set("section", id);
       window.history.replaceState({}, "", url.pathname + url.search + url.hash);
     } catch (error) {}
+
+    if (id === "jahr") window.setTimeout(jahrLaden, 0);
 
     if (id === "analysis") {
       window.setTimeout(() => {
@@ -931,6 +934,7 @@
       open.textContent = t("Analyse erstellen");
     }
     if (regen) regen.style.display = hasReading ? "" : "none";
+    if ($("analysisPdfButton")) $("analysisPdfButton").style.display = hasReading ? "" : "none";
     // Mit fertigem Text: "Neu erstellen" ans Ende (erst lesen, dann ggf. neu machen)
     const row = open && open.parentNode;
     const reading = $("analysisReading");
@@ -2729,6 +2733,177 @@
     teileBild(blob, "soraya-verbindung.png", t("Wir passen zu {p} % zusammen – laut Soraya ✨", { p: prozent }), "teilen-partner");
   }
 
+  // ---------------------------------------------------------------------------
+  // Jahreshoroskop (persoenlich, aus der Engine: /mobile/jahr/*) + PDFs
+  // ---------------------------------------------------------------------------
+  const MONATE_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  let JAHR_DATEN = null, jahrTimer = 0, jahrFehlversuche = 0;
+
+  function jahrZiel() { const d = new Date(); return d.getMonth() >= 10 ? d.getFullYear() + 1 : d.getFullYear(); }
+
+  function jahrPunkte(n) {
+    n = Number(n) || 0;
+    return [0, 1, 2].map((k) => `<i class="r7-p${k < n ? " an" : ""}"></i>`).join("");
+  }
+
+  function jahrZeigen(bereich) {
+    ["jahrIntro", "jahrLaeuft", "jahrInhalt"].forEach((id) => { if ($(id)) $(id).hidden = id !== bereich; });
+  }
+
+  function jahrRender(h) {
+    JAHR_DATEN = h;
+    const d = (h && h.inhalt) || {};
+    const e = escapeHtml;
+    setText("jahrTitel", d.titel || "");
+    setText("jahrEinleitung", d.einleitung || "");
+    $("jahrThemen").innerHTML = (d.themen || []).map((x, i) =>
+      `<div class="card r7-thema"><span class="r7-nr">${i + 1}</span><h4>${e(x.titel || "")}</h4><p>${e(x.text || "")}</p></div>`).join("");
+    $("jahrStern").innerHTML = (d.sternstunden || []).map((x) => `<li><b>${e(x.wann || "")}</b>${e(x.text || "")}</li>`).join("");
+    $("jahrLangsam").innerHTML = (d.langsam || []).map((x) => `<li><b>${e(x.wann || "")}</b>${e(x.text || "")}</li>`).join("");
+    setText("jahrLangsamHinweis", d.langsam_hinweis || "");
+    const jetzt = new Date(), offen = jetzt.getFullYear() === Number(h.jahr) ? jetzt.getMonth() : 0;
+    $("jahrMonate").innerHTML = (d.monate || []).slice(0, 12).map((m, i) => {
+      const w = m.werte || {};
+      return `<details class="r7-monat"${i === offen ? " open" : ""}><summary><span class="r7-mname">${e(t(MONATE_DE[i]))}</span>`
+        + `<span class="r7-wort">${e(m.wort || "")}</span><span class="r7-dots" aria-hidden="true">${jahrPunkte(w.liebe)}</span></summary>`
+        + `<p class="r7-himmel">${e(m.himmel || "")}</p>`
+        + `<p><b>♡ ${e(t("Liebe"))}</b> ${e(m.liebe || "")}</p><p><b>◆ ${e(t("Arbeit & Geld"))}</b> ${e(m.arbeit || "")}</p>`
+        + `<p class="r7-tipp"><b>✦ ${e(t("Für dich"))}</b> ${e(m.tipp || "")}</p>`
+        + `<p class="r7-tag">${e(t("Besonderer Tag"))}: <b>${e(m.tag || "")}</b></p>`
+        + `<p class="r7-werte">${e(t("Liebe"))} ${jahrPunkte(w.liebe)} · ${e(t("Arbeit"))} ${jahrPunkte(w.arbeit)} · ${e(t("Energie"))} ${jahrPunkte(w.energie)}</p></details>`;
+    }).join("");
+    setText("jahrSchlussTitel", d.schluss_titel || "");
+    setText("jahrSchluss", d.schluss || "");
+    jahrZeigen("jahrInhalt");
+  }
+
+  function jahrFortschritt(st) {
+    const v = Number(st && st.vergangen_sekunden) || 0, er = Number(st && st.erwartet_sekunden) || 150;
+    const pct = Math.min(95, Math.round((v / er) * 100));
+    if ($("jahrBalken")) $("jahrBalken").style.width = Math.max(4, pct) + "%";
+    const texte = { chart: "Dein Geburtshoroskop wird berechnet …", himmel: "Soraya berechnet den Himmel des ganzen Jahres …",
+      schreiben: "Soraya schreibt dein Jahreshoroskop …", pruefen: "Der Text wird sorgfältig geprüft …", speichern: "Fast fertig …" };
+    setText("jahrPhase", t(texte[st && st.phase] || texte.chart));
+  }
+
+  async function jahrPoll() {
+    window.clearTimeout(jahrTimer);
+    const pid = getCurrentPersonId();
+    if (!pid) return;
+    try {
+      const res = await callSoraya("/mobile/jahr/status?person_id=" + encodeURIComponent(pid) + "&lang=" + encodeURIComponent(LANG())
+        + "&jahr=" + jahrZiel(), null, "GET", 15000);
+      const d = res.data || {};
+      jahrFehlversuche = 0;
+      if (d.status === "fertig" && d.horoskop) { jahrRender(d.horoskop); toast(t("Dein Jahreshoroskop ist fertig ✨")); track("jahr_fertig", {}); return; }
+      if (d.status === "fehler" || d.status === "keiner") {
+        jahrZeigen("jahrIntro");
+        if (d.status === "fehler") { trackError("jahr", new Error(d.fehler || "fehler")); toast(t("Das Jahreshoroskop konnte nicht erstellt werden. Bitte versuche es noch einmal.")); }
+        return;
+      }
+      jahrFortschritt(d);
+      jahrTimer = window.setTimeout(jahrPoll, 4000);
+    } catch (error) {
+      jahrFehlversuche += 1;
+      jahrTimer = window.setTimeout(jahrPoll, Math.min(15000, 4000 + jahrFehlversuche * 2000));
+    }
+  }
+
+  function oeffneJahr() { showSection("jahr"); }
+
+  async function jahrLaden() {
+    setText("jahrJahr", String(jahrZiel()));
+    const pid = getCurrentPersonId();
+    if (!pid) { jahrZeigen("jahrIntro"); return; }
+    if (JAHR_DATEN && JAHR_DATEN.person_id === pid && JAHR_DATEN.lang === LANG()) return jahrRender(JAHR_DATEN);
+    try {
+      const res = await callSoraya("/mobile/jahr/status?person_id=" + encodeURIComponent(pid) + "&lang=" + encodeURIComponent(LANG())
+        + "&jahr=" + jahrZiel(), null, "GET", 15000);
+      const d = res.data || {};
+      if (d.status === "fertig" && d.horoskop) return jahrRender(d.horoskop);
+      if (d.status === "laeuft") { jahrZeigen("jahrLaeuft"); jahrFortschritt(d); jahrTimer = window.setTimeout(jahrPoll, 4000); return; }
+    } catch (error) {}
+    jahrZeigen("jahrIntro");
+  }
+
+  async function starteJahr() {
+    if (!needPerson()) return;
+    jahrZeigen("jahrLaeuft");
+    jahrFortschritt({ phase: "chart", vergangen_sekunden: 0 });
+    try {
+      const res = await callSoraya("/mobile/jahr/start", { person_id: getCurrentPersonId(), lang: LANG(), jahr: jahrZiel() }, "POST", 20000);
+      const d = res.data || {};
+      track("jahr_start", {});
+      if (d.status === "fertig" && d.horoskop) return jahrRender(d.horoskop);
+      jahrFortschritt(d);
+      jahrTimer = window.setTimeout(jahrPoll, 4000);
+    } catch (error) {
+      if (isNetworkError(error)) { jahrTimer = window.setTimeout(jahrPoll, 5000); return; }
+      jahrZeigen("jahrIntro");
+      toast(friendlyError(error, t("Das Jahreshoroskop konnte nicht erstellt werden. Bitte versuche es noch einmal.")));
+    }
+  }
+
+  async function ladePdf(pfad, name, teilen) {
+    toast(t("PDF wird erstellt …"));
+    try {
+      const token = await getToken();
+      const r = await fetchWithTimeout(getEngineUrl() + pfad, { headers: { Authorization: "Bearer " + token } }, 60000);
+      if (!r.ok) throw new Error("pdf " + r.status);
+      const blob = await r.blob();
+      const datei = new File([blob], name, { type: "application/pdf" });
+      track("pdf", { art: name.indexOf("Jahr") >= 0 ? "jahr" : "radix", teilen: !!teilen });
+      if (teilen && navigator.canShare && navigator.canShare({ files: [datei] })) {
+        try { await navigator.share({ files: [datei], title: name }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+      toast(t("PDF gespeichert ✨"));
+    } catch (error) {
+      trackError("pdf", error);
+      toast(t("Das PDF konnte nicht erstellt werden. Bitte versuche es gleich noch einmal."));
+    }
+  }
+
+  function jahrPdf(teilen) {
+    const pid = getCurrentPersonId();
+    if (!pid || !JAHR_DATEN) return;
+    const name = "Soraya-" + JAHR_DATEN.jahr + "-" + String(((JAHR_DATEN.kopf || {}).name || "Jahr")).replace(/[^\p{L}\p{N}]+/gu, "-") + ".pdf";
+    return ladePdf("/mobile/jahr/pdf?person_id=" + encodeURIComponent(pid) + "&lang=" + encodeURIComponent(LANG()) + "&jahr=" + JAHR_DATEN.jahr, name, teilen);
+  }
+
+  function analysePdf() {
+    const pid = getCurrentPersonId();
+    if (!pid) return;
+    return ladePdf("/mobile/analysis/pdf?person_id=" + encodeURIComponent(pid) + "&lang=" + encodeURIComponent(LANG()), "Soraya-" + t("Geburtshoroskop") + ".pdf", false);
+  }
+
+  async function teileJahr() {
+    if (!JAHR_DATEN) return;
+    const d = JAHR_DATEN.inhalt || {}, jahr = String(JAHR_DATEN.jahr);
+    const blob = await teilenLeinwand((g) => {
+      g.fillStyle = "#C9A86A"; g.font = '500 30px "Inter", sans-serif';
+      if ("letterSpacing" in g) g.letterSpacing = "6px";
+      g.fillText(t("Mein Jahr").toUpperCase(), 546, 500);
+      if ("letterSpacing" in g) g.letterSpacing = "0px";
+      g.fillStyle = "#E9CF9C"; g.font = '600 230px "Cormorant Garamond", serif';
+      g.fillText(jahr, 540, 740);
+      g.fillStyle = "#F6E3B4"; g.font = '600 64px "Cormorant Garamond", serif';
+      const zeilen = textZeilen(g, d.titel || "", 860).slice(0, 3);
+      zeilen.forEach((z, i) => g.fillText(z, 540, 870 + i * 78));
+      let y = 900 + zeilen.length * 78 + 60;
+      (d.themen || []).slice(0, 3).forEach((x) => {
+        g.fillStyle = "#E6CF9C"; g.font = '40px "Inter", sans-serif'; g.fillText("✦", 540, y);
+        g.fillStyle = "#EFE8F8"; g.font = '600 50px "Cormorant Garamond", serif'; g.fillText(x.titel || "", 540, y + 66);
+        y += 150;
+      });
+    });
+    teileBild(blob, "soraya-" + jahr + ".png", t("Mein Jahr {jahr} laut Soraya ✨", { jahr }), "teilen-jahr");
+  }
+
+  setText("jahrKarteJahr", String(jahrZiel()));
+
   function planetGlyph(name) {
     const map = {
       Sonne: "☉", Sun: "☉", Mond: "☾", Moon: "☾", Merkur: "☿", Mercury: "☿",
@@ -4232,6 +4407,11 @@
   window.saveSynastry = saveSynastry;
   window.teileTrio = teileTrio;
   window.teileSynastrie = teileSynastrie;
+  window.sorayaOeffneJahr = oeffneJahr;
+  window.sorayaStarteJahr = starteJahr;
+  window.sorayaJahrPdf = jahrPdf;
+  window.sorayaAnalysePdf = analysePdf;
+  window.sorayaTeileJahr = teileJahr;
   window.renderSynastryDescription = renderSynastryDescription;
 
   // Doppeltippen: Solange ein Speichern/Berechnen laeuft, startet ein zweiter
@@ -4239,7 +4419,8 @@
   // Der getippte Knopf zeigt waehrenddessen, dass er arbeitet.
   const onceRunning = new Set();
   ["createPerson", "createSynastryPerson", "saveSynastry", "sorayaQuickStart", "sorayaInviteMatch",
-    "sorayaShareInvite", "teileTrio", "teileSynastrie", "signOut"].forEach((name) => {
+    "sorayaShareInvite", "teileTrio", "teileSynastrie", "signOut", "sorayaStarteJahr", "sorayaJahrPdf",
+    "sorayaAnalysePdf", "sorayaTeileJahr"].forEach((name) => {
     const fn = window[name];
     if (typeof fn !== "function") return;
     window[name] = function (...args) {
