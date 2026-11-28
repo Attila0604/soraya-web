@@ -856,5 +856,14 @@ window.SORAYA_STRINGS.en = {
   "Story-Bild": "Story image",
   "✦ Deine Sternstunden": "✦ Your star moments",
   "☾ Hier langsamer": "☾ Time to slow down",
-  "Monat für Monat": "Month by month"
+  "Monat für Monat": "Month by month",
+  "Wusstest du? Am 2. August 2027 gibt es eine totale Sonnenfinsternis – mit über sechs Minuten Dunkelheit eine der längsten dieses Jahrhunderts.": "Did you know? On 2 August 2027 there is a total solar eclipse – with more than six minutes of darkness, one of the longest of this century.",
+  "Wusstest du? Jupiter, der Planet des Glücks, wechselt Ende Juli 2027 vom Löwen in die Jungfrau.": "Did you know? Jupiter, the planet of luck, moves from Leo into Virgo at the end of July 2027.",
+  "Wusstest du? Merkur läuft 2027 dreimal scheinbar rückwärts – Zeit, Wichtiges zweimal zu lesen.": "Did you know? Mercury appears to move backwards three times in 2027 – a good time to read important things twice.",
+  "Wusstest du? 2027 gibt es 13 Neumonde und 12 Vollmonde – jeder Neumond ist ein kleiner Neuanfang.": "Did you know? 2027 has 13 new moons and 12 full moons – every new moon is a small new beginning.",
+  "Wusstest du? Saturn bleibt das ganze Jahr 2027 im Widder: Mut, aber mit Geduld.": "Did you know? Saturn stays in Aries for the whole of 2027: courage, but with patience.",
+  "noch etwa {min} Min.": "about {min} min left",
+  "noch etwa {sek} Sekunden": "about {sek} seconds left",
+  "gleich fertig …": "almost done …",
+  "Du kannst die App ruhig schließen – dein Jahr wird trotzdem fertig.": "You can close the app – your year will still be finished."
 };

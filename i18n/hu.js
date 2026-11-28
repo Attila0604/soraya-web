@@ -856,5 +856,14 @@ window.SORAYA_STRINGS.hu = {
   "Story-Bild": "Story-kép",
   "✦ Deine Sternstunden": "✦ A csillagóráid",
   "☾ Hier langsamer": "☾ Ilyenkor lassíts",
-  "Monat für Monat": "Hónapról hónapra"
+  "Monat für Monat": "Hónapról hónapra",
+  "Wusstest du? Am 2. August 2027 gibt es eine totale Sonnenfinsternis – mit über sechs Minuten Dunkelheit eine der längsten dieses Jahrhunderts.": "Tudtad? 2027. augusztus 2-án teljes napfogyatkozás lesz – több mint hat perc sötétséggel az évszázad egyik leghosszabbja.",
+  "Wusstest du? Jupiter, der Planet des Glücks, wechselt Ende Juli 2027 vom Löwen in die Jungfrau.": "Tudtad? A Jupiter, a szerencse bolygója 2027 júliusának végén az Oroszlánból a Szűzbe lép.",
+  "Wusstest du? Merkur läuft 2027 dreimal scheinbar rückwärts – Zeit, Wichtiges zweimal zu lesen.": "Tudtad? A Merkúr 2027-ben háromszor halad látszólag visszafelé – ilyenkor a fontos dolgokat érdemes kétszer elolvasni.",
+  "Wusstest du? 2027 gibt es 13 Neumonde und 12 Vollmonde – jeder Neumond ist ein kleiner Neuanfang.": "Tudtad? 2027-ben 13 újhold és 12 telihold lesz – minden újhold egy kis újrakezdés.",
+  "Wusstest du? Saturn bleibt das ganze Jahr 2027 im Widder: Mut, aber mit Geduld.": "Tudtad? A Szaturnusz egész 2027-ben a Kosban jár: bátorság, de türelemmel.",
+  "noch etwa {min} Min.": "még kb. {min} perc",
+  "noch etwa {sek} Sekunden": "még kb. {sek} másodperc",
+  "gleich fertig …": "mindjárt kész …",
+  "Du kannst die App ruhig schließen – dein Jahr wird trotzdem fertig.": "Nyugodtan bezárhatod az appot – az éved így is elkészül."
 };

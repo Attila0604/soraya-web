@@ -1799,3 +1799,20 @@ body.soraya-logged-out:not(.r5-qs-shown) #quickStartCard{border-color:rgba(231,2
 .r7-tag,.r7-werte{font-size:13px;opacity:.85}
 .r7-schluss{text-align:center}
 #jahrInhalt .c4-action-row .btn{white-space:nowrap}
+.r7-mitte{text-align:center}
+.r7-sanduhr{display:flex;justify-content:center;margin:6px 0 10px}
+.r7-sanduhr svg{animation:r7-drehen 4s ease-in-out infinite}
+.r7-glas{fill:none;stroke:#e6cf9c;stroke-width:2.2;stroke-linecap:round}
+.r7-sand-oben,.r7-sand-unten{fill:#e8c98a}
+.r7-sand-oben{transform-origin:30px 40px;animation:r7-leeren 4s linear infinite}
+.r7-sand-unten{transform-origin:30px 80px;animation:r7-fuellen 4s linear infinite}
+.r7-strahl{stroke:#e8c98a;stroke-width:1.6;stroke-dasharray:3 4;animation:r7-rieseln .5s linear infinite}
+@keyframes r7-leeren{0%{transform:scaleY(1)}85%,100%{transform:scaleY(0)}}
+@keyframes r7-fuellen{0%{transform:scaleY(0)}85%,100%{transform:scaleY(1)}}
+@keyframes r7-rieseln{to{stroke-dashoffset:-7}}
+@keyframes r7-drehen{0%,85%{transform:rotate(0)}100%{transform:rotate(180deg)}}
+.r7-rest{color:var(--gold,#e6cf9c);font-size:15px;margin:4px 0 14px}
+.r7-wusstest{min-height:4.8em;border-left:2px solid rgba(230,207,156,.4);padding:2px 0 2px 12px;transition:opacity .5s}
+.r7-wusstest.weg{opacity:0}
+.r7-klein{font-size:13px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.r7-sanduhr svg,.r7-sand-oben,.r7-sand-unten,.r7-strahl{animation:none}}
