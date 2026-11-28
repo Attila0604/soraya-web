@@ -35,7 +35,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v59";
+  const APP_VERSION = "web-v60";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2784,6 +2784,37 @@
     const texte = { chart: "Dein Geburtshoroskop wird berechnet …", himmel: "Soraya berechnet den Himmel des ganzen Jahres …",
       schreiben: "Soraya schreibt dein Jahreshoroskop …", pruefen: "Der Text wird sorgfältig geprüft …", speichern: "Fast fertig …" };
     setText("jahrPhase", t(texte[st && st.phase] || texte.chart));
+    jahrRestStart = { rest: Math.max(0, er - v), um: Date.now() };
+    jahrUhrAn();
+  }
+
+  // Warten angenehmer machen: Restzeit zaehlt jede Sekunde herunter, alle 7 s ein wahrer Himmels-Fakt zu 2027
+  const JAHR_FAKTEN = [
+    "Wusstest du? Am 2. August 2027 gibt es eine totale Sonnenfinsternis – mit über sechs Minuten Dunkelheit eine der längsten dieses Jahrhunderts.",
+    "Wusstest du? Jupiter, der Planet des Glücks, wechselt Ende Juli 2027 vom Löwen in die Jungfrau.",
+    "Wusstest du? Merkur läuft 2027 dreimal scheinbar rückwärts – Zeit, Wichtiges zweimal zu lesen.",
+    "Wusstest du? 2027 gibt es 13 Neumonde und 12 Vollmonde – jeder Neumond ist ein kleiner Neuanfang.",
+    "Wusstest du? Saturn bleibt das ganze Jahr 2027 im Widder: Mut, aber mit Geduld."
+  ];
+  let jahrRestStart = null, jahrUhr = 0, jahrFaktNr = 0, jahrFaktZeit = 0;
+  function jahrUhrTick() {
+    if (!$("jahrLaeuft") || $("jahrLaeuft").hidden) { window.clearInterval(jahrUhr); jahrUhr = 0; return; }
+    if (jahrRestStart) {
+      const rest = Math.max(0, Math.round(jahrRestStart.rest - (Date.now() - jahrRestStart.um) / 1000));
+      setText("jahrRest", rest > 60 ? t("noch etwa {min} Min.", { min: Math.ceil(rest / 60) })
+        : rest > 5 ? t("noch etwa {sek} Sekunden", { sek: rest }) : t("gleich fertig …"));
+    }
+    if (Date.now() - jahrFaktZeit > 7000) {
+      jahrFaktZeit = Date.now();
+      const el = $("jahrWusstest");
+      if (el) {
+        el.classList.add("weg");
+        window.setTimeout(() => { el.textContent = t(JAHR_FAKTEN[jahrFaktNr++ % JAHR_FAKTEN.length]); el.classList.remove("weg"); }, 450);
+      }
+    }
+  }
+  function jahrUhrAn() {
+    if (!jahrUhr) { jahrFaktZeit = 0; jahrUhr = window.setInterval(jahrUhrTick, 1000); jahrUhrTick(); }
   }
 
   async function jahrPoll() {

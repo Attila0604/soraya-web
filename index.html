@@ -387,9 +387,20 @@
         </div>
 
         <div class="card member-only" id="jahrLaeuft" hidden>
-          <h4>Dein Jahr entsteht</h4>
+          <div class="r7-sanduhr" aria-hidden="true">
+            <svg viewBox="0 0 60 90" width="64" height="96">
+              <path class="r7-glas" d="M10 6h40M10 84h40M14 6c0 22 14 26 14 39S14 62 14 84M46 6c0 22-14 26-14 39s14 17 14 39"/>
+              <path class="r7-sand-oben" d="M18 14h24c-2 12-10 18-12 26-2-8-10-14-12-26z"/>
+              <path class="r7-sand-unten" d="M18 80c3-10 8-14 12-14s9 4 12 14z"/>
+              <line class="r7-strahl" x1="30" y1="44" x2="30" y2="78"/>
+            </svg>
+          </div>
+          <h4 class="r7-mitte">Dein Jahr entsteht</h4>
           <div class="r7-balken"><i id="jahrBalken"></i></div>
-          <p class="c4-muted" id="jahrPhase" aria-live="polite">Dein Geburtshoroskop wird berechnet …</p>
+          <p class="c4-muted r7-mitte" id="jahrPhase" aria-live="polite">Dein Geburtshoroskop wird berechnet …</p>
+          <p class="r7-mitte r7-rest" id="jahrRest"></p>
+          <p class="r7-wusstest" id="jahrWusstest"></p>
+          <p class="c4-muted r7-mitte r7-klein">Du kannst die App ruhig schließen – dein Jahr wird trotzdem fertig.</p>
         </div>
 
         <div id="jahrInhalt" hidden>

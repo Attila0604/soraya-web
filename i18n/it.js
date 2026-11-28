@@ -856,5 +856,14 @@ window.SORAYA_STRINGS.it = {
   "Story-Bild": "Immagine per la storia",
   "✦ Deine Sternstunden": "✦ I tuoi momenti magici",
   "☾ Hier langsamer": "☾ Quando rallentare",
-  "Monat für Monat": "Mese per mese"
+  "Monat für Monat": "Mese per mese",
+  "Wusstest du? Am 2. August 2027 gibt es eine totale Sonnenfinsternis – mit über sechs Minuten Dunkelheit eine der längsten dieses Jahrhunderts.": "Lo sapevi? Il 2 agosto 2027 ci sarà un'eclissi totale di Sole – con oltre sei minuti di buio, una delle più lunghe di questo secolo.",
+  "Wusstest du? Jupiter, der Planet des Glücks, wechselt Ende Juli 2027 vom Löwen in die Jungfrau.": "Lo sapevi? Giove, il pianeta della fortuna, passa dal Leone alla Vergine alla fine di luglio 2027.",
+  "Wusstest du? Merkur läuft 2027 dreimal scheinbar rückwärts – Zeit, Wichtiges zweimal zu lesen.": "Lo sapevi? Nel 2027 Mercurio sembra andare all'indietro tre volte – il momento giusto per rileggere le cose importanti.",
+  "Wusstest du? 2027 gibt es 13 Neumonde und 12 Vollmonde – jeder Neumond ist ein kleiner Neuanfang.": "Lo sapevi? Nel 2027 ci saranno 13 lune nuove e 12 lune piene – ogni luna nuova è un piccolo nuovo inizio.",
+  "Wusstest du? Saturn bleibt das ganze Jahr 2027 im Widder: Mut, aber mit Geduld.": "Lo sapevi? Saturno resta in Ariete per tutto il 2027: coraggio, ma con pazienza.",
+  "noch etwa {min} Min.": "ancora circa {min} min",
+  "noch etwa {sek} Sekunden": "ancora circa {sek} secondi",
+  "gleich fertig …": "quasi pronto …",
+  "Du kannst die App ruhig schließen – dein Jahr wird trotzdem fertig.": "Puoi chiudere l'app – il tuo anno sarà pronto lo stesso."
 };
