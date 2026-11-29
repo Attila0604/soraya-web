@@ -1816,3 +1816,4 @@ body.soraya-logged-out:not(.r5-qs-shown) #quickStartCard{border-color:rgba(231,2
 .r7-wusstest.weg{opacity:0}
 .r7-klein{font-size:13px;margin-top:12px}
 @media (prefers-reduced-motion:reduce){.r7-sanduhr svg,.r7-sand-oben,.r7-sand-unten,.r7-strahl{animation:none}}
+.r7-bezug{color:#f6e3b4;font-style:italic}

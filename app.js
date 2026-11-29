@@ -35,7 +35,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v61";
+  const APP_VERSION = "web-v62";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2760,6 +2760,10 @@
     const e = escapeHtml;
     setText("jahrTitel", d.titel || "");
     setText("jahrEinleitung", d.einleitung || "");
+    const por = d.portrait || {};
+    if ($("jahrPortraitKarte")) $("jahrPortraitKarte").hidden = !por.text;
+    setText("jahrPortraitTitel", por.titel || "");
+    setText("jahrPortrait", por.text || "");
     $("jahrThemen").innerHTML = (d.themen || []).map((x, i) =>
       `<div class="card r7-thema"><span class="r7-nr">${i + 1}</span><h4>${e(x.titel || "")}</h4><p>${e(x.text || "")}</p></div>`).join("");
     $("jahrStern").innerHTML = (d.sternstunden || []).map((x) => `<li><b>${e(x.wann || "")}</b>${e(x.text || "")}</li>`).join("");
@@ -2771,6 +2775,7 @@
       return `<details class="r7-monat"${i === offen ? " open" : ""}><summary><span class="r7-mname">${e(t(MONATE_DE[i]))}</span>`
         + `<span class="r7-wort">${e(m.wort || "")}</span><span class="r7-dots" aria-hidden="true">${jahrPunkte(w.liebe)}</span></summary>`
         + `<p class="r7-himmel">${e(m.himmel || "")}</p>`
+        + (m.bezug ? `<p class="r7-bezug">${e(m.bezug)}</p>` : "")
         + `<p><b>♡ ${e(t("Liebe"))}</b> ${e(m.liebe || "")}</p><p><b>◆ ${e(t("Arbeit & Geld"))}</b> ${e(m.arbeit || "")}</p>`
         + `<p class="r7-tipp"><b>✦ ${e(t("Für dich"))}</b> ${e(m.tipp || "")}</p>`
         + `<p class="r7-tag">${e(t("Besonderer Tag"))}: <b>${e(m.tag || "")}</b></p>`
