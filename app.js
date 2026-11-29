@@ -35,7 +35,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v63";
+  const APP_VERSION = "web-v64";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -222,7 +222,7 @@
   }
 
   // Jahreshoroskop vorerst offline (Wunsch Attila 28.11.): Karte versteckt, Bereich fuehrt zur Startseite
-  const JAHR_AKTIV = false;
+  const JAHR_AKTIV = true;
 
   function showSection(id) {
     if (id === "jahr" && !JAHR_AKTIV) id = "home";
