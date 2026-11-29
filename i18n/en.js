@@ -865,5 +865,6 @@ window.SORAYA_STRINGS.en = {
   "noch etwa {min} Min.": "about {min} min left",
   "noch etwa {sek} Sekunden": "about {sek} seconds left",
   "gleich fertig …": "almost done …",
-  "Du kannst die App ruhig schließen – dein Jahr wird trotzdem fertig.": "You can close the app – your year will still be finished."
+  "Du kannst die App ruhig schließen – dein Jahr wird trotzdem fertig.": "You can close the app – your year will still be finished.",
+  "Liebe & Familie": "Love & family"
 };

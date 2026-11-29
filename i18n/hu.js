@@ -865,5 +865,6 @@ window.SORAYA_STRINGS.hu = {
   "noch etwa {min} Min.": "még kb. {min} perc",
   "noch etwa {sek} Sekunden": "még kb. {sek} másodperc",
   "gleich fertig …": "mindjárt kész …",
-  "Du kannst die App ruhig schließen – dein Jahr wird trotzdem fertig.": "Nyugodtan bezárhatod az appot – az éved így is elkészül."
+  "Du kannst die App ruhig schließen – dein Jahr wird trotzdem fertig.": "Nyugodtan bezárhatod az appot – az éved így is elkészül.",
+  "Liebe & Familie": "Szerelem és család"
 };

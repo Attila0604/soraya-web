@@ -865,5 +865,6 @@ window.SORAYA_STRINGS.it = {
   "noch etwa {min} Min.": "ancora circa {min} min",
   "noch etwa {sek} Sekunden": "ancora circa {sek} secondi",
   "gleich fertig …": "quasi pronto …",
-  "Du kannst die App ruhig schließen – dein Jahr wird trotzdem fertig.": "Puoi chiudere l'app – il tuo anno sarà pronto lo stesso."
+  "Du kannst die App ruhig schließen – dein Jahr wird trotzdem fertig.": "Puoi chiudere l'app – il tuo anno sarà pronto lo stesso.",
+  "Liebe & Familie": "Amore e famiglia"
 };
