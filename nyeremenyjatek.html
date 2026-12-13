@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nyereményjáték – játékszabályzat — Soraya</title>
+  <meta name="theme-color" content="#070817" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --ink:#070817; --glass:rgba(26,17,44,.55);
+      --gold:#c9a86a; --gold2:#e6cf9c; --champagne:#f4e6c4;
+      --violet2:#b98cff; --bone:#e9e2f2; --muted:#c3b7da; --muted2:#8a7ea6;
+      --line:rgba(201,168,106,.26); --line2:rgba(168,107,255,.20);
+      --display:"Cormorant Garamond",Georgia,serif;
+      --wordmark:"Cinzel",serif;
+      --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:var(--body); color:var(--bone);
+      background:radial-gradient(120% 90% at 50% 0%, #1a1246 0%, #0b1029 46%, #060717 100%) fixed;
+      line-height:1.65; -webkit-font-smoothing:antialiased;
+      padding:0 20px calc(72px + env(safe-area-inset-bottom));
+    }
+    .wrap{max-width:680px; margin:0 auto}
+    header.page{text-align:center; padding:52px 0 26px; border-bottom:1px solid var(--line2); margin-bottom:34px}
+    .mark{font-family:var(--wordmark); letter-spacing:.32em; font-size:14px; color:var(--gold2); text-transform:uppercase; margin:0 0 14px}
+    h1{font-family:var(--display); font-weight:700; font-size:clamp(30px,7vw,46px); margin:0; color:var(--champagne)}
+    h2{font-family:var(--display); font-weight:600; font-size:clamp(20px,4.5vw,25px); color:var(--gold2); margin:34px 0 10px}
+    p,li{color:var(--bone); font-size:15.5px}
+    a{color:var(--gold2); text-decoration:none; border-bottom:1px solid var(--line)}
+    a:hover{color:var(--champagne)}
+    strong{color:var(--champagne)}
+    .card{background:var(--glass); border:1px solid var(--line2); border-radius:18px; padding:18px 20px; margin:16px 0; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px)}
+    .fill{background:linear-gradient(180deg, rgba(181,107,255,.14), rgba(181,107,255,.05)); border:1px solid rgba(181,107,255,.45); border-radius:18px; padding:18px 20px; margin:24px 0}
+    .fill h3{margin:0 0 8px; font-family:var(--body); font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--violet2)}
+    .ph{color:#ffd0a0; background:rgba(255,120,60,.12); border:1px dashed rgba(255,150,90,.55); border-radius:6px; padding:1px 7px; font-weight:600; font-size:14px; white-space:nowrap}
+    .back{display:inline-flex; align-items:center; gap:8px; margin:30px 0 0; font-size:14px; color:var(--muted); border-bottom:none}
+    footer.page{margin-top:46px; padding-top:22px; border-top:1px solid var(--line2); color:var(--muted2); font-size:12.5px; text-align:center}
+
+    .langs{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 26px}
+    .langs a{border:1px solid var(--line2); border-radius:999px; padding:5px 13px; font-size:13px; color:var(--muted)}
+    .langs a[aria-current="page"]{border-color:var(--gold); color:var(--gold2); font-weight:600}
+    .note{color:var(--muted2); font-size:13px; text-align:center; margin:-10px 0 26px}
+    /* Gleiche Farbwelt wie die App (soraya.css) */
+    html{background:#060410}
+    body{background:
+        radial-gradient(68% 45% at 80% 12%, rgba(140,74,206,.30), transparent 60%),
+        radial-gradient(62% 44% at 14% 26%, rgba(58,50,168,.28), transparent 60%),
+        radial-gradient(95% 55% at 50% -10%, rgba(74,44,120,.55), transparent 62%),
+        linear-gradient(180deg, #0e0a22 0%, #0a0618 52%, #060410 100%) fixed}
+    .wrap{max-width:720px}
+    a.mark{display:inline-flex; flex-direction:column; align-items:center; gap:10px; border-bottom:none; text-decoration:none}
+    a.mark img{display:block; width:44px; height:auto}
+    footer.page nav{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 18px; margin:0 0 14px}
+    footer.page nav a{display:inline-block; padding:10px 2px; font-size:13px; color:var(--gold2); border-bottom:none}
+    footer.page nav a[aria-current="page"]{color:var(--muted)}
+    footer.page .brandline{margin:0; color:var(--muted2); font-size:12.5px; letter-spacing:.04em}
+    header.page .sub{color:var(--muted2); font-size:13px; margin:12px 0 0; letter-spacing:.04em}
+    .back{min-height:44px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="page">
+      <a class="mark" href="/" aria-label="Soraya – Az alkalmazáshoz"><img src="/brand/zeichen.svg" alt="" width="44" height="42"><span>Soraya</span></a>
+      <h1>Nyereményjáték – játékszabályzat</h1>
+      <p class="sub">Nyerj egy 4000 Ft-os Libri könyvutalványt · 2026. december 14–20.</p>
+    </header>
+
+    <div class="card"><strong>A játék nem kapcsolódik a Metához / Facebookhoz</strong>, azt a Meta nem szponzorálja, nem támogatja
+      és nem szervezi. A résztvevők a játékkal kapcsolatban mentesítik a Metát minden felelősség alól.</div>
+
+    <h2>1. Szervező</h2>
+    <p>Kovács Attila Zsolt magánszemély (a Soraya alkalmazás üzemeltetője). Elérhetőség és adatok:
+      <a href="/impressum-hu">Impresszum</a>.</p>
+
+    <h2>2. Ki vehet részt?</h2>
+    <p>Minden 18. életévét betöltött természetes személy, aki a játék idején követi a „Soraya Luxury Astrology” Facebook-oldalt.
+      A szervező és közvetlen hozzátartozói nem vehetnek részt.</p>
+
+    <h2>3. Időtartam</h2>
+    <p>2026. december 14. (hétfő) 00:00 – 2026. december 20. (vasárnap) 23:59, magyar idő szerint.</p>
+
+    <h2>4. Hogyan lehet részt venni?</h2>
+    <ol>
+      <li>Lájkold a nyereményjáték Facebook-posztját.</li>
+      <li>Írd meg kommentben a csillagjegyed a poszt alá.</li>
+      <li>Regisztrálj ingyen a Soraya alkalmazásban (a Facebook-oldal „Regisztráció” gombjával, a Google Playen
+        „Soraya Astro” néven, vagy itt: <a href="/">app.sorayaluxuryastroguide.com</a>). Ha már van fiókod, az is érvényes.</li>
+    </ol>
+    <p>A részvétel ingyenes, nem kell semmit vásárolni. A poszt megosztása vagy mások megjelölése <strong>nem</strong> feltétel,
+      és nem ad több esélyt.</p>
+
+    <h2>5. Nyeremény</h2>
+    <p>1 db 4000 Ft értékű Libri könyvutalvány (elektronikusan küldve). A nyeremény készpénzre nem váltható és másra nem
+      ruházható át.</p>
+
+    <h2>6. Sorsolás</h2>
+    <p>2026. december 21-én, véletlenszerűen, sorsoló programmal a poszt alatt kommentelők közül. A kisorsolt
+      résztvevőnek mindhárom feltételt teljesítenie kell; ha nem, új sorsolás következik.</p>
+
+    <h2>7. Értesítés</h2>
+    <p>A nyertest a poszt alatt kommentben értesítjük (keresztnévvel), és a Soraya Facebook-oldaláról privát üzenetben
+      (Messenger) is felkeressük. Kérjük, 3 napon belül válaszoljon, és adja meg az e-mail-címét, amellyel a Soraya
+      alkalmazásban regisztrált. Ha 3 napon belül nem jelentkezik, vagy nem található regisztráció ezzel a címmel, új nyertest
+      sorsolunk.</p>
+    <div class="card"><strong>Vigyázz a csalókra:</strong> csak a „Soraya Luxury Astrology” oldal ír neked. Soha nem kérünk
+      jelszót, bankkártya-adatot vagy pénzt, és nem küldünk linket a nyeremény átvételéhez.</div>
+
+    <h2>8. Adatkezelés</h2>
+    <p>Az e-mail-címet kizárólag arra használjuk, hogy ellenőrizzük a regisztrációt és elküldjük az utalványt. Más célra nem
+      használjuk, és a játék lezárása után a nyertes üzenetét töröljük. A nyertes keresztnevét a poszt alatt közzétesszük.
+      Az alkalmazás adatkezeléséről: <a href="/datenschutz-hu">Adatvédelem</a>.</p>
+
+    <h2>9. Egyéb</h2>
+    <p>A szervező fenntartja a jogot, hogy visszaélés (pl. hamis profil) esetén a résztvevőt kizárja. Kérdés esetén írj a
+      Facebook-oldalnak.</p>
+
+    <a class="back" href="/">← Vissza a Sorayához</a>
+
+    <footer class="page">
+      <nav aria-label="Jogi információk">
+        <a href="/datenschutz-hu">Adatvédelem</a>
+        <a href="/nutzungsbedingungen-hu">Felhasználási feltételek</a>
+        <a href="/impressum-hu">Impresszum</a>
+      </nav>
+      <p class="brandline">Soraya — Luxury Astro Guide</p>
+    </footer>
+  </div>
+</body>
+</html>
