@@ -1156,6 +1156,8 @@ a.btn{display:inline-flex; align-items:center; justify-content:center}
 #home > #inviteCard{order:1}
 #home > #quickStartCard{order:2}
 #home > #dailyFocusCard{order:3}
+#home > #jahrKarte{order:3}   /* 17.12.: 2027 gleich unter dem Schnellstart bzw. Tagesimpuls (vorher ganz unten) */
+body.soraya-logged-out.r5-qs-shown #jahrKarte{display:none}   /* nach dem Gratis-Test nennt der Aufruf 2027 schon – kein zweiter Gold-Knopf */
 #home > .c46-hero-dashboard{order:4}
 #home > #onboardingCard{order:5}
 #home > #iosInstallCard{order:6}

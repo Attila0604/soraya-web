@@ -806,6 +806,7 @@ window.SORAYA_STRINGS.hu = {
   "Warum?": "Miért?",
   "Ergänze Name und Geburtsort – dann wird alles <b>persönlich</b>.": "Add meg a neved és a születési helyed – így minden <b>rólad</b> fog szólni.",
   "Dein <b>persönliches</b> Horoskop, Geburtshoroskop und Chat – kostenlos mit Konto.": "<b>Személyes</b> horoszkóp, születési képlet és chat – ingyenes fiókkal.",
+  "Dein <b>Jahreshoroskop {jahr}</b> als PDF, dein persönliches Horoskop und der Chat – kostenlos mit Konto.": "A <b>{jahr}. évre szóló horoszkópod</b> PDF-ben, a személyes horoszkópod és a chat – ingyenes fiókkal.",
   "Mehr anzeigen": "Továbbiak",
   "oder mit E-Mail": "vagy e-maillel",
   "Mit Google anmelden? Öffne Soraya dafür in Chrome: oben rechts auf ⋮ tippen → „Im Browser öffnen“.": "Belépnél Google-lel? Nyisd meg a Sorayát Chrome-ban: koppints jobb fent a ⋮ jelre → „Megnyitás böngészőben”.",
