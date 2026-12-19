@@ -806,6 +806,7 @@ window.SORAYA_STRINGS.en = {
   "Warum?": "Why?",
   "Ergänze Name und Geburtsort – dann wird alles <b>persönlich</b>.": "Add your name and birthplace – then everything becomes <b>personal</b>.",
   "Dein <b>persönliches</b> Horoskop, Geburtshoroskop und Chat – kostenlos mit Konto.": "Your <b>personal</b> horoscope, birth chart and chat – free with an account.",
+  "Dein <b>Jahreshoroskop {jahr}</b> als PDF, dein persönliches Horoskop und der Chat – kostenlos mit Konto.": "Your <b>{jahr} yearly horoscope</b> as a PDF, your personal horoscope and the chat – free with an account.",
   "Mehr anzeigen": "Show more",
   "oder mit E-Mail": "or with email",
   "Mit Google anmelden? Öffne Soraya dafür in Chrome: oben rechts auf ⋮ tippen → „Im Browser öffnen“.": "Sign in with Google? Open Soraya in Chrome: tap ⋮ at the top right → “Open in browser”.",

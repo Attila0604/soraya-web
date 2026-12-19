@@ -35,7 +35,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v64";
+  const APP_VERSION = "web-v65";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -3567,7 +3567,9 @@
     if (cta) {
       cta.innerHTML = state.ok
         ? t("Ergänze Name und Geburtsort – dann wird alles <b>persönlich</b>.")
-        : t("Dein <b>persönliches</b> Horoskop, Geburtshoroskop und Chat – kostenlos mit Konto.");
+        : (JAHR_AKTIV
+          ? t("Dein <b>Jahreshoroskop {jahr}</b> als PDF, dein persönliches Horoskop und der Chat – kostenlos mit Konto.").replace("{jahr}", String(jahrZiel()))
+          : t("Dein <b>persönliches</b> Horoskop, Geburtshoroskop und Chat – kostenlos mit Konto."));
     }
     setText("qsCtaButton", state.ok ? t("Profil vervollständigen") : t("Kostenlos registrieren"));
     const login = $("qsLoginLink");
