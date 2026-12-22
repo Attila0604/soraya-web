@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v64`, `APP_VERSION` in `app.js` = `web-v64`).
+  `soraya-v66`, `APP_VERSION` in `app.js` = `web-v66`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
 - Funktionen: Schnellstart ohne Konto (Sonne/Mond), Profil, Geburtshoroskop/Radix, Tageshoroskop,
@@ -70,6 +70,10 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   (`googleClientId`), Secret nur in Supabase (Provider Google, „Skip nonce checks“ AUS). Google-Cloud-Projekt „Soraya“,
   OAuth-Client „Soraya Web“ (JS-Quelle app.sorayaluxuryastroguide.com), App „In Produktion“, ohne Logo (sonst Prüfung).
   Im Facebook-/Instagram-Browser blockiert Google → dort Hinweis „In Chrome öffnen“. Von Attila getestet: funktioniert.
+- **Weg zum Konto (22.12.):** Geburtsdatum aus dem Schnellstart/Profil-Entwurf + Ziel gehen bei der E-Mail-Registrierung ins eigene Konto
+  (`user_metadata.soraya_start`, `login.js startDaten`), weil die Bestätigungs-Mail oft in einem anderen Browser aufgeht; nach dem Speichern des
+  Profils gelöscht. `?willkommen=1` nach der Anmeldung → neues Konto ins vorausgefüllte Profil, danach zum gewünschten Bereich
+  (`soraya_start_ziel`, von der Startseite = `jahr`). Frisch geöffnete Links `?section=…` führen in den Bereich, Neuladen/normaler Start bleibt auf Home.
 - Logo „Portal“ (Art-déco-Bogen mit Mond und Stern) in `brand/`, Favicons/Icons im Root.
 - **Jahreshoroskop + PDFs – LIVE seit 29.11.** (Freigabe Attila nach zwei Gutachten-Runden): Web `JAHR_AKTIV = true` in `app.js`;
   Engine an, Railway `JAHR_AKTIV=0` schaltet aus. Lebensphasen nach Alter (`jahr.lebensphase`), harte Phasen nach Stärke

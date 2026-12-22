@@ -30,12 +30,27 @@
   const PROFILE_KEYS = [BIRTH_CHANGED_KEY, KEYS.person, KEYS.conv, KEYS.name, KEYS.birth, KEYS.created, KEYS.analyses, KEYS.people, KEYS.streak, KEYS.daySky];
 
   const LOGIN_PATH = "/login";
+
+  // Weg zum Konto (22.12.): Wohin wollte der Gast? Nach dem Speichern des Profils geht es genau dorthin.
+  const ZIEL_KEY = "soraya_start_ziel";
+  const ZIELE = ["jahr", "chat", "analysis", "horoscope", "synastry"];
+  // Direkter Link in einen Bereich (z. B. ?section=jahr). Nur frisch geoeffnete Links: die App schreibt den Bereich
+  // selbst in die Adresse (history.state.soraya) -- Neuladen und normaler Start bleiben auf Home.
+  const START_LINK = (() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("section") || "";
+      const eigener = !!(window.history.state && window.history.state.soraya);
+      return { section: !eigener && ZIELE.concat("profile").indexOf(id) >= 0 ? id : "", willkommen: params.get("willkommen") === "1" };
+    } catch (error) { return { section: "", willkommen: false }; }
+  })();
+  let startAusKonto = null;       // Geburtsdatum aus dem Schnellstart, bei der Registrierung im Konto gemerkt
   const SKY_REFRESH_MS = 10 * 60 * 1000;
   let lastHomeSkyAt = 0;
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v65";
+  const APP_VERSION = "web-v66";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -249,7 +264,8 @@
     try {
       const url = new URL(window.location.href);
       url.searchParams.set("section", id);
-      window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+      url.searchParams.delete("willkommen");
+      window.history.replaceState({ soraya: 1 }, "", url.pathname + url.search + url.hash);
     } catch (error) {}
 
     if (id === "jahr") window.setTimeout(jahrLaden, 0);
@@ -743,6 +759,47 @@
     } catch (error) {}
   }
 
+  function zielMerken(id) {
+    try { if (ZIELE.indexOf(id) >= 0) localStorage.setItem(ZIEL_KEY, id); } catch (error) {}
+  }
+
+  function zielNehmen() {
+    try {
+      const id = localStorage.getItem(ZIEL_KEY) || "";
+      localStorage.removeItem(ZIEL_KEY);
+      return ZIELE.indexOf(id) >= 0 && (id !== "jahr" || JAHR_AKTIV) ? id : "";
+    } catch (error) { return ""; }
+  }
+
+  // Bestaetigungs-Mail in einem anderen Browser geoeffnet: dort fehlt alles Gemerkte. Das Geburtsdatum aus dem
+  // Schnellstart liegt deshalb seit der Registrierung im eigenen Konto (login.js, user_metadata.soraya_start).
+  function startUebernehmen(session) {
+    const start = session && session.user && (session.user.user_metadata || {}).soraya_start;
+    if (!start || typeof start !== "object" || getCurrentPersonId()) return;
+    startAusKonto = start;
+    try { if (!localStorage.getItem(ZIEL_KEY)) zielMerken(start.ziel); } catch (error) {}
+  }
+
+  // Sobald das Profil gespeichert ist, wird die Kopie im Konto geloescht.
+  function startLoeschen(session) {
+    const da = startAusKonto || (session && session.user && (session.user.user_metadata || {}).soraya_start);
+    startAusKonto = null;
+    if (!da || !sb) return;
+    try { sb.auth.updateUser({ data: { soraya_start: null } }).catch(() => {}); } catch (error) {}
+  }
+
+  // Direkt nach der Anmeldung: neues Konto -> Profil (vorausgefuellt), bestehendes Profil -> dorthin, wo man hinwollte
+  function nachAnmeldung() {
+    const active = document.querySelector(".section.active");
+    const wo = active ? active.id : "";
+    if (getCurrentPersonId()) {
+      const ziel = zielNehmen();
+      if (ziel && (wo === "profile" || wo === "home")) showSection(ziel);
+    } else if (serverPeople !== null && wo === "home") {
+      showSection("profile");
+    }
+  }
+
   async function renderAuthUi() {
     const state = await getSessionState();
     const topButton = $("authTopButton");
@@ -846,6 +903,7 @@
       window.setTimeout(quickStartCta, 700);
       return;
     }
+    const neu = !getCurrentPersonId();
     try {
       const person = getBirthFromForm();
 
@@ -891,6 +949,9 @@
       status("personResult", t("◈ Profil gespeichert.\nName: {name}", { name: row.name || person.name }), "ok");
       track("profile_saved", { time_known: person.hour !== null });
       toast(t("Profil gespeichert."));
+      startLoeschen((await getSessionState()).session);
+      const ziel = zielNehmen();
+      if (neu && ziel) window.setTimeout(() => showSection(ziel), 500);
     } catch (error) {
       const msg = friendlyError(error, t("Profil konnte nicht gespeichert werden."));
       trackError("profile", error);
@@ -918,6 +979,8 @@
     }
     if (!id) {
       toast(t("Bitte zuerst dein Profil speichern."));
+      const active = document.querySelector(".section.active");
+      if (active) zielMerken(active.id);
       showSection("profile");
       return false;
     }
@@ -3766,6 +3829,9 @@
   }
 
   async function quickStartCta() {
+    const active = document.querySelector(".section.active");
+    // aus einem Bereich heraus dorthin zurueck; von der Startseite (Aufruf nennt 2027) zum Jahreshoroskop
+    zielMerken(active && ZIELE.indexOf(active.id) >= 0 ? active.id : active && active.id === "home" && JAHR_AKTIV ? "jahr" : "");
     const state = await getSessionState();
     if (state.ok) {
       showSection("profile");
@@ -3783,7 +3849,7 @@
   // Nach Login/Registrierung: Datum aus dem Schnellstart ins leere Profil uebernehmen.
   function prefillProfileFromPreview() {
     if (getCurrentPersonId()) return;
-    const draft = readJson(PROFILE_DRAFT_KEY, null);
+    const draft = readJson(PROFILE_DRAFT_KEY, null) || (startAusKonto && startAusKonto.birthplace ? startAusKonto : null);
     if (draft) {
       let filledDraft = false;
       [["pName", draft.name], ["pDay", draft.day], ["pMonth", draft.month], ["pYear", draft.year], ["pHour", draft.hour], ["pMinute", draft.minute], ["pBirthplace", draft.birthplace]].forEach(([id, v]) => {
@@ -3796,7 +3862,7 @@
         return;
       }
     }
-    const preview = readPreview();
+    const preview = readPreview() || (startAusKonto ? { birth: startAusKonto } : null);
     if (!preview) return;
     const b = preview.birth;
     let filled = false;
@@ -4320,7 +4386,8 @@
     quelleAusLink();
     // Zuerst pruefen, ob noch derselbe Nutzer angemeldet ist -- sonst wuerden
     // fremde Profil-Daten kurz angezeigt.
-    await ensureSameUser();
+    const anmeldung = await ensureSameUser();
+    startUebernehmen(anmeldung && anmeldung.session);
 
     const storedPersonId = localStorage.getItem(KEYS.person);
     if ($("personId") && storedPersonId) $("personId").value = storedPersonId;
@@ -4351,7 +4418,10 @@
       loadPeopleFromSupabase(false).then(function () {
         if (serverPeople === null && attempt < 3) {
           window.setTimeout(function () { syncWithRetry(attempt + 1); }, 1500 * (attempt + 1));
+          return;
         }
+        if (START_LINK.willkommen && anmeldung && anmeldung.session) window.setTimeout(nachAnmeldung, 300);
+        if (getCurrentPersonId()) startLoeschen(anmeldung && anmeldung.session);
       });
     })(0);
     renderOnboardingState();
@@ -4360,11 +4430,13 @@
 
     try {
       // Nur direkt nach einem Login zur gemerkten Seite springen.
-      // Normaler App-Start (auch als installierte App) landet immer auf Home.
+      // Normaler App-Start (auch als installierte App) landet immer auf Home, ein direkter Link in seinem Bereich.
       const afterLogin = localStorage.getItem("soraya_after_login_section");
-      if (afterLogin && $(afterLogin)) {
-        localStorage.removeItem("soraya_after_login_section");
+      localStorage.removeItem("soraya_after_login_section");
+      if (afterLogin && $(afterLogin) && anmeldung && anmeldung.session) {
         window.setTimeout(() => showSection(afterLogin), 120);
+      } else if (START_LINK.section) {
+        showSection(START_LINK.section);
       } else {
         showSection("home");
       }
