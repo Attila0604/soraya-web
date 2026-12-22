@@ -109,11 +109,11 @@ img,svg{max-width:100%}
   letter-spacing:.36em; color:var(--gold-soft); text-indent:.36em;
 }
 .brand .sub{
-  font-size:9px; letter-spacing:.36em; text-transform:uppercase;
+  font-size:11.5px; letter-spacing:.36em; text-transform:uppercase;
   color:var(--mist-faint); margin-top:7px;
 }
 .c410-app-status{
-  order:9; flex-basis:100%; text-align:center; font-size:9px;
+  order:9; flex-basis:100%; text-align:center; font-size:11.5px;
   letter-spacing:.28em; text-transform:uppercase; color:var(--mist-faint); margin-top:var(--s3);
 }
 
@@ -134,7 +134,7 @@ img,svg{max-width:100%}
 
 /* ============ TYPOGRAFIE / PAGE TITLE ============ */
 .eyebrow{
-  display:inline-block; font-family:var(--wordmark); font-size:10.5px; font-weight:500;
+  display:inline-block; font-family:var(--wordmark); font-size:12px; font-weight:500;
   letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin-bottom:var(--s2);
 }
 .page-title{margin:var(--s3) 0 var(--s5)}
@@ -162,12 +162,12 @@ h4{font-family:var(--display); font-weight:600; color:var(--mist); margin:0; fon
 .card.premium{border-color:var(--line); background:linear-gradient(160deg, var(--panel-2), var(--panel))}
 .card-title{display:flex; align-items:center; justify-content:space-between; gap:var(--s3); margin-bottom:var(--s3)}
 .card-title h4{font-size:18px}
-.card p{color:var(--mist-dim); font-size:13.5px; margin:6px 0 0}
+.card p{color:var(--mist-dim); font-size:14px; margin:6px 0 0}
 .card h3{font-size:23px; margin:2px 0}
 
 /* ---- Badge / Eyebrow im Card ---- */
 .badge{
-  font-family:var(--ui); font-size:9.5px; font-weight:500; letter-spacing:.2em;
+  font-family:var(--ui); font-size:11.5px; font-weight:500; letter-spacing:.2em;
   text-transform:uppercase; color:var(--gold-soft); padding:5px 11px; border-radius:var(--r-pill);
   background:rgba(201,168,106,.10); border:1px solid var(--line); white-space:nowrap;
 }
@@ -184,7 +184,7 @@ h4{font-family:var(--display); font-weight:600; color:var(--mist); margin:0; fon
 
 /* ============ BUTTONS ============ */
 .btn{
-  font-family:var(--ui); font-weight:500; font-size:13.5px; letter-spacing:.02em;
+  font-family:var(--ui); font-weight:500; font-size:14px; letter-spacing:.02em;
   padding:11px 18px; border-radius:var(--r-pill); cursor:pointer;
   background:transparent; color:var(--mist); border:1px solid var(--line);
   transition:border-color .2s, color .2s, background .2s;
@@ -215,7 +215,7 @@ h4{font-family:var(--display); font-weight:600; color:var(--mist); margin:0; fon
 .tile span, .c43-prompt span{font-family:var(--display); font-size:17px; color:var(--mist)}
 
 /* ============ FORMS ============ */
-label{display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+label{display:block; font-size:12px; letter-spacing:.03em; text-transform:uppercase;
   color:var(--mist-dim); margin:var(--s3) 0 8px}
 input, select, textarea{
   width:100%; font-family:var(--ui); font-size:16px; color:var(--mist);
@@ -240,7 +240,7 @@ textarea{resize:vertical; min-height:64px; line-height:1.5}
 
 /* ---- Status-Zeile ---- */
 .status{
-  font-size:12.5px; color:var(--mist-dim); margin-top:var(--s3);
+  font-size:13.5px; color:var(--mist-dim); margin-top:var(--s3);
   padding:11px 14px; border-radius:var(--r-sm);
   background:rgba(10,7,20,.4); border:1px solid var(--line-soft);
 }
@@ -257,7 +257,7 @@ textarea{resize:vertical; min-height:64px; line-height:1.5}
 .c4-big-three-grid .eyebrow{min-height:14px}
 .c4-big-three-grid b{display:block; font-size:24px; margin:6px 0 2px}
 .c4-big-three-grid strong{font-family:var(--display); color:var(--gold-soft); font-size:15px; display:block; min-height:20px}
-.c4-big-three-grid p{font-size:10.5px; margin-top:auto; padding-top:6px}
+.c4-big-three-grid p{font-size:12px; margin-top:auto; padding-top:6px}
 .c42-guidance-card, .c44-syn-card{
   text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:4px;
 }
@@ -270,7 +270,7 @@ textarea{resize:vertical; min-height:64px; line-height:1.5}
 .transit-list .row:first-child{border-top:none}
 .transit-list .left{display:flex; align-items:center; gap:var(--s3)}
 .orb-sm{color:var(--gold-soft); font-size:18px}
-.c41-empty{color:var(--mist-faint); font-size:13px; padding:var(--s3) 0}
+.c41-empty{color:var(--mist-faint); font-size:14px; padding:var(--s3) 0}
 
 /* ============ ENERGIE-RING / KOMPATIBILITÄT (conic) ============ */
 .energy-ring, .compat{
@@ -285,9 +285,9 @@ textarea{resize:vertical; min-height:64px; line-height:1.5}
 }
 .energy-ring > *, .compat > *{position:relative; text-align:center}
 .energy-ring strong, .compat strong{font-family:var(--display); font-size:26px; color:var(--gold-soft)}
-.energy-ring small{font-size:9.5px; color:var(--mist-dim); letter-spacing:.08em}
+.energy-ring small{font-size:11.5px; color:var(--mist-dim); letter-spacing:.08em}
 .c4-center-title{text-align:center; margin-top:var(--s3); font-size:16px}
-.c4-center-muted{text-align:center; color:var(--mist-dim); font-size:12px}
+.c4-center-muted{text-align:center; color:var(--mist-dim); font-size:13px}
 
 /* ---- Mondphase ---- */
 .moon-visual{
@@ -307,10 +307,10 @@ textarea{resize:vertical; min-height:64px; line-height:1.5}
 }
 .stats, .c45-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s2); text-align:center}
 .stat b{font-family:var(--display); font-size:26px; color:var(--gold-soft); display:block}
-.stat span{font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--mist-dim)}
+.stat span{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--mist-dim)}
 .c45-birth-preview{display:grid; gap:var(--s2); margin:var(--s3) 0; padding:var(--s3);
   border-radius:var(--r-sm); background:rgba(10,7,20,.3); border:1px solid var(--line-soft)}
-.c45-birth-preview > div{display:flex; align-items:center; gap:var(--s3); font-size:12.5px; color:var(--mist-dim)}
+.c45-birth-preview > div{display:flex; align-items:center; gap:var(--s3); font-size:13.5px; color:var(--mist-dim)}
 .c45-birth-preview b{color:var(--gold-soft); font-size:16px}
 
 /* ============ CHAT ============ */
@@ -361,7 +361,7 @@ textarea{resize:vertical; min-height:64px; line-height:1.5}
 }
 .tabbar button b{font-size:19px; font-weight:400; line-height:1}
 .tabbar button svg{width:23px; height:23px}
-.tabbar button span{font-size:9px; letter-spacing:.06em}
+.tabbar button span{font-size:11.5px; letter-spacing:.06em}
 .tabbar button:hover{color:var(--mist-dim)}
 .tabbar button.active{color:var(--gold-soft)}
 .tabbar button.active::after{content:""; width:4px; height:4px; border-radius:50%;
@@ -378,7 +378,7 @@ textarea{resize:vertical; min-height:64px; line-height:1.5}
   border:1px solid var(--line); border-radius:var(--r-card); padding:var(--s4)}
 .c4-action-row, .c44-button-row{display:flex; gap:var(--s2); margin-top:var(--s3)}
 .c4-action-row .btn, .c44-button-row .btn{flex:1}
-.c4-muted{color:var(--mist-dim); font-size:12.5px}
+.c4-muted{color:var(--mist-dim); font-size:13.5px}
 
 /* ============ LOADING / ERROR / TOAST ============ */
 .c411-loading-veil{position:fixed; inset:0; z-index:80; display:none; place-items:center;
@@ -393,28 +393,28 @@ textarea{resize:vertical; min-height:64px; line-height:1.5}
   background:var(--void-2); border:1px solid rgba(224,133,122,.4); color:var(--mist)}
 .c413-error-panel.open{display:flex}
 .c413-error-panel b{color:var(--danger); font-size:18px}
-.c413-error-panel span{flex:1; font-size:13px}
+.c413-error-panel span{flex:1; font-size:14px}
 .toast{position:fixed; left:50%; bottom:110px; transform:translateX(-50%) translateY(20px); z-index:75;
   opacity:0; pointer-events:none; padding:11px 18px; border-radius:var(--r-pill);
-  background:var(--void-2); border:1px solid var(--line); color:var(--gold-soft); font-size:13px; transition:.3s}
+  background:var(--void-2); border:1px solid var(--line); color:var(--gold-soft); font-size:14px; transition:.3s}
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 
 /* ---- Hero-Ribbon ---- */
 .c54-hero-ribbon{display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s4)}
-.c54-hero-ribbon span{font-size:11px; letter-spacing:.06em; color:var(--mist-dim);
+.c54-hero-ribbon span{font-size:12.5px; letter-spacing:.06em; color:var(--mist-dim);
   padding:6px 12px; border-radius:var(--r-pill); background:var(--panel); border:1px solid var(--line-soft)}
 
 /* ---- Steps (Onboarding) ---- */
 .c49-steps > div{display:flex; align-items:center; gap:var(--s3); padding:12px 0; border-top:1px solid var(--line-soft)}
 .c49-steps > div:first-child{border-top:none}
 .c49-steps b{width:26px; height:26px; border-radius:50%; display:grid; place-items:center; flex:none;
-  font-family:var(--display); color:var(--gold-soft); background:var(--panel-2); border:1px solid var(--line); font-size:13px}
-.c49-steps span{flex:1; font-size:13.5px}
+  font-family:var(--display); color:var(--gold-soft); background:var(--panel-2); border:1px solid var(--line); font-size:14px}
+.c49-steps span{flex:1; font-size:14px}
 
 /* ---- Props (Element/Qualität/Herrscher) ---- */
 .props{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s2); margin-top:var(--s3)}
 .props > div{text-align:center; padding:var(--s2); border-radius:var(--r-sm); background:rgba(10,7,20,.3)}
-.props b{display:block; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--mist-faint)}
+.props b{display:block; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--mist-faint)}
 .props span{font-family:var(--display); color:var(--gold-soft); font-size:15px}
 
 /* ---- Reading-Text ---- */
@@ -426,13 +426,13 @@ textarea{resize:vertical; min-height:64px; line-height:1.5}
 
 /* ---- Footer + Rechtliches (App, Login, Profil: gleicher Stil) ---- */
 .legal-footer{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 14px;
-  padding:var(--s4) var(--s3) calc(30px + env(safe-area-inset-bottom)); font-size:12.5px; color:var(--mist-dim); text-align:center}
+  padding:var(--s4) var(--s3) calc(30px + env(safe-area-inset-bottom)); font-size:13.5px; color:var(--mist-dim); text-align:center}
 .legal-footer a{color:var(--gold-soft)}
 .legal-footer span{display:none}
 .delete-account-link{display:block; width:100%; margin-top:var(--s2); padding:11px; background:transparent; border:none;
-  font:inherit; font-size:13px; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+  font:inherit; font-size:14px; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
 .profile-legal{display:flex; flex-wrap:wrap; justify-content:center; gap:0 18px; margin-top:var(--s3);
-  padding-top:var(--s3); border-top:1px solid var(--line-soft); font-size:12.5px}
+  padding-top:var(--s3); border-top:1px solid var(--line-soft); font-size:13.5px}
 .profile-legal a{display:inline-block; padding:12px 2px; color:var(--mist-dim)}
 .profile-legal a:hover{color:var(--gold-soft)}
 
@@ -464,7 +464,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{outline:none}
 }
 .c58-period-tab{
   flex:1; padding:9px 10px; border:none; background:transparent; cursor:pointer;
-  font-family:var(--ui); font-size:12.5px; letter-spacing:.02em;
+  font-family:var(--ui); font-size:13.5px; letter-spacing:.02em;
   color:var(--mist-dim); border-radius:var(--r-pill); transition:color .2s, background .2s;
 }
 .c58-period-tab:hover{color:var(--mist)}
@@ -477,7 +477,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{outline:none}
 .c67-soft-status{
   display:block; margin-top:var(--s3); padding:11px 14px; border-radius:var(--r-sm);
   background:rgba(10,7,20,.4); border:1px solid var(--line-soft);
-  color:var(--mist-dim); font-size:12.5px; line-height:1.55; white-space:pre-line;
+  color:var(--mist-dim); font-size:13.5px; line-height:1.55; white-space:pre-line;
 }
 
 /* ============================================================
@@ -512,7 +512,7 @@ html, body{overflow-x:hidden}
   background:var(--panel-2); border:1px solid var(--line);
   font-family:var(--display); font-size:19px; color:var(--gold-soft);
 }
-.c44-person-orb small{font-size:10px; color:var(--mist-dim); max-width:84px; line-height:1.3}
+.c44-person-orb small{font-size:12px; color:var(--mist-dim); max-width:84px; line-height:1.3}
 .c44-link-symbol{color:var(--gold-soft); font-size:20px}
 
 /* ============================================================
@@ -532,14 +532,14 @@ html, body{overflow-x:hidden}
   font-family:var(--wordmark); font-weight:600; font-size:26px;
   letter-spacing:.34em; text-indent:.34em; color:var(--gold-soft); margin:0;
 }
-.login-logo p{font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--mist-faint); margin-top:var(--s2)}
+.login-logo p{font-size:12.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--mist-faint); margin-top:var(--s2)}
 .login-tabs{
   display:flex; gap:4px; padding:4px; margin-bottom:var(--s4);
   background:rgba(10,7,20,.5); border:1px solid var(--line-soft); border-radius:var(--r-pill);
 }
 .login-tabs button{
   flex:1; padding:11px; border:none; background:transparent; cursor:pointer;
-  font-family:var(--ui); font-size:13px; color:var(--mist-dim); border-radius:var(--r-pill); transition:.2s;
+  font-family:var(--ui); font-size:14px; color:var(--mist-dim); border-radius:var(--r-pill); transition:.2s;
 }
 .login-tabs button:hover{color:var(--mist)}
 .login-tabs button.active{background:linear-gradient(180deg,var(--gold-soft),var(--gold)); color:#2a1c05; font-weight:600}
@@ -553,9 +553,9 @@ html, body{overflow-x:hidden}
 .login-mini-actions{display:flex; gap:var(--s2); margin-top:var(--s3)}
 .login-mini-actions .btn{flex:1; text-align:center}
 .login-config{margin-top:var(--s4); padding-top:var(--s3); border-top:1px solid var(--line-soft)}
-.login-config summary{cursor:pointer; color:var(--mist-dim); font-size:12px; letter-spacing:.1em; text-transform:uppercase}
-.login-config p{font-size:12px; color:var(--mist-faint)}
-.login-config code{color:var(--gold-soft); background:rgba(10,7,20,.5); padding:1px 5px; border-radius:5px; font-size:12px}
+.login-config summary{cursor:pointer; color:var(--mist-dim); font-size:13px; letter-spacing:.1em; text-transform:uppercase}
+.login-config p{font-size:13px; color:var(--mist-faint)}
+.login-config code{color:var(--gold-soft); background:rgba(10,7,20,.5); padding:1px 5px; border-radius:5px; font-size:13px}
 
 /* ============================================================
    Lesbarkeit: Horoskop-Text & Analyse-Reading
@@ -590,13 +590,13 @@ html, body{overflow-x:hidden}
 }
 .c41-aspect-cards b{display:block; font-family:var(--display); font-size:26px; color:var(--gold-soft); line-height:1}
 .c41-aspect-cards span{
-  display:block; margin-top:6px; font-size:10.5px; letter-spacing:.06em;
+  display:block; margin-top:6px; font-size:12px; letter-spacing:.06em;
   text-transform:uppercase; color:var(--mist-dim); overflow-wrap:anywhere; hyphens:auto;
 }
 /* Elemente-Balance: Label · Balken · Zahl */
 .c41-balance{display:flex; flex-direction:column; gap:11px}
 .c41-balance-row{display:flex; align-items:center; gap:var(--s3)}
-.c41-balance-row > span{flex:0 0 58px; font-size:13.5px; color:var(--mist)}
+.c41-balance-row > span{flex:0 0 58px; font-size:14px; color:var(--mist)}
 .c41-balance-row > i{flex:1; height:7px; border-radius:99px; background:rgba(255,255,255,.06); overflow:hidden; display:block}
 .c41-balance-row > i > em{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--gold-soft),var(--gold))}
 .c41-balance-row > b{flex:0 0 auto; min-width:20px; text-align:right; font-family:var(--display); color:var(--gold-soft); font-size:15px}
@@ -606,7 +606,7 @@ html, body{overflow-x:hidden}
    ============================================================ */
 #horoTip{
   display:block; white-space:normal; text-transform:none; text-align:left;
-  line-height:1.55; font-size:12.5px; letter-spacing:.02em;
+  line-height:1.55; font-size:13.5px; letter-spacing:.02em;
   padding:11px 15px; border-radius:14px; margin-top:var(--s3);
 }
 
@@ -647,13 +647,13 @@ input::-webkit-calendar-picker-indicator{filter:invert(78%) sepia(28%) saturate(
 .collapse-toggle{
   width:100%; margin-top:var(--s3); padding:11px; cursor:pointer;
   background:rgba(201,168,106,.08); border:1px solid var(--line-soft); border-radius:var(--r-pill);
-  color:var(--gold-soft); font-family:var(--ui); font-size:12.5px; letter-spacing:.08em;
+  color:var(--gold-soft); font-family:var(--ui); font-size:13.5px; letter-spacing:.08em;
   text-transform:uppercase; transition:background .2s;
 }
 .collapse-toggle:hover{background:rgba(201,168,106,.14)}
 
 /* Big-Three: Bedeutungstext größer & nicht abgeschnitten */
-.c4-big-three-grid p{font-size:11.5px; line-height:1.45; color:var(--mist-dim); margin-top:6px; overflow-wrap:break-word}
+.c4-big-three-grid p{font-size:12.5px; line-height:1.45; color:var(--mist-dim); margin-top:6px; overflow-wrap:break-word}
 .c4-big-three-grid strong{font-size:15px}
 .c4-big-three-grid .card{padding:var(--s3) 10px}
 
@@ -674,7 +674,7 @@ input::-webkit-calendar-picker-indicator{filter:invert(78%) sepia(28%) saturate(
 }
 
 /* Synastrie: Hinweistext unter der Personenwahl */
-.synastry-hint{font-size:12.5px; color:var(--mist-faint); margin-top:var(--s2); line-height:1.55}
+.synastry-hint{font-size:13.5px; color:var(--mist-faint); margin-top:var(--s2); line-height:1.55}
 
 /* Dein-Kern-Karte: ruhiger Innenaufbau */
 .zodiac-info h3{margin:var(--s2) 0 4px}
@@ -689,9 +689,9 @@ input::-webkit-calendar-picker-indicator{filter:invert(78%) sepia(28%) saturate(
 .chat-window{-webkit-overflow-scrolling:touch}
 /* sehr schmale Handys: Big-Three kompakter, damit nichts umbricht */
 @media (max-width:380px){
-  .c4-big-three-grid strong{font-size:13px}
+  .c4-big-three-grid strong{font-size:14px}
   .c4-big-three-grid b{font-size:20px}
-  .c4-big-three-grid p{font-size:10.5px}
+  .c4-big-three-grid p{font-size:12px}
   .energy-ring, .compat{width:100px; height:100px}
 }
 
@@ -700,7 +700,7 @@ input::-webkit-calendar-picker-indicator{filter:invert(78%) sepia(28%) saturate(
    ============================================================ */
 .c73-report-link{
   display:inline-block; margin-top:10px; padding:0; border:none; background:none;
-  cursor:pointer; font-family:var(--ui); font-size:11px; letter-spacing:.06em;
+  cursor:pointer; font-family:var(--ui); font-size:12.5px; letter-spacing:.06em;
   color:var(--mist-faint); opacity:.7; transition:color .2s, opacity .2s;
 }
 .c73-report-link:hover{color:var(--gold-soft); opacity:1}
@@ -716,7 +716,7 @@ input::-webkit-calendar-picker-indicator{filter:invert(78%) sepia(28%) saturate(
   box-shadow:0 20px 60px rgba(0,0,0,.5);
 }
 .c73-report-modal h3{font-family:var(--display); color:var(--gold-soft); font-size:20px; margin-bottom:6px}
-.c73-report-modal > p{font-size:13.5px; color:var(--mist-dim); margin-bottom:14px}
+.c73-report-modal > p{font-size:14px; color:var(--mist-dim); margin-bottom:14px}
 .c73-report-reasons{display:flex; flex-direction:column; gap:7px; margin-bottom:14px}
 .c73-reason{
   text-align:left; padding:11px 14px; border-radius:12px; cursor:pointer;
@@ -747,7 +747,7 @@ input::-webkit-calendar-picker-indicator{filter:invert(78%) sepia(28%) saturate(
 .c73-report-head{
   flex:none; align-self:flex-start; padding:6px 12px; cursor:pointer;
   background:rgba(201,168,106,.08); border:1px solid var(--line-soft); border-radius:999px;
-  color:var(--mist-dim); font-family:var(--ui); font-size:11px; letter-spacing:.06em;
+  color:var(--mist-dim); font-family:var(--ui); font-size:12.5px; letter-spacing:.06em;
   transition:color .2s, border-color .2s;
 }
 .c73-report-head:hover{color:var(--gold-soft); border-color:var(--gold-dim)}
@@ -764,7 +764,7 @@ input::-webkit-calendar-picker-indicator{filter:invert(78%) sepia(28%) saturate(
   text-align:left; transition:border-color .2s;
 }
 .c74-select-wrap.open .c74-select-trigger{border-color:var(--gold-dim)}
-.c74-select-caret{color:var(--gold-soft); font-size:12px; flex:none; transition:transform .2s}
+.c74-select-caret{color:var(--gold-soft); font-size:13px; flex:none; transition:transform .2s}
 .c74-select-wrap.open .c74-select-caret{transform:rotate(180deg)}
 .c74-select-menu{
   display:none; position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:60;
@@ -827,7 +827,7 @@ body.soraya-horoscope-loading #horoBody{animation:soraya-pulse 1.6s ease-in-out 
 
 /* Analyse: kurze Chart-Info statt Textliste */
 #chartDetails.chart-meta-line{
-  font-family:var(--body, inherit); font-size:12px; letter-spacing:.04em; color:var(--mist-dim);
+  font-family:var(--body, inherit); font-size:13px; letter-spacing:.04em; color:var(--mist-dim);
   text-align:center; margin-top:10px; white-space:normal;
 }
 
@@ -872,24 +872,24 @@ body.soraya-no-profile #home .c46-dashboard-grid .card{padding:var(--s4)}
 .people-avatar{width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--panel-2); border:1px solid var(--line); font-family:var(--display); color:var(--gold-soft); font-size:15px}
 .people-info{min-width:0; display:flex; flex-direction:column}
 .people-info b{font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.people-info small{color:var(--mist-dim); font-size:12px}
-.people-compare{padding:8px 12px; font-size:13px; white-space:nowrap}
+.people-info small{color:var(--mist-dim); font-size:13px}
+.people-compare{padding:8px 12px; font-size:14px; white-space:nowrap}
 .people-empty{color:var(--mist-dim); margin:0 0 var(--s2)}
 .people-add{width:100%; margin-top:var(--s2)}
 
 /* Horoskop-Datum */
-.horo-date{margin:-4px 0 var(--s2); font-size:12px; letter-spacing:.06em; color:var(--gold); text-transform:none}
+.horo-date{margin:-4px 0 var(--s2); font-size:13px; letter-spacing:.06em; color:var(--gold); text-transform:none}
 
 /* Planetenliste als sauberes Raster */
 .c41-planet-list > .c41-planet-row{
   display:grid; grid-template-columns:22px minmax(64px,1fr) auto auto; align-items:center; gap:var(--s2);
 }
 .c41-planet-sign{font-size:14px}
-.c4-big-three-grid strong .big-degree{display:block; font-family:var(--body, inherit); font-size:11px; color:var(--mist-dim); margin-top:2px; letter-spacing:.02em}
+.c4-big-three-grid strong .big-degree{display:block; font-family:var(--body, inherit); font-size:12.5px; color:var(--mist-dim); margin-top:2px; letter-spacing:.02em}
 .c41-planet-glyph{color:var(--gold); text-align:center; font-size:17px}
 .c41-planet-name{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .c41-planet-sign{white-space:nowrap; color:var(--gold-soft); font-variant-numeric:tabular-nums}
-.c41-planet-house{white-space:nowrap; text-align:right; color:var(--mist-dim); font-size:11.5px}
+.c41-planet-house{white-space:nowrap; text-align:right; color:var(--mist-dim); font-size:12.5px}
 
 /* Transite: Richtungspfeil dezent */
 #homeTransits .row > span{color:var(--gold-dim); font-size:15px}
@@ -904,13 +904,13 @@ body.soraya-no-profile #home .c46-hero-dashboard,
 body.soraya-no-profile #onboardingCard{display:none !important}
 .qs-lead{color:var(--mist); margin:0 0 var(--s3)}
 .qs-status:empty{display:none}
-.qs-login-link{display:block; margin:var(--s3) auto 0; background:none; border:none; color:var(--gold-soft); font:inherit; font-size:13px; text-decoration:underline; cursor:pointer}
+.qs-login-link{display:block; margin:var(--s3) auto 0; background:none; border:none; color:var(--gold-soft); font:inherit; font-size:14px; text-decoration:underline; cursor:pointer}
 .qs-result{display:none}
 .qs-signs{display:grid; grid-template-columns:1fr 1fr; gap:var(--s2); margin-bottom:var(--s3)}
 .qs-sign{background:rgba(10,7,20,.4); border:1px solid var(--line-soft); border-radius:var(--r-sm, 14px); padding:var(--s3); text-align:center}
 .qs-sign b{display:block; font-size:26px; color:var(--gold); margin-bottom:4px}
 .qs-sign strong{display:block; font-family:var(--display); font-size:19px; color:var(--gold-soft); margin:4px 0 6px}
-.qs-sign p{font-size:12.5px; color:var(--mist-dim); margin:0; line-height:1.5}
+.qs-sign p{font-size:13.5px; color:var(--mist-dim); margin:0; line-height:1.5}
 .qs-horo{border-top:1px solid var(--line-soft); padding-top:var(--s3); margin-bottom:var(--s3)}
 .qs-horo h4{font-size:19px; margin:6px 0}
 .qs-horo p{white-space:pre-wrap; color:var(--mist); line-height:1.7; font-family:var(--display); font-size:16px}
@@ -930,7 +930,7 @@ body.soraya-logged-out #peopleCard{display:none}
 body.soraya-logged-out .member-only, body.soraya-logged-out .c45-stats, body.soraya-logged-out #deleteAccountBtn{display:none !important}
 body:not(.soraya-logged-out) .guest-only{display:none}
 /* Tipp im Schnellstart normal lesbar statt Versalien */
-.qs-horo .badge{text-transform:none; letter-spacing:.01em; font-size:13px; white-space:normal; line-height:1.5; display:inline-block; padding:8px 12px}
+.qs-horo .badge{text-transform:none; letter-spacing:.01em; font-size:14px; white-space:normal; line-height:1.5; display:inline-block; padding:8px 12px}
 
 /* ============================================================
    iPhone: Hinweis "Zum Home-Bildschirm"
@@ -980,7 +980,7 @@ body.soraya-invite #quickStartCard{display:none}
 .lang-option.active{border-color:var(--gold); background:rgba(201,168,106,.12); color:var(--gold-soft); font-weight:600}
 .lang-option:focus-visible{outline:2px solid var(--gold-soft); outline-offset:2px}
 .lang-picker-compact{grid-template-columns:repeat(4,1fr); gap:6px; margin:0 0 var(--s3)}
-.lang-picker-compact .lang-option{min-height:38px; padding:6px 4px; font-size:12px; flex-direction:column; gap:2px}
+.lang-picker-compact .lang-option{min-height:38px; padding:6px 4px; font-size:13px; flex-direction:column; gap:2px}
 
 /* ---------- Analyse laeuft (Hintergrund-Auftrag) ---------- */
 .ana-progress{display:flex; gap:var(--s3); align-items:flex-start; margin:var(--s3) 0; padding:var(--s3);
@@ -1004,16 +1004,16 @@ body.soraya-invite #quickStartCard{display:none}
 .ana-bar{height:6px; border-radius:3px; background:rgba(195,183,218,.12); overflow:hidden}
 .ana-bar i{display:block; height:100%; width:3%; border-radius:3px;
   background:linear-gradient(90deg, var(--gold-deep), var(--gold-soft)); transition:width .9s ease}
-.ana-time{margin:var(--s1) 0 var(--s2); font-size:13px; color:var(--mist)}
-.ana-steps{list-style:none; margin:0 0 var(--s2); padding:0; font-size:13px; color:var(--mist-faint)}
+.ana-time{margin:var(--s1) 0 var(--s2); font-size:14px; color:var(--mist)}
+.ana-steps{list-style:none; margin:0 0 var(--s2); padding:0; font-size:14px; color:var(--mist-faint)}
 .ana-steps li{position:relative; padding-left:20px; margin:3px 0}
 .ana-steps li::before{content:"○"; position:absolute; left:0; color:var(--mist-faint)}
 .ana-steps li.done{color:var(--mist)}
 .ana-steps li.done::before{content:"✓"; color:var(--gold)}
 .ana-steps li.active{color:var(--gold-soft)}
 .ana-steps li.active::before{content:"✦"; color:var(--gold-soft)}
-.ana-hint{margin:0; font-size:12.5px; color:var(--mist-dim); line-height:1.5}
-.ana-net{margin:var(--s1) 0 0; font-size:12.5px; color:var(--gold)}
+.ana-hint{margin:0; font-size:13.5px; color:var(--mist-dim); line-height:1.5}
+.ana-net{margin:var(--s1) 0 0; font-size:13.5px; color:var(--gold)}
 /* waehrend der Partner-Vergleich laeuft: kein leerer Statusrahmen, Knopf sichtbar gesperrt */
 #synastryText:empty{display:none}
 .btn:disabled{opacity:.5; cursor:default; filter:none}
@@ -1048,7 +1048,7 @@ body.soraya-invite #quickStartCard{display:none}
 .sk i:nth-child(3n+1){width:92%} .sk i:nth-child(3n+2){width:76%} .sk i:nth-child(3n){width:58%}
 .sk-rows{gap:18px; padding:8px 0}
 .sk-rows i{height:14px}
-.sk-note{display:block; margin-top:var(--s3); font-family:var(--ui); font-size:12.5px; color:var(--mist-dim); line-height:1.5}
+.sk-note{display:block; margin-top:var(--s3); font-family:var(--ui); font-size:13.5px; color:var(--mist-dim); line-height:1.5}
 @media (prefers-reduced-motion:no-preference){
   .sk i{animation:sk-schimmer 1.4s ease-in-out infinite}
 }
@@ -1060,7 +1060,7 @@ body.soraya-invite #quickStartCard{display:none}
 .compat{transition:--score 1s cubic-bezier(.2,.7,.2,1)}
 .energy-ring{transition:--energy 1s cubic-bezier(.2,.7,.2,1)}
 /* Bezeichnung im Energie-Ring lief über den Rand ("rmonisch & off") */
-.energy-ring small{display:inline-block; max-width:70px; line-height:1.25; font-size:9px; letter-spacing:.04em; overflow-wrap:break-word}
+.energy-ring small{display:inline-block; max-width:70px; line-height:1.25; font-size:11.5px; letter-spacing:.04em; overflow-wrap:break-word}
 .compat strong{font-size:30px}
 .c44-synastry-hero .compat{width:128px; height:128px}
 
@@ -1081,18 +1081,18 @@ body.soraya-logged-out #synastry .c44-synastry-hero{display:none !important}
 .syn-result h4{font-size:22px; color:var(--gold-soft); margin:0 0 var(--s3)}
 .syn-counts{display:grid; grid-template-columns:1fr 1fr; gap:var(--s2); margin-bottom:var(--s3)}
 .syn-counts span{display:flex; flex-direction:column; align-items:center; padding:var(--s2); border-radius:var(--r-sm);
-  background:rgba(10,7,20,.4); border:1px solid var(--line-soft); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mist-dim)}
+  background:rgba(10,7,20,.4); border:1px solid var(--line-soft); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--mist-dim)}
 .syn-counts b{font-family:var(--display); font-size:24px; color:var(--gold-soft); letter-spacing:0; line-height:1.1}
 .syn-reading{white-space:normal; font-size:16px}
 .syn-aspects-title{margin-top:var(--s4)}
 .syn-aspects{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
-.syn-aspects li{padding:7px 12px; border-radius:var(--r-pill); border:1px solid var(--line); background:rgba(201,168,106,.06); font-size:12.5px; color:var(--mist)}
+.syn-aspects li{padding:7px 12px; border-radius:var(--r-pill); border:1px solid var(--line); background:rgba(201,168,106,.06); font-size:13.5px; color:var(--mist)}
 .c44-synastry-hero > .btn.block{margin-top:var(--s3)}
 #synastry .c44-synastry-hero label{margin-top:var(--s4)}
 
 /* Kleine Text-Knöpfe ("Erneut versuchen", "Zurück") */
 .link-btn{background:none; border:none; padding:0 2px; color:var(--gold-soft); font:inherit; text-decoration:underline; cursor:pointer}
-.back-link{background:none; border:none; padding:6px 0; margin:0 0 var(--s1); color:var(--gold); font-family:var(--ui); font-size:13px; letter-spacing:.04em; cursor:pointer}
+.back-link{background:none; border:none; padding:6px 0; margin:0 0 var(--s1); color:var(--gold); font-family:var(--ui); font-size:14px; letter-spacing:.04em; cursor:pointer}
 .back-link:hover{color:var(--gold-soft)}
 
 /* Antippbare Karten geben spürbares Feedback */
@@ -1126,7 +1126,7 @@ a.btn{display:inline-flex; align-items:center; justify-content:center}
 
 /* Untere Leiste: nicht aktive Reiter besser lesbar (Kontrast vorher ca. 2,6:1) */
 .tabbar button{color:var(--mist-dim); min-height:48px}
-.tabbar button span{font-size:10.5px; letter-spacing:.03em}
+.tabbar button span{font-size:12px; letter-spacing:.03em}
 .tabbar button.active span{font-weight:600}
 /* Kleine graue Hinweise etwas heller */
 .brand .sub{color:#7d7199}
@@ -1166,18 +1166,18 @@ body.soraya-logged-out.r5-qs-shown #jahrKarte{display:none}   /* nach dem Gratis
 #home > .c46-transit-preview{order:9}
 #home > #peopleCard{order:10}
 #home > #androidInstallCard{order:11}
-.c46-streak{margin:var(--s3) 0 0 !important; padding-top:var(--s2); border-top:1px solid var(--line-soft); font-size:12.5px !important; color:var(--gold) !important; letter-spacing:.02em}
+.c46-streak{margin:var(--s3) 0 0 !important; padding-top:var(--s2); border-top:1px solid var(--line-soft); font-size:13.5px !important; color:var(--gold) !important; letter-spacing:.02em}
 
 /* Gast: Begrüßung kompakter, damit der Schnellstart sofort sichtbar ist */
 body.soraya-logged-out.soraya-no-profile #home .page-title{margin:0 0 var(--s4)}
 body.soraya-logged-out.soraya-no-profile #home .page-title h2{font-size:32px; margin-bottom:var(--s2)}
-body.soraya-logged-out.soraya-no-profile #home .page-title p{font-size:13.5px}
+body.soraya-logged-out.soraya-no-profile #home .page-title p{font-size:14px}
 body.soraya-logged-out .c54-hero-ribbon:not(.is-personal){display:none}
 body.soraya-logged-out.soraya-no-profile .topbar{padding-bottom:var(--s3)}
 .qs-time-toggle{display:block; width:100%; min-height:44px; margin:var(--s3) 0 0; padding:10px 12px; text-align:left;
-  background:none; border:1px dashed var(--line); border-radius:var(--r-sm); color:var(--gold-soft); font:inherit; font-size:13px; cursor:pointer}
+  background:none; border:1px dashed var(--line); border-radius:var(--r-sm); color:var(--gold-soft); font:inherit; font-size:14px; cursor:pointer}
 #qsTimeRow{margin-top:var(--s3)}
-.qs-tomorrow{margin:var(--s3) 0 0 !important; font-size:12.5px !important; color:var(--gold) !important; font-family:var(--ui) !important; line-height:1.5 !important}
+.qs-tomorrow{margin:var(--s3) 0 0 !important; font-size:13.5px !important; color:var(--gold) !important; font-family:var(--ui) !important; line-height:1.5 !important}
 
 /* Gast: keine leeren "Profil speichern"-Karten in der Analyse, keine Woche/Monat ohne Konto */
 body.soraya-logged-out #analysis .c41-analysis-panel,
@@ -1192,7 +1192,7 @@ body.soraya-logged-out #horoscope .c58-period-tabs{display:none !important}
 body{font-variant-numeric:lining-nums}
 .stat b, .energy-ring strong, .compat strong, .invite-score strong, .c41-aspect-cards b, .syn-counts b, .c41-balance-row > b{font-variant-numeric:lining-nums tabular-nums}
 /* Big-Three: "ASZCENDENS"/"ASCENDENTE" passt in die Karte */
-.c4-big-three-grid .eyebrow{letter-spacing:.14em; font-size:9.5px; max-width:100%; overflow-wrap:anywhere}
+.c4-big-three-grid .eyebrow{letter-spacing:.14em; font-size:11.5px; max-width:100%; overflow-wrap:anywhere}
 
 /* ============================================================
    Runde 4 (v38): Feinschliff
@@ -1200,7 +1200,7 @@ body{font-variant-numeric:lining-nums}
 .sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
 /* Formulare: gleichmäßiger Abstand zwischen den Zeilen */
 .form-row, .form-row-3{margin-top:var(--s3)}
-.field-hint{margin:var(--s2) 0 0 !important; font-size:12.5px !important; line-height:1.5 !important; color:var(--mist-dim) !important}
+.field-hint{margin:var(--s2) 0 0 !important; font-size:13.5px !important; line-height:1.5 !important; color:var(--mist-dim) !important}
 /* Kopfzeile: Initiale statt Häkchen */
 #authTopButton.is-avatar{font-family:var(--display); font-size:20px; font-weight:600; color:#2a1c05;
   background:linear-gradient(180deg, var(--gold-soft), var(--gold-deep)); border-color:transparent}
@@ -1219,14 +1219,14 @@ body.soraya-no-profile:not(.soraya-logged-out) #analysis .c41-analysis-panel,
 body.soraya-no-profile:not(.soraya-logged-out) #analysis .c4-reading-card{display:none !important}
 /* Radix */
 .c4-chart-card svg#chartWheel{max-width:360px}
-.wheel-legend{display:flex; justify-content:center; gap:var(--s4); margin-top:var(--s2); font-size:11.5px; color:var(--mist-dim); letter-spacing:.04em}
+.wheel-legend{display:flex; justify-content:center; gap:var(--s4); margin-top:var(--s2); font-size:12.5px; color:var(--mist-dim); letter-spacing:.04em}
 .wheel-legend span{display:inline-flex; align-items:center; gap:8px}
 .wheel-legend i{display:inline-block; width:18px; height:2px; border-radius:2px}
 .wheel-legend .lg-h{background:rgba(228,181,90,.85)}
 .wheel-legend .lg-s{background:rgba(236,122,140,.85)}
-.c4-big-three-grid strong .big-degree{font-size:12px}
+.c4-big-three-grid strong .big-degree{font-size:13px}
 .reading-stale{margin:0 0 var(--s4) !important; padding:var(--s3); border:1px solid var(--line); border-radius:var(--r-sm);
-  background:rgba(201,168,106,.08); font-family:var(--ui) !important; font-size:13.5px !important; line-height:1.55 !important; color:var(--gold-soft) !important}
+  background:rgba(201,168,106,.08); font-family:var(--ui) !important; font-size:14px !important; line-height:1.55 !important; color:var(--gold-soft) !important}
 /* Chat: Antworten aufrecht und gut lesbar, nur die Begrüßung kursiv */
 .bubble.assistant{font-style:normal; font-size:17px; line-height:1.6; max-width:94%}
 .bubble.assistant.greet{font-style:italic}
@@ -1237,7 +1237,7 @@ body.soraya-no-profile:not(.soraya-logged-out) #analysis .c4-reading-card{displa
 .bubble.assistant .rd-h{font-size:18px; margin:var(--s2) 0 6px; color:var(--gold-soft)}
 .bubble.user{font-size:15px}
 .bubble.assistant .c73-report-link{display:block; margin-top:var(--s2); min-height:32px}
-#chat .chat-head p{font-size:12.5px}
+#chat .chat-head p{font-size:13.5px}
 #chatWindow .bubble.assistant p, #chatWindow .bubble.assistant li{font-size:inherit !important; line-height:inherit !important; color:inherit !important; font-family:inherit !important}
 #chatWindow .bubble{scroll-margin-top:var(--s4)}
 .c49-empty-guide .btn{margin-top:var(--s3)}
@@ -1271,7 +1271,7 @@ body.soraya-logged-out .horo-ask{display:none !important}
 .r5-today .card-title{align-items:flex-start}
 .r5-today-head{min-width:0}
 .r5-today-head h4{margin:0}
-.r5-today-date{display:block; margin-top:2px; font-size:12.5px; color:var(--mist-dim); letter-spacing:.02em}
+.r5-today-date{display:block; margin-top:2px; font-size:13.5px; color:var(--mist-dim); letter-spacing:.02em}
 .r5-today-date:empty{display:none}
 .r5-today .c46-focus-layout{align-items:center}
 .r5-today .c46-focus-layout h3{font-size:24px; line-height:1.2}
@@ -1281,20 +1281,20 @@ body.soraya-logged-out .horo-ask{display:none !important}
 .r5-energy .energy-ring::before{inset:7px}
 .r5-energy .energy-ring strong{font-size:24px}
 .r5-energy-info{margin-top:var(--s3); padding:var(--s3); border-radius:var(--r-sm); background:rgba(10,7,20,.32); border:1px solid var(--line-soft)}
-.r5-energy-caption{margin:0 !important; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; font-size:12.5px !important}
-.r5-energy-caption span{text-transform:uppercase; letter-spacing:.14em; font-size:11px; color:var(--gold)}
-.r5-energy-caption b{font-weight:600; color:var(--gold-soft); font-size:13.5px}
-.r5-energy-why{list-style:none; margin:var(--s2) 0 0; padding:0; display:grid; gap:4px; font-size:13px; color:var(--mist); line-height:1.45}
+.r5-energy-caption{margin:0 !important; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; font-size:13.5px !important}
+.r5-energy-caption span{text-transform:uppercase; letter-spacing:.14em; font-size:12.5px; color:var(--gold)}
+.r5-energy-caption b{font-weight:600; color:var(--gold-soft); font-size:14px}
+.r5-energy-why{list-style:none; margin:var(--s2) 0 0; padding:0; display:grid; gap:4px; font-size:14px; color:var(--mist); line-height:1.45}
 .r5-energy-why[hidden]{display:none}
 .r5-energy-why li{display:flex; gap:8px}
 .r5-energy-why li span{flex:none; width:14px; text-align:center}
 .r5-energy-why li.is-plus span{color:var(--gold-soft)}
 .r5-energy-why li.is-minus span{color:#d9a0c8}
 .r5-energy-how{margin-top:var(--s2)}
-.r5-energy-how summary{cursor:pointer; list-style:none; font-size:12.5px; color:var(--gold-soft); min-height:32px; display:inline-flex; align-items:center; gap:6px}
+.r5-energy-how summary{cursor:pointer; list-style:none; font-size:13.5px; color:var(--gold-soft); min-height:32px; display:inline-flex; align-items:center; gap:6px}
 .r5-energy-how summary::-webkit-details-marker{display:none}
-.r5-energy-how summary::before{content:"ⓘ"; font-size:13px; opacity:.9}
-.r5-energy-how p{margin:4px 0 0 !important; font-size:12.5px !important; line-height:1.55; color:var(--mist-dim)}
+.r5-energy-how summary::before{content:"ⓘ"; font-size:14px; opacity:.9}
+.r5-energy-how p{margin:4px 0 0 !important; font-size:13.5px !important; line-height:1.55; color:var(--mist-dim)}
 .r5-today-actions{display:grid; grid-template-columns:1fr 1fr; gap:var(--s2); margin-top:var(--s3)}
 .r5-today-actions .btn{min-height:46px; padding:10px 8px; text-align:center; line-height:1.25}
 #dailyFocusCard{cursor:default}
@@ -1313,15 +1313,15 @@ body.soraya-logged-out.r5-qs-shown #dailyFocusCard{display:none}
 .r5-moon-row .moon-visual svg{width:76px; height:76px}
 .r5-moon-row .c4-center-title, .r5-moon-row .c4-center-muted{text-align:left; margin:0}
 .r5-moon-row .c4-center-title{font-size:19px; margin-bottom:2px}
-.r5-moon-row .c4-center-muted{font-size:13px}
+.r5-moon-row .c4-center-muted{font-size:14px}
 .c46-moon-card .card-title{margin-bottom:var(--s2)}
 
 /* ---- Analyse: Kapitel-Chips ueber langen Deutungen ---- */
 .r5-toc{display:flex; flex-wrap:wrap; gap:8px; margin:var(--s2) 0 var(--s3)}
 .r5-toc[hidden]{display:none}
-.r5-toc-time{flex-basis:100%; font-size:12px; color:var(--mist-dim); letter-spacing:.04em}
+.r5-toc-time{flex-basis:100%; font-size:13px; color:var(--mist-dim); letter-spacing:.04em}
 .r5-chip{min-height:36px; padding:7px 13px; border-radius:var(--r-pill); border:1px solid var(--line); background:rgba(201,168,106,.07);
-  color:var(--gold-soft); font:inherit; font-size:12.5px; line-height:1.25; cursor:pointer; text-align:left;
+  color:var(--gold-soft); font:inherit; font-size:13.5px; line-height:1.25; cursor:pointer; text-align:left;
   transition:background .2s, border-color .2s, transform .12s}
 .r5-chip:hover{background:rgba(201,168,106,.14); border-color:var(--gold-dim)}
 .r5-chip:active{transform:scale(.97)}
@@ -1333,7 +1333,7 @@ body.soraya-logged-out.r5-qs-shown #dailyFocusCard{display:none}
 /* ---- Login: ruhigere Nebenaktionen ---- */
 .login-mini-actions{justify-content:space-between; align-items:center; margin-top:var(--s3)}
 .login-mini-actions .link-btn{flex:none; min-height:44px; display:inline-flex; align-items:center; padding:0 4px;
-  font-size:13.5px; text-decoration:none; color:var(--gold-soft)}
+  font-size:14px; text-decoration:none; color:var(--gold-soft)}
 .login-mini-actions .link-btn:hover{text-decoration:underline}
 body.soraya-register-mode .login-mini-actions{justify-content:center}
 .login-logo{margin-bottom:var(--s4)}
@@ -1358,7 +1358,7 @@ body.soraya-register-mode .login-mini-actions{justify-content:center}
 body:not(.soraya-no-profile) #home .page-title{margin:0 0 var(--s4)}
 body:not(.soraya-no-profile) #home .page-title .eyebrow{display:none}
 body:not(.soraya-no-profile) #home .page-title h2{font-size:30px; line-height:1.15; margin-bottom:var(--s2)}
-body:not(.soraya-no-profile) #home .page-title p{font-size:13.5px}
+body:not(.soraya-no-profile) #home .page-title p{font-size:14px}
 body:not(.soraya-no-profile) #home .c54-hero-ribbon{margin-top:var(--s3)}
 /* Himmel heute: Zeitangabe als kleine Spalte, damit der Text nicht in schmale Zeilen bricht */
 .sky-list{gap:0}
@@ -1366,7 +1366,7 @@ body:not(.soraya-no-profile) #home .c54-hero-ribbon{margin-top:var(--s3)}
 .sky-list .row:first-child{border-top:none; padding-top:2px}
 .sky-list .row .left{align-items:flex-start}
 .sky-list .row .left > :first-child{flex:none; width:20px; text-align:center; margin-top:2px}
-.sky-list .row > span{flex:none; font-size:12px; white-space:nowrap; text-align:right; padding-top:3px; line-height:1.35}
+.sky-list .row > span{flex:none; font-size:13px; white-space:nowrap; text-align:right; padding-top:3px; line-height:1.35}
 /* Kapitel-Chips: eine wischbare Zeile statt hoher Stapel */
 .r5-toc{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-left:calc(-1 * var(--s4)); margin-right:calc(-1 * var(--s4));
   padding:2px var(--s4) 4px; scroll-padding-left:var(--s4);
@@ -1409,7 +1409,7 @@ body:not(.soraya-no-profile) #home .c54-hero-ribbon{margin-top:var(--s3)}
 }
 
 /* Lange Woerter (z. B. ungarisch "FESZÜLTSÉG") passen auch auf schmalen Handys */
-@media (max-width:420px){ .c41-aspect-cards span{font-size:9.5px; letter-spacing:.03em} }
+@media (max-width:420px){ .c41-aspect-cards span{font-size:11.5px; letter-spacing:.03em} }
 
 /* ============================================================
    Runde 6 (v44): ruhiger & edler – feinere Knöpfe, kurze Texte
@@ -1478,13 +1478,13 @@ body:not(.soraya-no-profile) #home .c54-hero-ribbon{margin-top:var(--s3)}
 .r5-chip, .chat-suggestions button{
   min-height:40px; padding:0 15px; border-radius:var(--r-pill); display:inline-flex; align-items:center;
   border:1px solid var(--line); background:rgba(255,255,255,.025); color:var(--mist);
-  font-family:var(--ui); font-size:13.5px; font-weight:500; line-height:1.25;
+  font-family:var(--ui); font-size:14px; font-weight:500; line-height:1.25;
 }
 @media (hover:hover){.r5-chip:hover, .chat-suggestions button:hover{border-color:var(--gold-line); color:var(--gold-soft); background:rgba(201,168,106,.06)}}
-.syn-aspects li{padding:6px 12px; font-size:13px; border-color:var(--line-soft); background:rgba(255,255,255,.025)}
+.syn-aspects li{padding:6px 12px; font-size:14px; border-color:var(--line-soft); background:rgba(255,255,255,.025)}
 .lang-option{min-height:44px; font-size:14px; background:transparent; border-color:var(--line-soft)}
 .lang-option.active{background:rgba(201,168,106,.10); border-color:var(--gold-line)}
-.lang-picker-compact .lang-option{min-height:44px; padding:6px 4px; font-size:12.5px; gap:1px; font-weight:500}
+.lang-picker-compact .lang-option{min-height:44px; padding:6px 4px; font-size:13.5px; gap:1px; font-weight:500}
 
 /* ---- Segment-Umschalter (Tag/Woche/Monat, Login/Registrieren): ruhig statt goldener Block ---- */
 .c58-period-tabs, .login-tabs{padding:3px; gap:2px; background:rgba(10,7,20,.45); border:1px solid var(--line-soft)}
@@ -1498,7 +1498,7 @@ body:not(.soraya-no-profile) #home .c54-hero-ribbon{margin-top:var(--s3)}
   border-color:rgba(201,168,106,.16); box-shadow:0 12px 32px rgba(0,0,0,.45)}
 .tabbar button{min-height:46px; gap:3px; padding:5px 2px}
 .tabbar button svg{width:21px; height:21px}
-.tabbar button span{font-size:10.5px}
+.tabbar button span{font-size:12px}
 .tabbar button.active::after{bottom:-1px; width:3px; height:3px; box-shadow:none}
 
 /* ---- Runde Icon-Knöpfe oben ---- */
@@ -1539,16 +1539,16 @@ body:not(.soraya-no-profile) #home .c54-hero-ribbon{margin-top:var(--s3)}
 .r5-energy-info > summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:var(--s2); min-height:48px; padding-top:var(--s2)}
 .r5-energy-info > summary::-webkit-details-marker{display:none}
 .r5-energy-caption{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px}
-.r5-why{flex:none; display:inline-flex; align-items:center; gap:7px; padding-right:3px; white-space:nowrap; font-size:13.5px; color:var(--gold-soft)}
+.r5-why{flex:none; display:inline-flex; align-items:center; gap:7px; padding-right:3px; white-space:nowrap; font-size:14px; color:var(--gold-soft)}
 .r5-why::after{content:""; width:6px; height:6px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
   transform:translateY(-2px) rotate(45deg); transition:transform .3s var(--ease)}
 .r5-energy-info[open] .r5-why::after{transform:translateY(1px) rotate(-135deg)}
 .r5-energy-info .r5-energy-why{margin:var(--s1) 0 var(--s2)}
-.r5-energy-how-text{margin:0 0 var(--s1) !important; font-size:12.5px !important; line-height:1.55; color:var(--mist-dim)}
+.r5-energy-how-text{margin:0 0 var(--s1) !important; font-size:13.5px !important; line-height:1.55; color:var(--mist-dim)}
 .r5-energy-how-text b{color:var(--mist); font-weight:600}
 .c46-streak{border-top:0; padding-top:0}
 /* Kern-Karte: kleine Knöpfe oben rechts */
-.c4-kern-knoepfe .btn{min-height:36px; padding:0 13px; font-size:13px}
+.c4-kern-knoepfe .btn{min-height:36px; padding:0 13px; font-size:14px}
 /* Onboarding-Schritte: Text-Links statt drei Knöpfe */
 .c49-steps .text-link{flex:none}
 /* Deine Menschen */
@@ -1561,7 +1561,7 @@ body:not(.soraya-no-profile) #home .c54-hero-ribbon{margin-top:var(--s3)}
 .store-btn::before{content:""; width:16px; height:16px; flex:none;
   background:conic-gradient(from 45deg, #34a853 0 25%, #fbbc04 0 50%, #ea4335 0 75%, #4285f4 0);
   clip-path:polygon(8% 0, 92% 50%, 8% 100%); border-radius:2px}
-#androidInstallCard .c4-muted{font-size:13.5px}
+#androidInstallCard .c4-muted{font-size:14px}
 
 /* Analyse */
 .c4-reading-card .c4-action-row{justify-content:flex-start}
@@ -1598,7 +1598,7 @@ body:not(.soraya-no-profile) #home .c54-hero-ribbon{margin-top:var(--s3)}
 /* Chat */
 .c43-chat-footer{flex-wrap:wrap}
 .c43-chat-footer .btn{color:var(--mist); border-color:var(--line-soft)}
-.c73-report-head{min-height:36px; padding:0 12px; font-size:12px}
+.c73-report-head{min-height:36px; padding:0 12px; font-size:13px}
 
 /* Profil */
 #profileAuthButton{margin-top:var(--s3)}
@@ -1618,7 +1618,7 @@ body:not(.soraya-no-profile) #home .c54-hero-ribbon{margin-top:var(--s3)}
 .login-mini-actions .link-btn{font-size:14px}
 #loginSubmitButton, #newPasswordButton{margin-top:var(--s4)}
 .login-shell .qs-login-link{display:flex}
-.field-hint + .more-toggle{font-size:13px}
+.field-hint + .more-toggle{font-size:14px}
 
 /* ============================================================
    Runde 7 (v45): radikal reduziert – pro Bildschirm EIN Fokus,
@@ -1634,16 +1634,16 @@ body.soraya-logged-out.soraya-no-profile #home .page-title h2{font-size:28px; li
 #home .page-title{margin:0 0 var(--s4); display:flex; flex-wrap:wrap; align-items:center; column-gap:var(--s3)}
 #home .page-title h2{flex-basis:100%}
 #home .c54-hero-ribbon{margin-top:var(--s3)}
-.r6-share{margin-top:var(--s3); font-size:13.5px}
+.r6-share{margin-top:var(--s3); font-size:14px}
 .r6-share::after{content:none}
-.r6-share::before{content:"↗"; font-size:13px}
+.r6-share::before{content:"↗"; font-size:14px}
 /* Doppelte Kern-Karte (Zeichen stehen schon oben als Chips) */
 #home .c46-hero-dashboard{display:none !important}
 
 /* Dein Tag: kompakt – Wert, Überschrift, eine Zeile, eine Aktion */
 .r5-today .card-title h4{display:none}
 .r5-today .card-title{margin-bottom:var(--s2)}
-.r5-today-date{margin:0; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold)}
+.r5-today-date{margin:0; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold)}
 .r5-today .c46-focus-layout h3{font-size:22px}
 .r5-today #dailyFocusText{font-size:14.5px; margin-top:2px}
 .r5-today-actions{display:flex; align-items:center; gap:var(--s4); margin-top:var(--s3)}
@@ -1656,7 +1656,7 @@ body.soraya-logged-out.soraya-no-profile #home .page-title h2{font-size:28px; li
 .r6-row{display:grid; grid-template-columns:28px 1fr; column-gap:var(--s3); padding:var(--s3) 0; border-top:1px solid var(--line-soft)}
 .r6-row:first-child{border-top:0}
 .r6-row > b{font-size:18px; line-height:1; padding-top:2px; text-align:center; color:var(--gold-soft)}
-.r6-row .eyebrow{display:block; margin:0 0 2px; font-size:10px}
+.r6-row .eyebrow{display:block; margin:0 0 2px; font-size:12px}
 .r6-row p{margin:0; font-size:14.5px; line-height:1.55; color:var(--mist)}
 .r6-row .more-toggle{min-height:34px}
 .r6-rows .c42-affirmation{margin:0; padding:var(--s3) 0 var(--s2); border-top:1px solid var(--line-soft); text-align:center}
@@ -1709,7 +1709,7 @@ body.soraya-horo-empty #horoRows{display:none}
 .login-logo{margin-bottom:var(--s3)}
 .login-logo .sigil img{width:56px; height:auto}
 .lang-picker-compact .lang-option span[aria-hidden]{display:none}
-.lang-picker-compact .lang-option{min-height:40px; font-size:13px}
+.lang-picker-compact .lang-option{min-height:40px; font-size:14px}
 .login-mini-actions{justify-content:space-between}
 /* Partner: Einladen ohne Erklärsatz, „Zweite Person anlegen“ aufklappbar */
 .invite-share-card > p{display:none}
@@ -1732,7 +1732,7 @@ details.r6-row{display:block; padding:0}
 details.r6-row > summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:var(--s3); min-height:52px}
 details.r6-row > summary::-webkit-details-marker{display:none}
 details.r6-row > summary b{flex:none; width:28px; font-size:18px; text-align:center; color:var(--gold-soft)}
-details.r6-row > summary .eyebrow{flex:1; margin:0; font-size:11px}
+details.r6-row > summary .eyebrow{flex:1; margin:0; font-size:12.5px}
 details.r6-row > summary i{flex:none; width:7px; height:7px; margin-right:4px; border-right:1.5px solid var(--gold-soft); border-bottom:1.5px solid var(--gold-soft);
   transform:translateY(-2px) rotate(45deg); transition:transform .3s var(--ease)}
 details.r6-row[open] > summary i{transform:translateY(2px) rotate(-135deg)}
@@ -1742,7 +1742,7 @@ details.r6-row > p{margin:0 0 var(--s3) calc(28px + var(--s3)) !important; font-
 
 /* Folge Soraya (über der Fußzeile): runde Symbole der Marken-Profile */
 .social-footer{display:flex; flex-direction:column; align-items:center; gap:10px; margin:28px 0 4px}
-.social-titel{font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; color:var(--gold-soft)}
+.social-titel{font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--gold-soft)}
 .social-icons{display:flex; gap:12px}
 .social-footer a{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%;
   border:1px solid rgba(201,168,106,.35); color:var(--gold-soft); transition:color .2s, border-color .2s, background .2s}
@@ -1798,7 +1798,7 @@ body.soraya-logged-out:not(.r5-qs-shown) #quickStartCard{border-color:rgba(231,2
 .r7-monat p{margin:0 0 10px}
 .r7-himmel{border-left:2px solid var(--gold,#e6cf9c);padding-left:12px}
 .r7-tipp{color:#fff3d6}
-.r7-tag,.r7-werte{font-size:13px;opacity:.85}
+.r7-tag,.r7-werte{font-size:14px;opacity:.85}
 .r7-schluss{text-align:center}
 #jahrInhalt .c4-action-row .btn{white-space:nowrap}
 .r7-mitte{text-align:center}
@@ -1816,7 +1816,7 @@ body.soraya-logged-out:not(.r5-qs-shown) #quickStartCard{border-color:rgba(231,2
 .r7-rest{color:var(--gold,#e6cf9c);font-size:15px;margin:4px 0 14px}
 .r7-wusstest{min-height:4.8em;border-left:2px solid rgba(230,207,156,.4);padding:2px 0 2px 12px;transition:opacity .5s}
 .r7-wusstest.weg{opacity:0}
-.r7-klein{font-size:13px;margin-top:12px}
+.r7-klein{font-size:14px;margin-top:12px}
 @media (prefers-reduced-motion:reduce){.r7-sanduhr svg,.r7-sand-oben,.r7-sand-unten,.r7-strahl{animation:none}}
 .r7-bezug{color:#f6e3b4;font-style:italic}
 
@@ -1826,3 +1826,11 @@ body.soraya-no-profile:not(.soraya-logged-out) #profile > *{order:2}
 body.soraya-no-profile:not(.soraya-logged-out) #profile > .page-title{order:0}
 body.soraya-no-profile:not(.soraya-logged-out) #profile > .c45-birth-card{order:1}
 body.soraya-no-profile:not(.soraya-logged-out) #profile > .c45-profile-hero{display:none}
+
+/* 22.12. Besser lesbar: Schrift mindestens 11,5-12 px (oben angepasst); Gaeste sehen keine leeren Bereiche */
+body.soraya-logged-out #analysis .c4-chart-card,
+body.soraya-logged-out #analysis .c4-big-three-grid,
+body.soraya-logged-out #chat .c43-chat-card{display:none !important}
+.transit-list .row .fach{display:block; margin-top:2px; font-size:12px; color:var(--mist-dim); opacity:.85}
+.transit-list .row h4{text-wrap:balance}
+body.soraya-logged-out #chat.section.active{min-height:0}

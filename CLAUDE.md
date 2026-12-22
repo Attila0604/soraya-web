@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v66`, `APP_VERSION` in `app.js` = `web-v66`).
+  `soraya-v67`, `APP_VERSION` in `app.js` = `web-v67`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
 - Funktionen: Schnellstart ohne Konto (Sonne/Mond), Profil, Geburtshoroskop/Radix, Tageshoroskop,
@@ -74,6 +74,9 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   (`user_metadata.soraya_start`, `login.js startDaten`), weil die Bestätigungs-Mail oft in einem anderen Browser aufgeht; nach dem Speichern des
   Profils gelöscht. `?willkommen=1` nach der Anmeldung → neues Konto ins vorausgefüllte Profil, danach zum gewünschten Bereich
   (`soraya_start_ziel`, von der Startseite = `jahr`). Frisch geöffnete Links `?section=…` führen in den Bereich, Neuladen/normaler Start bleibt auf Home.
+- **Besser lesbar (22.12., v67):** Schriftgrößen in `soraya.css` mindestens 11,5–12 px (nichts Kleineres mehr einführen). Gäste sehen in Analyse und
+  Chat nur die Konto-Karte (keine leeren Bereiche). „Was heute auf dich wirkt“ in Alltagsworten (`transitAlltag`), Fachbegriff klein darunter.
+  „Vollmond“/„Neumond“ nur am genauen Tag (`phaseGenau`).
 - Logo „Portal“ (Art-déco-Bogen mit Mond und Stern) in `brand/`, Favicons/Icons im Root.
 - **Jahreshoroskop + PDFs – LIVE seit 29.11.** (Freigabe Attila nach zwei Gutachten-Runden): Web `JAHR_AKTIV = true` in `app.js`;
   Engine an, Railway `JAHR_AKTIV=0` schaltet aus. Lebensphasen nach Alter (`jahr.lebensphase`), harte Phasen nach Stärke
