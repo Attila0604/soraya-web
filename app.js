@@ -50,7 +50,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v66";
+  const APP_VERSION = "web-v67";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2508,6 +2508,20 @@
       : escapeHtml(t("{greeting}.", { greeting })) + '<br><span class="gold" id="heroName">' + escapeHtml(t("Willkommen bei Soraya.")) + "</span>";
   }
 
+  // Der Himmel nennt auch den Tag vor und nach dem genauen Termin „Vollmond“ bzw. „Neumond“ -- hier nur am Tag selbst,
+  // sonst zu- bzw. abnehmend (passend zu „Der Himmel heute“, wo der genaue Termin steht).
+  function phaseGenau(index, moonSky) {
+    if (index !== 0 && index !== 4) return index;
+    const next = Date.parse((index === 4 ? moonSky.next_full_moon : moonSky.next_new_moon) || "");
+    if (!next) return index;
+    const heute = new Date().toDateString();
+    const kommt = next - Date.now() < 10 * 86400000;
+    const termin = new Date(kommt ? next : next - 29.530588853 * 86400000);
+    if (termin.toDateString() === heute) return index;
+    const davor = termin.getTime() > Date.now();
+    return index === 4 ? (davor ? 3 : 5) : (davor ? 7 : 1);
+  }
+
   function renderMoon() {
     if (skyToday && skyToday.moon) { applySkyMoon(); return; }
     const synodic = 29.530588853;
@@ -2516,9 +2530,10 @@
     const age = ((now - reference) % synodic + synodic) % synodic;
     const illum = Math.round(((1 - Math.cos((2 * Math.PI * age) / synodic)) / 2) * 100);
 
-    const bounds = [1.85, 5.5, 9.2, 12.9, 16.6, 20.3, 23.99];
+    // „Neumond“/„Vollmond“ nur rund um den genauen Tag (22.12.: bei 96 % stand schon „Vollmond“ da)
+    const bounds = [0.5, 6.4, 8.4, 14.27, 15.27, 21.1, 23.1, 29.03];
     let index = bounds.findIndex((limit) => age < limit);
-    if (index < 0) index = 7;
+    if (index < 0) index = 0;
     const label = ASTRO ? ASTRO.moonPhase(index) : ["Neumond", "Zunehmende Sichel", "Erstes Viertel", "Zunehmender Mond", "Vollmond", "Abnehmender Mond", "Letztes Viertel", "Abnehmende Sichel"][index];
 
     setText("moonPhase", label);
@@ -3425,9 +3440,29 @@
     return t(from) + " → " + t(to) + " · " + t(how);
   }
 
-  function transitRow(glyph, title, sub, right = "") {
+  // Alltagsworte statt „Neptun Quadrat Neptun“ (22.12.): worum geht es (Geburtsplanet) und wie fuehlt es sich an (Winkel).
+  // Der Fachbegriff steht klein darunter -- nur die Hauptwinkel, sonst bleibt die bisherige Erklaerung.
+  const NATAL_ALLTAG = {
+    Sun: "Dein Selbstvertrauen", Moon: "Deine Gefühle", Mercury: "Deine Gedanken und Gespräche", Venus: "Liebe und Nähe",
+    Mars: "Deine Energie", Jupiter: "Deine Zuversicht", Saturn: "Deine Pflichten", Uranus: "Dein Wunsch nach Freiheit",
+    Neptune: "Deine Intuition", Pluto: "Deine innere Kraft", Ascendant: "Deine Wirkung auf andere"
+  };
+  function transitAlltag(aspect) {
+    const thema = NATAL_ALLTAG[aspect.natal];
+    const art = String(aspect.type || "").toLowerCase();
+    if (!thema) return null;
+    const satz = art === "trine" || art === "sextile" ? "Hier läuft es gerade leichter."
+      : art === "square" || art === "opposition" ? "Hier hilft dir gerade etwas Geduld."
+      : art === "conjunction" ? "Das spürst du gerade besonders stark." : "";
+    return satz ? { thema: t(thema), satz: t(satz) } : null;
+  }
+  function transitFach(a) {
+    return [trPlanet(a.transit || a.transit_de), ASTRO ? ASTRO.aspect(a.type || a.type_de).toLowerCase() : a.type_de, trPlanet(a.natal || a.natal_de)].filter(Boolean).join(" – ");
+  }
+
+  function transitRow(glyph, title, sub, right = "", fach = "") {
     return '<div class="row"><div class="left"><span class="orb-sm">' + escapeHtml(glyph) + '</span><div><h4>' +
-      escapeHtml(title) + '</h4><p>' + escapeHtml(sub) + '</p></div></div><span>' + escapeHtml(right) + '</span></div>';
+      escapeHtml(title) + '</h4><p>' + escapeHtml(sub) + (fach ? '<small class="fach">' + escapeHtml(fach) + "</small>" : "") + '</p></div></div><span>' + escapeHtml(right) + '</span></div>';
   }
 
   let shownEnergy = null;
@@ -3442,7 +3477,7 @@
     why.innerHTML = drivers.map((d) => {
       const title = [trPlanet(d.transit || d.transit_de), ASTRO ? ASTRO.aspect(d.type || d.type_de) : d.type_de, trPlanet(d.natal || d.natal_de)].filter(Boolean).join(" ");
       return '<li class="' + (d.plus ? "is-plus" : "is-minus") + '"><span aria-hidden="true">' + (d.plus ? "↗" : "↘") + "</span>" +
-        escapeHtml(title) + " · " + escapeHtml(d.plus ? t("gibt Rückenwind") : t("fordert dich")) + "</li>";
+        escapeHtml(NATAL_ALLTAG[d.natal] ? t(NATAL_ALLTAG[d.natal]) : title) + " · " + escapeHtml(d.plus ? t("gibt Rückenwind") : t("fordert dich")) + "</li>";
     }).join("");
     why.hidden = false;
   }
@@ -3483,7 +3518,9 @@
       const CORE = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"].concat(birth.hour != null && birth.hour !== "" ? ["Ascendant"] : []);
       const isMain = (a) => MAJOR.indexOf(String(a.type || "").toLowerCase()) >= 0 && CORE.indexOf(a.transit) >= 0 && CORE.indexOf(a.natal) >= 0;
       const ranked = planetAspects.filter(isMain).concat(planetAspects.filter((a) => !isMain(a)));
-      const aspects = ranked.slice(0, 3);
+      // je Lebensbereich nur der engste Winkel -- sonst stuende dasselbe Thema mit zwei verschiedenen Aussagen da
+      const themen = new Set();
+      const aspects = ranked.filter((a) => { const k = a.natal || a.natal_de; if (themen.has(k)) return false; themen.add(k); return true; }).slice(0, 3);
       if (!aspects.length) {
         setHomeTransits(transitRow("☾", t("Ruhiger Himmel"), t("Gerade keine engen Transite.")));
         return;
@@ -3493,6 +3530,8 @@
       const rowHtml = aspects.map((aspect) => {
         const movement = aspect.movement === "Applying" ? t("im Kommen") : aspect.movement === "Separating" ? t("klingt ab") : t("aktiv");
         const title = [trPlanet(aspect.transit || aspect.transit_de), ASTRO ? ASTRO.aspect(aspect.type || aspect.type_de) : aspect.type_de, trPlanet(aspect.natal || aspect.natal_de)].filter(Boolean).join(" ");
+        const alltag = transitAlltag(aspect);
+        if (alltag) return transitRow(planetGlyph(aspect.natal), alltag.thema, alltag.satz, "", transitFach(aspect));
         const meaning = transitMeaning(aspect);
         return transitRow(planetGlyph(aspect.transit_de), title || t("Transit"), meaning ? meaning + " · " + movement : movement, aspect.movement === "Applying" ? "↗" : "↘");
       });
@@ -4133,7 +4172,7 @@
   function skyRows(sky) {
     const rows = [];
     const moon = sky.moon || {};
-    const phase = ASTRO && moon.phase_index != null ? ASTRO.moonPhase(moon.phase_index) : (ASTRO && ASTRO.moonPhaseIndexOf(moon.phase) >= 0 ? ASTRO.moonPhase(ASTRO.moonPhaseIndexOf(moon.phase)) : moon.phase);
+    const phase = ASTRO && moon.phase_index != null ? ASTRO.moonPhase(phaseGenau(moon.phase_index, sky)) : (ASTRO && ASTRO.moonPhaseIndexOf(moon.phase) >= 0 ? ASTRO.moonPhase(ASTRO.moonPhaseIndexOf(moon.phase)) : moon.phase);
     // Die Mondphasen-Karte direkt darueber zeigt Zeichen und Licht schon -> hier nicht doppelt
     if (!$("moonVisual")) rows.push(transitRow("☾", t("Mond in {sign}", { sign: trSign(moon.sign || moon.sign_de) || "–" }), (phase || t("Mondphase")) + " · " + t("{value} % beleuchtet", { value: moon.illumination ?? "–" })));
 
@@ -4170,13 +4209,13 @@
       setText("heroSub", t("Heute wandert der Mond durch {sign} – hier ist, was das für dich bedeutet.", { sign: moonSign }));
     }
 
-    if (moon.phase_index != null && ASTRO) setText("moonPhase", ASTRO.moonPhase(moon.phase_index));
+    if (moon.phase_index != null && ASTRO) setText("moonPhase", ASTRO.moonPhase(phaseGenau(moon.phase_index, skyToday)));
     else if (moon.phase) setText("moonPhase", moon.phase);
     if (moon.illumination !== undefined) {
       setText("moonIllum", (moonSign ? t("Mond in {sign}", { sign: moonSign }) + " · " : "") + t("{value} % beleuchtet", { value: moon.illumination }));
       // Bild aus den genauen Werten des Servers (die eigene Rechnung nutzt nur den mittleren Mondmonat)
       const winkel = Math.acos(Math.max(-1, Math.min(1, 1 - 2 * Number(moon.illumination) / 100))) * 180 / Math.PI;
-      const zunehmend = moon.phase_index == null ? true : Number(moon.phase_index) < 4;
+      const zunehmend = moon.phase_index == null ? true : phaseGenau(Number(moon.phase_index), skyToday) < 4;
       if ($("moonVisual") && Number.isFinite(winkel)) $("moonVisual").innerHTML = moonSvg(zunehmend ? winkel : 360 - winkel);
     }
   }
