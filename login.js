@@ -207,18 +207,20 @@
   function safeSetAfterPath() {
     try {
       if (!localStorage.getItem(LOGIN_KEYS.afterPath)) {
-        localStorage.setItem(LOGIN_KEYS.afterPath, "/?section=profile");
+        localStorage.setItem(LOGIN_KEYS.afterPath, "/");
       }
     } catch (error) {}
   }
 
   function returnToApp(delay) {
-    var target = "/?section=profile";
+    var target = "/";
     try {
-      target = localStorage.getItem(LOGIN_KEYS.afterPath) || "/?section=profile";
-      if (!target || target.indexOf("/login") === 0) target = "/?section=profile";
+      target = localStorage.getItem(LOGIN_KEYS.afterPath) || "/";
+      if (target.charAt(0) !== "/" || target.indexOf("//") === 0 || target.indexOf("/login") === 0) target = "/";
       localStorage.removeItem(LOGIN_KEYS.afterPath);
     } catch (error) {}
+    // willkommen=1: die App weiss, dass gerade angemeldet wurde (neues Konto -> Profil, sonst dorthin, wo man hinwollte)
+    target += (target.indexOf("?") >= 0 ? "&" : "?") + "willkommen=1";
 
     window.setTimeout(function () {
       window.location.href = target;
@@ -405,6 +407,22 @@
     return bestD > 0 && bestD <= 2 ? name + "@" + best : "";
   }
 
+  // Was der Gast schon eingegeben hat (Schnellstart bzw. Profil) und wohin er wollte: kommt mit ins neue Konto, weil die
+  // Bestaetigungs-Mail oft in einem anderen Browser aufgeht. Die App loescht es, sobald das Profil gespeichert ist.
+  function startDaten() {
+    function lies(key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (error) { return null; } }
+    function zahl(v, von, bis) { var n = v === null || v === undefined || v === "" ? NaN : Number(v); return n >= von && n <= bis ? Math.round(n) : null; }
+    var preview = lies("soraya_preview_v1"), entwurf = lies("soraya_profile_draft");
+    var b = entwurf || (preview && preview.birth) || {};
+    var ziel = "";
+    try { ziel = localStorage.getItem("soraya_start_ziel") || ""; } catch (error) {}
+    var d = { day: zahl(b.day, 1, 31), month: zahl(b.month, 1, 12), year: zahl(b.year, 1900, 2100), hour: zahl(b.hour, 0, 23), minute: zahl(b.minute, 0, 59) };
+    if (entwurf) { d.name = text(entwurf.name).slice(0, 80); d.birthplace = text(entwurf.birthplace).slice(0, 120); }
+    if (!d.day || !d.month || !d.year) d = {};
+    if (ziel) d.ziel = ziel.slice(0, 20);
+    return Object.keys(d).length ? d : null;
+  }
+
   async function signUp() {
     if (busy) return;
 
@@ -427,11 +445,14 @@
       setLoginStatus(T("Registrierung läuft ..."));
       var client = getLoginClient();
       var redirectTo = window.location.origin + "/login?return=1";
+      var daten = { lang: (window.SorayaI18n && window.SorayaI18n.lang) || "en" };
+      var start = startDaten();
+      if (start) daten.soraya_start = start;
       var result = await withTimeout(client.auth.signUp({
         email: fields.email,
         password: password,
         // Sprache merken: die Bestaetigungs-Mail (Supabase-Vorlage) waehlt damit DE/EN/HU/IT
-        options: { emailRedirectTo: redirectTo, data: { lang: (window.SorayaI18n && window.SorayaI18n.lang) || "en" } }
+        options: { emailRedirectTo: redirectTo, data: daten }
       }), 15000, "Registrierung dauerte zu lange.");
 
       if (result.error) throw result.error;
