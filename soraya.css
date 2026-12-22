@@ -1819,3 +1819,10 @@ body.soraya-logged-out:not(.r5-qs-shown) #quickStartCard{border-color:rgba(231,2
 .r7-klein{font-size:13px;margin-top:12px}
 @media (prefers-reduced-motion:reduce){.r7-sanduhr svg,.r7-sand-oben,.r7-sand-unten,.r7-strahl{animation:none}}
 .r7-bezug{color:#f6e3b4;font-style:italic}
+
+/* 22.12.: neues Konto ohne Profil -- das Formular steht ganz oben, die Karte mit den leeren Strichen entfaellt */
+body.soraya-no-profile:not(.soraya-logged-out) #profile.active{display:flex; flex-direction:column}
+body.soraya-no-profile:not(.soraya-logged-out) #profile > *{order:2}
+body.soraya-no-profile:not(.soraya-logged-out) #profile > .page-title{order:0}
+body.soraya-no-profile:not(.soraya-logged-out) #profile > .c45-birth-card{order:1}
+body.soraya-no-profile:not(.soraya-logged-out) #profile > .c45-profile-hero{display:none}
