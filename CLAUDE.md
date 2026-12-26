@@ -81,7 +81,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 - Logo „Portal“ (Art-déco-Bogen mit Mond und Stern) in `brand/`, Favicons/Icons im Root.
 - **Jahreshoroskop + PDFs – LIVE seit 29.11.** (Freigabe Attila nach zwei Gutachten-Runden): Web `JAHR_AKTIV = true` in `app.js`;
   Engine an, Railway `JAHR_AKTIV=0` schaltet aus. Lebensphasen nach Alter (`jahr.lebensphase`), harte Phasen nach Stärke
-  (`jahr.harte_phasen`), Punkte gedeckelt (`jahr.begrenze_werte`), ungarischer Feinschliff (`jahres_text.hu_feinschliff`). Analyse-PDF bleibt aktiv. Echter Testlauf: ~2 Min.
+  (`jahr.harte_phasen`), Punkte gedeckelt (`jahr.begrenze_werte`), ungarischer Feinschliff (`ungarisch.feinschliff`). Analyse-PDF bleibt aktiv. Echter Testlauf: ~2 Min.
   (`/public/jahr-status`, `/public/jahr-test`). Startseite-Karte „2027“ (`#jahrKarte`, Gäste → Registrieren), Bereich `#jahr`
   (`?section=jahr`): Start/Status über `/mobile/jahr/start|status` (Hintergrund-Auftrag, ~2 Min.), Motto, 3 Themen,
   Sternstunden, „Hier langsamer“, 12 Monate als Aufklapper; Knöpfe PDF, Teilen (PDF-Datei), Story-Bild (`teileJahr`, `q=teilen-jahr`).
@@ -113,6 +113,9 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   `/public/horoskop-status` (Fehlersuche Tageshoroskop: Versuche + letzter Fehler je Zeichen/Sprache).
   App-Endpunkte unter `/mobile/...`. Statistik für den Agenten: `/internal/statistik`
   (Header `X-Agent-Token` = `AGENT_STATS_TOKEN`, in beiden Diensten gleich).
+- **Horoskope genau (26.12.):** Ohne Geburtszeit keine Achsen, Häuser und Mond-Aspekte (`agents._gesichert`, `chart_engine.ACHSEN`), an Wechseltagen
+  beide Mondzeichen. Woche/Monat = nächste 7/30 Tage, jeder Tag gerechnet (`zeitraum.py`, auch für den Chat). Ungarisch-Regeln und feste
+  Korrekturen für alle Texte in `ungarisch.py`. Tageshoroskop: je Zeichen eigenes Lebensthema + Tipp-Art (`public_content._eigener_blick`).
 - Claude-Modelle per Railway-Variablen (`ANALYSIS_MODEL`, `SYNASTRY_MODEL`, `LEKTORAT_MODEL` …).
 
 ## Soraya-Agent (Marketing-Automatik)
