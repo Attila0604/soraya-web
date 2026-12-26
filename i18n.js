@@ -88,6 +88,11 @@
       text = text.replace(/\{(\w+)\}/g, function (match, name) {
         return vars[name] === undefined || vars[name] === null ? match : String(vars[name]);
       });
+      // Ungarisch: {az:sign} -> „az Oroszlán“ / „a Rák“ (Artikel je nach erstem Buchstaben)
+      text = text.replace(/\{az:(\w+)\}/g, function (match, name) {
+        var wert = vars[name] === undefined || vars[name] === null ? "" : String(vars[name]);
+        return wert ? (/^[aáeéiíoóöőuúüű]/i.test(wert) ? "az " : "a ") + wert : match;
+      });
     }
     return text;
   }
