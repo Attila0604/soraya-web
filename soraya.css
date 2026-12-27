@@ -1850,3 +1850,14 @@ body:not(.soraya-logged-out):not(.soraya-no-profile) #dailyFocusBadge{display:no
 
 /* Eigene 3D-Bilder (Blender, transparent): Mond auf der 2027-Karte */
 .r7-jahr-mond{display:block; width:148px; height:auto; margin:2px auto 10px}
+.r7-portal{display:block; width:150px; height:auto; margin:0 auto 16px}
+/* Kristallkugel: nur solange noch kein Gespraech laeuft */
+.chat-kugel{display:block; width:132px; height:auto; margin:4px auto 14px}
+.chat-card:has(.bubble:not(.greet)) .chat-kugel{display:none}
+/* Zwei Ringe statt des leeren Kreises; mit Ergebnis kommt der Kreis mit der Prozentzahl */
+.compat.leer{display:none}
+.syn-ringe{display:block; width:200px; height:auto; margin:14px auto 20px}
+.compat:not(.leer) + .syn-ringe{display:none}
+/* Im Chat steht die Kugel neben der Begruessung, damit das Schreibfeld sichtbar bleibt */
+.chat-card .chat-kugel{position:absolute; left:var(--s4); top:var(--s4); width:86px; margin:0}
+#chat .chat-card .bubble.greet:only-child{margin:18px 0 18px 104px; max-width:calc(100% - 104px); min-height:72px}
