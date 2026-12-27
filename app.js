@@ -22,12 +22,13 @@
     people: "soraya_people_cache_v1",
     authUser: "soraya_auth_user_id",
     streak: "soraya_streak",
-    daySky: "soraya_day_sky_v1"
+    daySky: "soraya_day_sky_v1",
+    start: "soraya_start_v1"
   };
 
   // Alles, was zu einem bestimmten Nutzer gehoert (bei Benutzerwechsel loeschen)
   const BIRTH_CHANGED_KEY = "soraya_birth_changed_at";
-  const PROFILE_KEYS = [BIRTH_CHANGED_KEY, KEYS.person, KEYS.conv, KEYS.name, KEYS.birth, KEYS.created, KEYS.analyses, KEYS.people, KEYS.streak, KEYS.daySky];
+  const PROFILE_KEYS = [BIRTH_CHANGED_KEY, KEYS.person, KEYS.conv, KEYS.name, KEYS.birth, KEYS.created, KEYS.analyses, KEYS.people, KEYS.streak, KEYS.daySky, KEYS.start];
 
   const LOGIN_PATH = "/login";
 
@@ -50,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v69";
+  const APP_VERSION = "web-v70";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -1539,25 +1540,55 @@
     box.hidden = false;
   }
 
+  // Ruhiger Start (27.12.): Die Karte stand erst klein mit einem Zufallsspruch da und sprang dann auf den laengeren
+  // persoenlichen Text. Jetzt zeigt die Startseite sofort den gemerkten Stand; fehlt der Text von heute noch,
+  // halten Platzhalter-Zeilen die Groesse, bis er da ist.
+  function startMerken(teil) {
+    const alt = readJson(KEYS.start, null);
+    const person = getCurrentPersonId();
+    if (person) writeJson(KEYS.start, { ...(alt && alt.person === person ? alt : {}), ...teil, person });
+  }
+
+  function startStand() {
+    const s = readJson(KEYS.start, null);
+    return s && s.person && s.person === getCurrentPersonId() ? s : null;
+  }
+
+  function zeigeTagesfokus(mood, tip) {
+    const title = $("dailyFocusTitle");
+    if (title) title.dataset.personal = "1";
+    setText("dailyFocusTitle", mood);
+    setText("dailyFocusText", tip);
+    const card = $("dailyFocusCard");
+    if (card) { card.classList.add("is-personal"); card.classList.remove("laedt"); }
+  }
+
+  function zeigeStartSofort() {
+    if (!getCurrentPersonId()) return;
+    const s = startStand() || {};
+    if (s.big && s.geburt === JSON.stringify(readJson(KEYS.birth, null))) renderCoreFromChart({ data: { big_three: s.big, meta: s.meta } });
+    if (s.tag === new Date().toDateString() && s.lang === LANG() && s.mood && s.tip) zeigeTagesfokus(s.mood, s.tip);
+    else if ($("dailyFocusCard")) $("dailyFocusCard").classList.add("laedt");
+  }
+
   // Startseite: "Dein Tag" aus dem eigenen Tageshoroskop (statt Zufallsspruch).
   async function loadDailyFocus() {
     renderStreak();
     setText("todayDate", longDate(new Date()));
-    if (!getCurrentPersonId()) return;
+    const card = $("dailyFocusCard");
+    if (!getCurrentPersonId()) { if (card) card.classList.remove("laedt"); return; }
     try {
       const data = await fetchHoroscope("daily");
       const h = data.data && data.data.horoscope ? data.data.horoscope : {};
       const mood = h.stimmung || data.data.stimmung;
       const tip = h.tipp || data.data.tipp;
       if (!mood || !tip) return;
-      const title = $("dailyFocusTitle");
-      if (title) title.dataset.personal = "1";
-      setText("dailyFocusTitle", mood);
-      setText("dailyFocusText", tip);
-      setText("dailyFocusBadge", t("Dein Tag"));
-      const card = $("dailyFocusCard");
-      if (card) card.classList.add("is-personal");
-    } catch (error) {}
+      zeigeTagesfokus(mood, tip);
+      startMerken({ tag: new Date().toDateString(), lang: LANG(), mood, tip });
+    } catch (error) {
+    } finally {
+      if (card) card.classList.remove("laedt");      // ohne Horoskop: der allgemeine Tagesspruch
+    }
   }
 
   function appendBubble(role, text) {
@@ -1865,12 +1896,15 @@
     } catch (e) { /* still: Chart zeigt dann den Profil-Hinweis */ }
   }
 
+  const geloescht = new Set();     // eine schon laufende Abfrage darf eben geloeschte Personen nicht zurueckbringen
+
   async function loadPeopleFromSupabase(showToast = true) {
     try {
       const data = await callSoraya("/mobile/people/list", null, "GET");
-      const people = data.data && Array.isArray(data.data.people) ? data.data.people : [];
+      const people = (data.data && Array.isArray(data.data.people) ? data.data.people : []).filter((p) => p && !geloescht.has(p.id));
       serverPeople = people;
 
+      writePeopleCache([]);          // der Server ist die Wahrheit: geloeschte Personen verschwinden ueberall
       people.forEach((person) => addPersonToCache(person));
       const hadBirth = !!readJson(KEYS.birth, null);
       const hadPerson = !!getCurrentPersonId();
@@ -2002,6 +2036,30 @@
     }
     updateSynastryNames();
   }
+
+  // Gewaehlte zweite Person loeschen (mit Rueckfrage). Das eigene Profil steht nie in dieser Liste.
+  async function deleteSynastryPerson() {
+    const select = $("synPersonSelect");
+    const id = select && select.value;
+    const row = readPeopleCache().find((p) => p.id === id);
+    if (!row || row.is_self || id === getCurrentPersonId()) return;
+    if (!window.confirm(t("{name} wirklich löschen? Auch eure Vergleiche werden gelöscht. Das lässt sich nicht rückgängig machen.", { name: row.name }))) return;
+    try {
+      await callSoraya("/mobile/people/delete", { person_id: id });
+      geloescht.add(id);
+      writePeopleCache(readPeopleCache().filter((p) => p.id !== id));
+      if (Array.isArray(serverPeople)) serverPeople = serverPeople.filter((p) => p.id !== id);
+      select.value = "";
+      refreshSynastryPeople();
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      renderHomePeople();
+      renderChatSuggestions(false);
+      toast(t("Person gelöscht."));
+    } catch (error) {
+      toast(friendlyError(error, t("Person konnte nicht gelöscht werden.")));
+    }
+  }
+  window.deleteSynastryPerson = deleteSynastryPerson;
 
   async function createSynastryPerson() {
     try {
@@ -2166,6 +2224,7 @@
 
     setText("synBInitial", initials(partner, "?"));
     setText("synBName", partner);
+    if ($("synPersonDelete")) $("synPersonDelete").hidden = !(select && select.value);
   }
 
   function renderSynastryPremium(payload) {
@@ -2478,6 +2537,8 @@
         chartCache = { personId, json };
       }
       renderCoreFromChart(chartCache.json);
+      const d = chartCache.json && (chartCache.json.data || chartCache.json);
+      if (d && d.big_three) startMerken({ big: d.big_three, meta: { time_known: !(d.meta && d.meta.time_known === false) }, geburt: JSON.stringify(birth) });
     } catch (error) {}
   }
 
@@ -4425,6 +4486,8 @@
     quelleAusLink();
     // Zuerst pruefen, ob noch derselbe Nutzer angemeldet ist -- sonst wuerden
     // fremde Profil-Daten kurz angezeigt.
+    // Bis das geklaert ist (abgelaufene Anmeldung = Netzabfrage), nur leere Platzhalter in voller Groesse zeigen.
+    if (localStorage.getItem(KEYS.person) && $("dailyFocusCard")) $("dailyFocusCard").classList.add("laedt");
     const anmeldung = await ensureSameUser();
     startUebernehmen(anmeldung && anmeldung.session);
 
@@ -4434,6 +4497,7 @@
     const storedConversation = localStorage.getItem(KEYS.conv);
     if ($("conversationId") && storedConversation) $("conversationId").value = storedConversation;
 
+    zeigeStartSofort();
     renderMoon();
     renderIdentity();
     renderProfilePreview();
