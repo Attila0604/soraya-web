@@ -390,14 +390,7 @@
         </div>
 
         <div class="card member-only" id="jahrLaeuft" hidden>
-          <div class="r7-sanduhr" aria-hidden="true">
-            <svg viewBox="0 0 60 90" width="64" height="96">
-              <path class="r7-glas" d="M10 6h40M10 84h40M14 6c0 22 14 26 14 39S14 62 14 84M46 6c0 22-14 26-14 39s14 17 14 39"/>
-              <path class="r7-sand-oben" d="M18 14h24c-2 12-10 18-12 26-2-8-10-14-12-26z"/>
-              <path class="r7-sand-unten" d="M18 80c3-10 8-14 12-14s9 4 12 14z"/>
-              <line class="r7-strahl" x1="30" y1="44" x2="30" y2="78"/>
-            </svg>
-          </div>
+          <picture class="bewegt"><source media="(prefers-reduced-motion: reduce)" srcset="/brand/mond-3d.webp"><img class="r7-warten" src="/brand/mond-bewegt.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture>
           <h4 class="r7-mitte">Dein Jahr entsteht</h4>
           <div class="r7-balken"><i id="jahrBalken"></i></div>
           <p class="c4-muted r7-mitte" id="jahrPhase" aria-live="polite">Dein Geburtshoroskop wird berechnet …</p>
@@ -498,7 +491,7 @@
         </div>
 
         <div class="card glow guest-gate guest-only">
-          <img class="chat-kugel" src="/brand/kugel-3d.webp" alt="" width="392" height="480" loading="lazy" decoding="async">
+          <picture class="bewegt kugel"><source media="(prefers-reduced-motion: reduce)" srcset="/brand/kugel-3d.webp"><img class="chat-kugel" src="/brand/kugel-bewegt.webp" alt="" width="392" height="480" loading="lazy" decoding="async"></picture>
           <span class="eyebrow">Kostenloses Konto</span>
           <h4>Frag Soraya, was dich bewegt</h4>
           <p>Der Chat kennt dein Geburtshoroskop und die Transite von heute. Dafür brauchst du ein kostenloses Konto – in einer Minute erledigt.</p>
@@ -513,7 +506,7 @@
             <div><h4>Chat mit Soraya</h4><p>Kennt dein Geburtshoroskop und den Himmel von heute</p></div>
           </div>
           <input id="conversationId" type="hidden" />
-          <img class="chat-kugel" src="/brand/kugel-3d.webp" alt="" width="392" height="480" loading="lazy" decoding="async">
+          <picture class="bewegt kugel"><source media="(prefers-reduced-motion: reduce)" srcset="/brand/kugel-3d.webp"><img class="chat-kugel" src="/brand/kugel-bewegt.webp" alt="" width="392" height="480" loading="lazy" decoding="async"></picture>
           <div class="chat-window" id="chatWindow" aria-live="polite"><div class="bubble assistant greet">Hallo, ich bin Soraya ✨ Was möchtest du heute verstehen?</div></div>
           <div class="chat-suggestions" id="chatSuggestions" aria-label="Vorschläge"></div>
           <label for="chatMessage" class="sr-only">Deine Nachricht</label>
@@ -553,7 +546,7 @@
             <div class="c44-person-orb"><span id="synBInitial">?</span><small id="synBName">Zweite Person</small></div>
           </div>
           <div class="compat leer" id="compatRing" style="--score:0%"><div><strong id="compatScore">–</strong></div></div>
-          <img class="syn-ringe" src="/brand/ringe-3d.webp" alt="" width="480" height="361" loading="lazy" decoding="async">
+          <picture class="bewegt ringe"><source media="(prefers-reduced-motion: reduce)" srcset="/brand/ringe-3d.webp"><img class="syn-ringe" src="/brand/ringe-bewegt.webp" alt="" width="480" height="361" loading="lazy" decoding="async"></picture>
           <button class="btn c44-teilen" id="synTeilen" onclick="teileSynastrie()" hidden>Ergebnis teilen ✦</button>
           <label for="synPersonSelect">Zweite Person</label>
           <select id="synPersonSelect"><option value="">Person wählen…</option></select>

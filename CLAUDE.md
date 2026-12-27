@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v71`, `APP_VERSION` in `app.js` = `web-v71`).
+  `soraya-v72`, `APP_VERSION` in `app.js` = `web-v72`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -82,7 +82,8 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   bis der Text von heute da ist. Weitere Personen löschen: Partner-Bereich → „Person löschen“ (`/mobile/people/delete`, nie das eigene Profil).
 - **3D-Bilder (27.12.):** eigene Blender-Bilder statt Fremdbilder: `brand/mond-3d.webp` (Karte 2027), `kugel-3d` (Chat, nur vor dem Gespräch), `ringe-3d` (Partner,
   nur vor dem Ergebnis: `.compat.leer`), `portal-3d` (Jahr); Landing `brand/tierkreis-3d.webp` + `brand/zeichen-3d/<ari…pis>.webp`; Szenen in
-  `soraya-landing/tools/blender/` (`pip install bpy`, Python 3.11).
+  `soraya-landing/tools/blender/` (`pip install bpy`, Python 3.11). Bewegte Fassungen `*-bewegt.webp` (animiertes WebP, nahtlos) auch in den
+  Wartezeiten (Analyse, Partner, Jahr); `<picture>` zeigt bei „weniger Bewegung“ das Standbild.
 - Logo „Portal“ (Art-déco-Bogen mit Mond und Stern) in `brand/`, Favicons/Icons im Root.
 - **Jahreshoroskop + PDFs – LIVE seit 29.11.** (Freigabe Attila nach zwei Gutachten-Runden): Web `JAHR_AKTIV = true` in `app.js`;
   Engine an, Railway `JAHR_AKTIV=0` schaltet aus. Lebensphasen nach Alter (`jahr.lebensphase`), harte Phasen nach Stärke
