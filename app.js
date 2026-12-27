@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v71";
+  const APP_VERSION = "web-v72";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -1117,7 +1117,7 @@
   }
 
   // Gemeinsame Fortschritts-Anzeige fuer Hintergrund-Auftraege (Analyse, Partner-Vergleich)
-  function jobBox(id, anker) {
+  function jobBox(id, anker, bild = "mond") {
     let box = $(id);
     if (box) return box;
     if (!anker || !anker.parentNode) return null;
@@ -1126,7 +1126,7 @@
     box.className = "ana-progress";
     box.setAttribute("role", "status");
     box.innerHTML = `
-      <div class="ana-orbit" aria-hidden="true"><span class="ana-ring"></span><span class="ana-moon"></span><span class="ana-star"></span></div>
+      <picture class="bewegt ${bild}"><source media="(prefers-reduced-motion: reduce)" srcset="/brand/${bild}-3d.webp"><img class="ana-bild" src="/brand/${bild}-bewegt.webp" alt="" width="320" height="320" decoding="async"></picture>
       <div class="ana-info">
         <p class="ana-step"></p>
         <div class="ana-bar" aria-hidden="true"><i></i></div>
@@ -2333,7 +2333,7 @@
   }
 
   function synRender() {
-    jobRender(jobBox("synastryProgress", $("synastryText")), synState, {
+    jobRender(jobBox("synastryProgress", $("synastryText"), "ringe"), synState, {
       phaseText: synPhaseText,
       hint: t("Du kannst die App ruhig verlassen – das Ergebnis wartet hier auf dich."),
       fails: synFails,
