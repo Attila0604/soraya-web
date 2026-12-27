@@ -80,6 +80,8 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   „Vollmond“/„Neumond“ nur am genauen Tag (`phaseGenau`).
 - **Ruhiger Start (27.12., v70):** Startseite zeigt sofort den gemerkten Stand (`KEYS.start`, `zeigeStartSofort`), Platzhalter `.laedt` halten die Größe,
   bis der Text von heute da ist. Weitere Personen löschen: Partner-Bereich → „Person löschen“ (`/mobile/people/delete`, nie das eigene Profil).
+- **3D-Bilder (27.12.):** eigene Blender-Bilder statt Fremdbilder: `brand/mond-3d.webp` (Karte 2027), Landing `brand/tierkreis-3d.webp`; Szenen in
+  `soraya-landing/tools/blender/` (`pip install bpy`, Python 3.11).
 - Logo „Portal“ (Art-déco-Bogen mit Mond und Stern) in `brand/`, Favicons/Icons im Root.
 - **Jahreshoroskop + PDFs – LIVE seit 29.11.** (Freigabe Attila nach zwei Gutachten-Runden): Web `JAHR_AKTIV = true` in `app.js`;
   Engine an, Railway `JAHR_AKTIV=0` schaltet aus. Lebensphasen nach Alter (`jahr.lebensphase`), harte Phasen nach Stärke

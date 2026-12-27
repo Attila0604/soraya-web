@@ -1847,3 +1847,6 @@ body:not(.soraya-logged-out):not(.soraya-no-profile) #dailyFocusBadge{display:no
 .syn-loeschen{display:block; margin:var(--s1) auto var(--s3)}
 .syn-loeschen[hidden]{display:none}
 .syn-loeschen::after{content:none !important}
+
+/* Eigene 3D-Bilder (Blender, transparent): Mond auf der 2027-Karte */
+.r7-jahr-mond{display:block; width:148px; height:auto; margin:2px auto 10px}
