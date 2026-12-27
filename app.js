@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v70";
+  const APP_VERSION = "web-v71";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2178,7 +2178,7 @@
 
   function resetSynastryResult() {
     setText("compatScore", "–");
-    if ($("compatRing")) $("compatRing").style.setProperty("--score", "0%");
+    if ($("compatRing")) { $("compatRing").style.setProperty("--score", "0%"); $("compatRing").classList.add("leer"); }
     if ($("synResult")) $("synResult").hidden = true;
     if ($("synTeilen")) $("synTeilen").hidden = true;
     status("synastryText", "");
@@ -2283,6 +2283,7 @@
       ? data.data.score_percent
       : Math.min(97, Math.round(35 + Number(points) * 1.9));
 
+    if ($("compatRing")) $("compatRing").classList.remove("leer");
     countUp($("compatScore"), value, "%");
     SYN_TEILEN = { prozent: Math.round(Number(value) || 0), a: ($("synAName") || {}).textContent || t("Du"),
                    b: ($("synBName") || {}).textContent || "", label: data.data && data.data.score_label ? t(data.data.score_label) : "" };
