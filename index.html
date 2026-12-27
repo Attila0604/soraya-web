@@ -246,6 +246,7 @@
 
         <!-- Jahreshoroskop (persoenlich, Mitglieder; Gaeste sehen die Einladung zum Konto) -->
         <div class="card glow r7-jahr-karte" id="jahrKarte">
+          <img class="r7-jahr-mond" src="/brand/mond-3d.webp" alt="" width="480" height="444" loading="lazy" decoding="async">
           <span class="eyebrow">Neu · Persönlich für dich</span>
           <h3 class="r7-jahr-zahl"><span class="gold" id="jahrKarteJahr">2027</span></h3>
           <p>Dein Jahreshoroskop – Monat für Monat aus deinem Geburtshoroskop berechnet. Auch als PDF.</p>
@@ -550,6 +551,7 @@
           <button class="btn c44-teilen" id="synTeilen" onclick="teileSynastrie()" hidden>Ergebnis teilen ✦</button>
           <label for="synPersonSelect">Zweite Person</label>
           <select id="synPersonSelect"><option value="">Person wählen…</option></select>
+          <button class="text-link syn-loeschen" id="synPersonDelete" type="button" onclick="deleteSynastryPerson()" hidden>Person löschen</button>
           <button class="btn gold block" id="synCalcButton" onclick="saveSynastry()">Verbindung berechnen</button>
           <input id="personBId" type="hidden" />
           <div id="synastryText" class="status" aria-live="polite"></div>
