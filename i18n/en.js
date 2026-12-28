@@ -885,5 +885,6 @@ window.SORAYA_STRINGS.en = {
   "Deine Wirkung auf andere": "How you come across",
   "Hier läuft es gerade leichter.": "Things flow more easily here right now.",
   "Hier hilft dir gerade etwas Geduld.": "A little patience helps you here right now.",
-  "Das spürst du gerade besonders stark.": "You feel this especially strongly right now."
+  "Das spürst du gerade besonders stark.": "You feel this especially strongly right now.",
+  "Tippe, um deinen Tag aufzudecken": "Tap to reveal your day"
 };
