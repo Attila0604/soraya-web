@@ -1903,3 +1903,36 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 .c44-synastry-hero.ls-laeuft.ls-da .compat{opacity:1; transition:opacity .6s ease; animation:lsAuf .7s cubic-bezier(.2,.7,.2,1) both}
 .c44-synastry-hero.ls-laeuft picture.ringe{display:none}
 @keyframes lsAuf{from{transform:scale(.6)}to{transform:none}}
+
+/* Radix in Gold (app.js radixEinzeichnen): zeichnet sich beim ersten Anblick ein */
+#chartWheel.w-wartet > g{opacity:0}
+#chartWheel.w-zeichnet .w-rahmen :is(circle,line), #chartWheel.w-zeichnet .w-haus line{stroke-dasharray:1; animation:wStrich 1.1s cubic-bezier(.4,.1,.2,1) both}
+#chartWheel.w-zeichnet .w-rahmen line{animation-delay:.35s}
+#chartWheel.w-zeichnet .w-haus line{animation-delay:.9s; animation-duration:.7s}
+#chartWheel.w-zeichnet .w-zeichen text{animation:wAuf .5s ease both; animation-delay:calc(.5s + var(--i) * .06s)}
+#chartWheel.w-zeichnet .w-haus text{animation:wAuf .5s ease 1.2s both}
+#chartWheel.w-zeichnet .w-pl{transform-origin:210px 210px; animation:wGleiten 1.1s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(1.2s + var(--i) * .08s)}
+#chartWheel.w-zeichnet .w-asp line{stroke-dasharray:1; animation:wStrich .9s ease both; animation-delay:2.6s}
+@keyframes wStrich{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes wAuf{from{opacity:0}to{opacity:1}}
+@keyframes wGleiten{from{opacity:0; transform:rotate(-38deg)}to{opacity:1; transform:none}}
+
+/* Sammelkarten-Effekt (app.js neigeKarten): neigt sich unter dem Finger, goldener Glanz wandert mit */
+.neigt{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .5s cubic-bezier(.2,.7,.2,1); position:relative; overflow:hidden}
+.neigt.glanz{transition:transform .08s linear}
+.neigt::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .4s ease;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,236,190,.22), rgba(255,236,190,.06) 28%, transparent 55%);
+  mix-blend-mode:screen}
+.neigt.glanz::after{opacity:1}
+
+/* Kosmisches Trio (app.js renderCoreFromChart): Sonne, Mond, Aszendent schwingen nacheinander auf einer Bahn herein */
+.c54-hero-ribbon.trio-kommt span{animation:trioBahn .9s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--i,0) * .16s)}
+.c54-hero-ribbon.trio-kommt span b{display:inline-block; animation:trioFunkeln 1.4s ease both; animation-delay:calc(.5s + var(--i,0) * .16s)}
+@keyframes trioBahn{0%{opacity:0; transform:translate(-26px,14px) rotate(-8deg) scale(.85)}60%{opacity:1}100%{transform:none}}
+@keyframes trioFunkeln{0%,100%{text-shadow:none}40%{text-shadow:0 0 10px rgba(255,222,150,.95), 0 0 22px rgba(255,222,150,.5)}}
+@media (prefers-reduced-motion: reduce){
+  #chartWheel.w-wartet > g{opacity:1}
+  #chartWheel.w-zeichnet *{animation:none!important}
+  .c54-hero-ribbon.trio-kommt span, .c54-hero-ribbon.trio-kommt span b{animation:none}
+  .neigt{transform:none}
+}
