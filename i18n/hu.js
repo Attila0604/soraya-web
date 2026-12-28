@@ -885,5 +885,6 @@ window.SORAYA_STRINGS.hu = {
   "Deine Wirkung auf andere": "Ahogyan másokra hatsz",
   "Hier läuft es gerade leichter.": "Itt most könnyebben mennek a dolgok.",
   "Hier hilft dir gerade etwas Geduld.": "Itt most egy kis türelem segít.",
-  "Das spürst du gerade besonders stark.": "Ezt most különösen erősen érzed."
+  "Das spürst du gerade besonders stark.": "Ezt most különösen erősen érzed.",
+  "Tippe, um deinen Tag aufzudecken": "Koppints, és fedd fel a napodat"
 };

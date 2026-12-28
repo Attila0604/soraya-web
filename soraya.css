@@ -1868,3 +1868,38 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 .chat-card picture.kugel{position:absolute; left:var(--s4); top:var(--s4); margin:0}
 .chat-card .chat-kugel{width:86px}
 @media (prefers-reduced-motion:reduce){picture.bewegt{background:none; -webkit-mask:none; mask:none} picture.bewegt img{mix-blend-mode:normal}}
+
+/* 3D-Mond (mond3d.js, WebGL): echte Kugel mit Mondphase von heute, mit dem Finger drehbar.
+   Die Leinwand ist groesser als die Scheibe, damit der goldene Schein Platz hat. Ohne WebGL bleibt das SVG. */
+.moon-visual{position:relative; overflow:visible}
+.moon-visual .mond3d{position:absolute; left:-25%; top:-25%; width:150%; height:150%; cursor:grab; z-index:1}
+.moon-visual .mond3d:active{cursor:grabbing}
+.moon-visual.mond3d-an svg{opacity:0}
+
+/* Tageskarte (app.js tageskarte): verdeckt bis zum Antippen, dreht sich dann in 3D um */
+#dailyFocusCard{position:relative; perspective:1200px}
+.tageskarte{position:absolute; inset:0; z-index:5; border-radius:inherit; border:1px solid rgba(230,207,156,.55); cursor:pointer; padding:20px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; color:var(--gold-soft);
+  background:radial-gradient(120% 80% at 50% 0%, rgba(120,74,190,.35), transparent 60%), linear-gradient(160deg,#241449,#0d0820);
+  transform-origin:50% 50%; backface-visibility:hidden; -webkit-backface-visibility:hidden; font:inherit;
+  box-shadow:inset 0 0 0 6px rgba(11,7,19,.55), inset 0 0 0 7px rgba(230,207,156,.22)}
+.tageskarte .tk-muster{position:absolute; inset:14px; border-radius:calc(var(--r-card, 20px) - 8px); pointer-events:none; opacity:.6;
+  background:repeating-linear-gradient(45deg, rgba(230,207,156,.07) 0 6px, transparent 6px 14px)}
+.tageskarte img{position:relative; width:76px; height:auto; filter:drop-shadow(0 0 18px rgba(233,207,156,.35)); animation:tkSchweben 4s ease-in-out infinite}
+.tageskarte .tk-titel{position:relative; font-family:var(--display); font-size:22px; color:#f6ecd6}
+.tageskarte .tk-hinweis{position:relative; font-size:13.5px; color:var(--gold-soft); border-bottom:1px solid rgba(230,207,156,.4); padding-bottom:2px}
+.tageskarte:focus-visible{outline:2px solid var(--gold-soft); outline-offset:3px}
+@keyframes tkSchweben{50%{transform:translateY(-6px)}}
+#dailyFocusCard.tk-dreht .tageskarte{animation:tkWeg .45s ease-in forwards}
+#dailyFocusCard.tk-dreht > :not(.tageskarte){animation:tkAuf .5s ease-out .4s both}
+@keyframes tkWeg{to{transform:rotateY(90deg); opacity:.4}}
+@keyframes tkAuf{from{transform:rotateY(-90deg); opacity:0}to{transform:none; opacity:1}}
+@media (prefers-reduced-motion: reduce){ .tageskarte img{animation:none} #dailyFocusCard.tk-dreht .tageskarte, #dailyFocusCard.tk-dreht > *{animation:none} }
+
+/* Lichtspiel beim frischen Partner-Ergebnis (app.js lichtspiel): Leinwand ueber dem Ergebnis-Kreis */
+.c44-synastry-hero{position:relative}
+.c44-synastry-hero .lichtspiel{display:block; position:absolute; left:50%; transform:translateX(-50%); z-index:2; pointer-events:none}
+.c44-synastry-hero.ls-laeuft .compat{opacity:0}
+.c44-synastry-hero.ls-laeuft.ls-da .compat{opacity:1; transition:opacity .6s ease; animation:lsAuf .7s cubic-bezier(.2,.7,.2,1) both}
+.c44-synastry-hero.ls-laeuft picture.ringe{display:none}
+@keyframes lsAuf{from{transform:scale(.6)}to{transform:none}}

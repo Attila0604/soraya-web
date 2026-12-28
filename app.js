@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v72";
+  const APP_VERSION = "web-v73";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -1560,7 +1560,34 @@
     setText("dailyFocusTitle", mood);
     setText("dailyFocusText", tip);
     const card = $("dailyFocusCard");
-    if (card) { card.classList.add("is-personal"); card.classList.remove("laedt"); }
+    if (card) { card.classList.add("is-personal"); card.classList.remove("laedt"); tageskarte(card); }
+  }
+
+  // Tageskarte (28.12.): Der persoenliche Tag liegt einmal am Tag wie eine Karte verdeckt bereit und dreht
+  // sich beim Antippen um. Danach bleibt er fuer heute offen (gemerkt je Person und Tag).
+  function tageskarte(card) {
+    const schluessel = "soraya_tag_auf";
+    const heute = new Date().toDateString() + "|" + (getCurrentPersonId() || "");
+    let offen = false;
+    try { offen = localStorage.getItem(schluessel) === heute; } catch (e) {}
+    if (offen || card.querySelector(".tageskarte")) return;
+    const deckel = document.createElement("button");
+    deckel.type = "button";
+    deckel.className = "tageskarte";
+    deckel.setAttribute("aria-label", t("Tippe, um deinen Tag aufzudecken"));
+    deckel.innerHTML = '<span class="tk-muster" aria-hidden="true"></span><img src="/brand/zeichen.svg" alt="" width="84" height="80">' +
+      '<span class="tk-titel"></span><span class="tk-hinweis"></span>';
+    deckel.querySelector(".tk-titel").textContent = t("Dein Tag") + " · " + longDate(new Date());
+    deckel.querySelector(".tk-hinweis").textContent = t("Tippe, um deinen Tag aufzudecken");
+    deckel.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      try { localStorage.setItem(schluessel, heute); } catch (e) {}
+      track("tageskarte_auf");
+      card.classList.add("tk-dreht");
+      const weg = () => { deckel.remove(); card.classList.remove("tk-dreht"); };
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) weg(); else setTimeout(weg, 900);
+    });
+    card.appendChild(deckel);
   }
 
   function zeigeStartSofort() {
@@ -2273,7 +2300,61 @@
   }
 
   // Ergebnis anzeigen (Antwort von /mobile/synastry/save bzw. "ergebnis" aus dem Hintergrund-Auftrag)
-  function zeigeSynastrie(data) {
+  // Lichtspiel (28.12.) fuer ein frisch berechnetes Ergebnis: zwei Lichtkugeln (ihr beide) kreisen aufeinander zu,
+  // verschmelzen mit einem Funkenregen, dann erscheint der Kreis und die Prozentzahl zaehlt hoch.
+  // Bei "weniger Bewegung" oder ohne Canvas direkt das Ergebnis.
+  function lichtspiel(ring, fertig) {
+    const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const box = ring && ring.parentElement;
+    let cv = null, g = null;
+    try { cv = document.createElement("canvas"); g = cv.getContext("2d"); } catch (e) {}
+    if (still || !box || !g) { fertig(); return; }
+    const alt = box.querySelector(".lichtspiel"); if (alt) alt.remove();
+    const W = Math.min(box.clientWidth || 320, 420), H = 190, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.className = "lichtspiel"; cv.setAttribute("aria-hidden", "true");
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+    g.scale(dpr, dpr);
+    box.classList.add("ls-laeuft");
+    ring.classList.remove("leer");                    // Platz halten (unsichtbar), damit nichts springt
+    ring.before(cv);
+    cv.style.top = Math.round(ring.offsetTop + ring.offsetHeight / 2 - H / 2) + "px";
+    const t0 = performance.now(), DAUER = 2300, MITTE = 0.62, funken = [];
+    const kugel = (x, y, r, farbe, a) => {
+      const gr = g.createRadialGradient(x, y, 0, x, y, r * 2.6);
+      gr.addColorStop(0, `rgba(255,250,235,${a})`); gr.addColorStop(0.22, farbe + a + ")"); gr.addColorStop(1, farbe + "0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 2.6, 0, Math.PI * 2); g.fill();
+    };
+    const bild = (now) => {
+      const k = Math.min(1, (now - t0) / DAUER);
+      g.clearRect(0, 0, W, H); g.globalCompositeOperation = "lighter";
+      const cx = W / 2, cy = H / 2;
+      if (k < MITTE) {
+        const e = k / MITTE, ease = 1 - Math.pow(1 - e, 3);
+        const abstand = (1 - ease) * W * 0.34 + 4, winkel = ease * Math.PI * 1.4;
+        const dx = Math.cos(winkel) * abstand, dy = Math.sin(winkel) * abstand * 0.32;
+        kugel(cx - dx, cy - dy, 12, "rgba(236,170,160,", 0.9);
+        kugel(cx + dx, cy + dy, 12, "rgba(170,150,255,", 0.9);
+      } else {
+        const e = (k - MITTE) / (1 - MITTE);
+        if (!funken.length) for (let i = 0; i < 64; i++) {
+          const w = Math.random() * Math.PI * 2, v = 1.2 + Math.random() * 3.4;
+          funken.push({ x: cx, y: cy, vx: Math.cos(w) * v, vy: Math.sin(w) * v - 0.8, l: 1 });
+        }
+        kugel(cx, cy, 18 + e * 30, "rgba(240,210,150,", Math.max(0, 1 - e * 1.1));
+        funken.forEach((f) => {
+          f.x += f.vx; f.y += f.vy; f.vy += 0.05; f.l -= 0.016;
+          if (f.l > 0) { g.fillStyle = `rgba(255,228,170,${f.l})`; g.beginPath(); g.arc(f.x, f.y, 2.2, 0, Math.PI * 2); g.fill(); }
+        });
+      }
+      g.globalCompositeOperation = "source-over";
+      if (k >= MITTE && !box.classList.contains("ls-da")) { box.classList.add("ls-da"); fertig(); }
+      if (k < 1) requestAnimationFrame(bild);
+      else { cv.remove(); box.classList.remove("ls-laeuft", "ls-da"); }
+    };
+    requestAnimationFrame(bild);
+  }
+
+  function zeigeSynastrie(data, neu) {
     const syn = (data.data && data.data.synastry) || {};
     const scoreObj = (data.data && data.data.score) || syn.score || {};
     // score_percent: Backend rechnet Discepolo-Punkte in Prozent um.
@@ -2283,13 +2364,15 @@
       ? data.data.score_percent
       : Math.min(97, Math.round(35 + Number(points) * 1.9));
 
-    if ($("compatRing")) $("compatRing").classList.remove("leer");
-    countUp($("compatScore"), value, "%");
+    const ring = $("compatRing");
+    const zeigen = () => {
+      if (ring) { ring.classList.remove("leer"); ring.style.setProperty("--score", Math.min(100, Number(value) || 0) + "%"); }
+      countUp($("compatScore"), value, "%");
+    };
+    if (neu && ring) { setText("compatScore", "0%"); lichtspiel(ring, zeigen); } else zeigen();
     SYN_TEILEN = { prozent: Math.round(Number(value) || 0), a: ($("synAName") || {}).textContent || t("Du"),
                    b: ($("synBName") || {}).textContent || "", label: data.data && data.data.score_label ? t(data.data.score_label) : "" };
     if ($("synTeilen")) $("synTeilen").hidden = false;
-    if ($("compatRing")) $("compatRing").style.setProperty("--score", Math.min(100, Number(value) || 0) + "%");
-
     renderSynastryDescription({
       synastry: syn,
       percent: value,
@@ -2373,7 +2456,7 @@
     synStop();
     synJobSet(null);
     const data = { data: ergebnis || {} };
-    zeigeSynastrie(data);
+    zeigeSynastrie(data, true);
     track("synastry_done", { source: (ergebnis && ergebnis.source) || "" });
     toast(t("Partner-Vergleich berechnet."));
   }
@@ -2600,12 +2683,19 @@
 
     setText("moonPhase", label);
     setText("moonIllum", t("{value} % beleuchtet", { value: illum }));
-    if ($("moonVisual")) $("moonVisual").innerHTML = moonSvg((age / synodic) * 360);
+    if ($("moonVisual")) zeigeMond((age / synodic) * 360);
   }
 
   // Mond als SVG: echtes Mondbild (brand/mond.webp, gleicher Mond wie in den Posts). Der beleuchtete Teil
   // (Halbkreis auf der Lichtseite plus elliptische Schattengrenze) zeigt das Bild hell, der Rest bleibt im
   // Erdschein sichtbar. elong = Winkel Mond-Sonne (0 Neu, 180 Voll).
+  // SVG bleibt als Fallback darunter; mit WebGL liegt darueber der drehbare 3D-Mond (mond3d.js)
+  function zeigeMond(elong) {
+    const box = $("moonVisual");
+    box.innerHTML = moonSvg(elong);
+    try { if (window.SorayaMond3D) window.SorayaMond3D.zeige(box, elong, { radius: 0.64 }); } catch (e) {}
+  }
+
   function moonSvg(elong) {
     const r = 46, c = 48;
     const e = ((elong % 360) + 360) % 360;
@@ -4278,7 +4368,7 @@
       // Bild aus den genauen Werten des Servers (die eigene Rechnung nutzt nur den mittleren Mondmonat)
       const winkel = Math.acos(Math.max(-1, Math.min(1, 1 - 2 * Number(moon.illumination) / 100))) * 180 / Math.PI;
       const zunehmend = moon.phase_index == null ? true : phaseGenau(Number(moon.phase_index), skyToday) < 4;
-      if ($("moonVisual") && Number.isFinite(winkel)) $("moonVisual").innerHTML = moonSvg(zunehmend ? winkel : 360 - winkel);
+      if ($("moonVisual") && Number.isFinite(winkel)) zeigeMond(zunehmend ? winkel : 360 - winkel);
     }
   }
 

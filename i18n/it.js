@@ -885,5 +885,6 @@ window.SORAYA_STRINGS.it = {
   "Deine Wirkung auf andere": "Come ti vedono gli altri",
   "Hier läuft es gerade leichter.": "Qui ora le cose scorrono più facilmente.",
   "Hier hilft dir gerade etwas Geduld.": "Qui ora ti aiuta un po' di pazienza.",
-  "Das spürst du gerade besonders stark.": "Ora lo senti in modo particolarmente forte."
+  "Das spürst du gerade besonders stark.": "Ora lo senti in modo particolarmente forte.",
+  "Tippe, um deinen Tag aufzudecken": "Tocca per scoprire la tua giornata"
 };
