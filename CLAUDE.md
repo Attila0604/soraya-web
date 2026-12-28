@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v73`, `APP_VERSION` in `app.js` = `web-v73`).
+  `soraya-v74`, `APP_VERSION` in `app.js` = `web-v74`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -90,6 +90,10 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   liegt einmal am Tag verdeckt und dreht sich beim Antippen um (`tageskarte()`, gemerkt in `soraya_tag_auf` je Person+Tag, Ereignis
   `tageskarte_auf`). **Partner-Lichtspiel:** nur bei frisch berechnetem Ergebnis (`zeigeSynastrie(data, true)` aus `synFertig`) kreisen zwei
   Lichtkugeln, verschmelzen mit Funken, dann zählt die Prozentzahl hoch (`lichtspiel()`).
+- **Noch lebendiger (28.12., v74):** **Radix in Gold** – „Dein Himmelsbild“ zeichnet sich beim ersten Anblick ein (Ringe, Zeichen, Häuser,
+  Planeten gleiten an ihren Platz, zuletzt Aspekte; `radixEinzeichnen()`, SVG-Gruppen `.w-rahmen/.w-zeichen/.w-haus/.w-asp/.w-pl`, einmal je
+  Horoskop). **Sammelkarten:** Sonne/Mond/Aszendent-Karten und `#jahrKarte` neigen sich unter Finger/Maus mit goldenem Glanz (`neigeKarten()`, `.neigt`).
+  **Trio:** ☉/☾/AC-Leiste oben auf Home schwingt nacheinander herein (`.trio-kommt`). Alles aus bei „weniger Bewegung“.
 - Logo „Portal“ (Art-déco-Bogen mit Mond und Stern) in `brand/`, Favicons/Icons im Root.
 - **Jahreshoroskop + PDFs – LIVE seit 29.11.** (Freigabe Attila nach zwei Gutachten-Runden): Web `JAHR_AKTIV = true` in `app.js`;
   Engine an, Railway `JAHR_AKTIV=0` schaltet aus. Lebensphasen nach Alter (`jahr.lebensphase`), harte Phasen nach Stärke

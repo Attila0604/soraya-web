@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v73";
+  const APP_VERSION = "web-v74";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2354,6 +2354,36 @@
     requestAnimationFrame(bild);
   }
 
+  // Sammelkarten-Effekt (28.12.): Karten neigen sich unter Finger/Maus, ein goldener Glanz wandert mit.
+  function neigeKarten() {
+    const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) return;
+    document.querySelectorAll(".c41-big-card, #jahrKarte").forEach((k) => {
+      if (k.dataset.neigt) return;
+      k.dataset.neigt = "1";
+      k.classList.add("neigt");
+      let rahmen = 0;
+      const setze = (ev) => {
+        const r = k.getBoundingClientRect();
+        const x = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), y = Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height));
+        cancelAnimationFrame(rahmen);
+        rahmen = requestAnimationFrame(() => {
+          k.style.setProperty("--rx", ((0.5 - y) * 10).toFixed(2) + "deg");
+          k.style.setProperty("--ry", ((x - 0.5) * 12).toFixed(2) + "deg");
+          k.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+          k.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+          k.classList.add("glanz");
+        });
+      };
+      const zurueck = () => { cancelAnimationFrame(rahmen); k.style.setProperty("--rx", "0deg"); k.style.setProperty("--ry", "0deg"); k.classList.remove("glanz"); };
+      k.addEventListener("pointermove", setze);
+      k.addEventListener("pointerdown", setze);
+      k.addEventListener("pointerleave", zurueck);
+      k.addEventListener("pointerup", (ev) => { if (ev.pointerType !== "mouse") zurueck(); });
+      k.addEventListener("pointercancel", zurueck);
+    });
+  }
+
   function zeigeSynastrie(data, neu) {
     const syn = (data.data && data.data.synastry) || {};
     const scoreObj = (data.data && data.data.score) || syn.score || {};
@@ -2605,8 +2635,13 @@
     if (ribbon) {
       ribbon.innerHTML = [["☉", sun], ["☾", moon], asc ? [t("AC"), asc] : null]
         .filter(Boolean)
-        .map(([glyph, sign]) => "<span><b>" + escapeHtml(glyph) + "</b> " + escapeHtml(sign) + "</span>")
+        .map(([glyph, sign], i) => '<span style="--i:' + i + '"><b>' + escapeHtml(glyph) + "</b> " + escapeHtml(sign) + "</span>")
         .join("");
+      const kennung = ribbon.textContent;
+      if (!ribbon.classList.contains("is-personal") || ribbon.dataset.trio !== kennung) {
+        ribbon.classList.remove("trio-kommt"); void ribbon.offsetWidth; ribbon.classList.add("trio-kommt");
+      }
+      ribbon.dataset.trio = kennung;
       ribbon.classList.add("is-personal");
     }
   }
@@ -3228,22 +3263,24 @@
     const ang = (lon) => 270 - (lon - asc);           // Bildschirmwinkel (0 = oben, im Uhrzeigersinn)
     const P = (r, lon) => xy(cx, cy, r, ang(lon));
     const line = (a, b, stroke, width, extra = "") => `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${stroke}" stroke-width="${width}"${extra}/>`;
-    let html = "";
+    let html = '<g class="w-rahmen">';
 
     html += `<circle cx="${cx}" cy="${cy}" r="${outer}" fill="rgba(255,255,255,.025)" stroke="rgba(228,181,90,.72)" stroke-width="1.5"/>`;
     html += `<circle cx="${cx}" cy="${cy}" r="${zodiacIn}" fill="rgba(10,8,26,.35)" stroke="rgba(228,181,90,.38)" stroke-width="1"/>`;
     html += `<circle cx="${cx}" cy="${cy}" r="${aspectR}" fill="rgba(7,8,23,.72)" stroke="rgba(228,181,90,.26)" stroke-width="1"/>`;
 
     // Tierkreis-Band mit Grad-Strichen
+    let zeichen = "";
     for (let i = 0; i < 12; i += 1) {
       html += line(P(zodiacIn, i * 30), P(outer, i * 30), "rgba(255,255,255,.14)", 1);
       const g = P((outer + zodiacIn) / 2, i * 30 + 15);
-      html += svgText(g.x, g.y, signGlyphs[i], 20, "rgba(228,181,90,.96)", "600");
+      zeichen += svgText(g.x, g.y, signGlyphs[i], 20, "rgba(228,181,90,.96)", "600");
     }
     for (let d = 0; d < 360; d += 5) {
       if (d % 30 === 0) continue;
       html += line(P(zodiacIn, d), P(zodiacIn + (d % 10 === 0 ? 6 : 3.5), d), "rgba(228,181,90,.35)", 0.8);
     }
+    html += '</g><g class="w-zeichen">' + zeichen + '</g><g class="w-haus">';
 
     // Haeuser (nur mit Geburtszeit)
     const cusps = houses.filter((h) => h.cusp_abs_pos !== undefined).sort((a, b) => a.number - b.number);
@@ -3265,6 +3302,7 @@
       html += svgText(mcLabel.x, mcLabel.y, "MC", 10, "#f3dca2", "700");
     }
 
+    html += '</g><g class="w-asp">';
     // Aspekt-Linien in der Mitte (nur Hauptaspekte der Planeten)
     const byName = {};
     points.forEach((p) => { if (p && p.name) byName[p.name] = p; });
@@ -3294,7 +3332,9 @@
       }
       if (!moved) break;
     }
+    html += "</g>";
     drawable.forEach((d, i) => {
+      html += `<g class="w-pl" style="--i:${i}">`;
       const at = P(planetR, pos[i]);
       html += line(P(zodiacIn, d.lon), P(zodiacIn - 7, d.lon), "#f3dca2", 1.4);
       html += line(P(zodiacIn - 7, d.lon), P(planetR + 12, pos[i]), "rgba(228,181,90,.3)", 0.8);
@@ -3305,10 +3345,31 @@
         const r = P(planetR - 19, pos[i]);
         html += svgText(r.x, r.y, "R", 7.5, "rgba(236,122,140,.9)", "700");
       }
+      html += "</g>";
     });
 
     if (!drawable.length) html += svgText(cx, cy, "✦", 26, "rgba(228,181,90,.6)", "500");
     svg.innerHTML = html;
+    if (drawable.length) radixEinzeichnen(svg, drawable.map((d) => d.p.name + Math.round(d.lon)).join(","));
+  }
+
+  // Radix in Gold (28.12.): Beim ersten Anblick zeichnet sich das Rad ein -- Ringe, Zeichen, Haeuser,
+  // dann gleiten die Planeten an ihren Platz, zuletzt die Aspekt-Linien. Einmal je Horoskop, nie bei "weniger Bewegung".
+  let radixGezeichnet = "";
+  function radixEinzeichnen(svg, kennung) {
+    const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || radixGezeichnet === kennung || !("IntersectionObserver" in window)) return;
+    radixGezeichnet = kennung;
+    svg.querySelectorAll(".w-rahmen circle, .w-rahmen line, .w-haus line, .w-asp line").forEach((el) => el.setAttribute("pathLength", "1"));
+    svg.querySelectorAll(".w-zeichen text").forEach((el, i) => el.style.setProperty("--i", i));
+    svg.classList.add("w-wartet");
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      svg.classList.remove("w-wartet"); void svg.getBoundingClientRect(); svg.classList.add("w-zeichnet");
+      setTimeout(() => svg.classList.remove("w-zeichnet"), 4200);
+    }, { threshold: 0.35 });
+    io.observe(svg);
   }
 
   function ensureChartDetails() {
@@ -4589,6 +4650,7 @@
     if ($("conversationId") && storedConversation) $("conversationId").value = storedConversation;
 
     zeigeStartSofort();
+    try { neigeKarten(); } catch (e) {}
     renderMoon();
     renderIdentity();
     renderProfilePreview();
