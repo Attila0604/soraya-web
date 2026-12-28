@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v74";
+  const APP_VERSION = "web-v75";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -1691,7 +1691,7 @@
     const bubble = document.createElement("div");
     bubble.className = "bubble assistant typing";
     bubble.setAttribute("aria-label", t("Soraya schreibt"));
-    bubble.innerHTML = "<i></i><i></i><i></i>";
+    bubble.innerHTML = '<span class="schreibt-bahn" aria-hidden="true"><span class="sb-mond"></span><span class="sb-stern"></span></span>';
     windowNode.appendChild(bubble);
     windowNode.scrollTop = windowNode.scrollHeight;
     return bubble;
@@ -1710,16 +1710,16 @@
     if (!box) return;
     const selfId = getCurrentPersonId();
     const others = (serverPeople || []).filter((p) => p && p.id && p.id !== selfId && !p.is_self);
+    // Ruhiger (28.12.): vor dem Gespraech zwei Vorschlaege, nach einer Antwort nur „Erzähl mir mehr dazu."
     const list = [];
     if (afterReply) list.push(t("Erzähl mir mehr dazu."));
-    others.slice(0, 2).forEach((p) => list.push(t("Wie passe ich zu {name}?", { name: p.name })));
-    if (skyToday && skyToday.moon && (skyToday.moon.sign || skyToday.moon.sign_de)) list.push(t("Was bedeutet der Mond in {sign} heute für mich?", { sign: ASTRO ? ASTRO.sign(skyToday.moon.sign || skyToday.moon.sign_de) : skyToday.moon.sign_de }));
-    list.push(t("Worauf soll ich diese Woche achten?"));
-    if (!afterReply) list.push(t("Welche Energie begleitet mich heute in Liebe und Beziehungen?"));
-    list.push(t("Welche Stärke aus meinem Geburtshoroskop unterschätze ich?"));
+    else {
+      if (others[0]) list.push(t("Wie passe ich zu {name}?", { name: others[0].name }));
+      list.push(t("Worauf soll ich diese Woche achten?"));
+    }
 
     box.innerHTML = "";
-    list.slice(0, afterReply ? 3 : 4).forEach((text) => {
+    list.slice(0, 2).forEach((text) => {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = text;
@@ -2382,6 +2382,21 @@
       k.addEventListener("pointerup", (ev) => { if (ev.pointerType !== "mouse") zurueck(); });
       k.addEventListener("pointercancel", zurueck);
     });
+  }
+
+  // Sternschnuppe (28.12.): einmal am Tag zieht beim Oeffnen eine Sternschnuppe ueber den Kopf der Startseite.
+  function sternschnuppe() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const heute = new Date().toDateString();
+    try { if (localStorage.getItem("soraya_schnuppe") === heute) return; localStorage.setItem("soraya_schnuppe", heute); } catch (e) { return; }
+    setTimeout(() => {
+      const ziel = document.querySelector("#home.active .page-title");
+      if (!ziel) return;
+      const s = document.createElement("span");
+      s.className = "schnuppe"; s.setAttribute("aria-hidden", "true");
+      ziel.appendChild(s);
+      setTimeout(() => s.remove(), 1700);
+    }, 1400);
   }
 
   function zeigeSynastrie(data, neu) {
@@ -3049,6 +3064,12 @@
     setText("jahrSchlussTitel", d.schluss_titel || "");
     setText("jahrSchluss", d.schluss || "");
     jahrZeigen("jahrInhalt");
+    const inhalt = $("jahrInhalt");
+    if (inhalt) {
+      [...inhalt.querySelectorAll(":scope > .card, .r7-thema, .r7-monat, .r7-liste li")].forEach((el, i) => el.style.setProperty("--i", Math.min(i, 24)));
+      inhalt.classList.remove("jahr-kommt"); void inhalt.offsetWidth; inhalt.classList.add("jahr-kommt");
+      setTimeout(() => inhalt.classList.remove("jahr-kommt"), 3200);
+    }
   }
 
   function jahrFortschritt(st) {
@@ -4651,6 +4672,7 @@
 
     zeigeStartSofort();
     try { neigeKarten(); } catch (e) {}
+    try { sternschnuppe(); } catch (e) {}
     renderMoon();
     renderIdentity();
     renderProfilePreview();

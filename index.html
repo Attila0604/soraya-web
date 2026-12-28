@@ -503,7 +503,7 @@
         <div class="card chat-card c4-chat-card c43-chat-card">
           <div class="chat-head">
             <div class="avatar">✦</div>
-            <div><h4>Chat mit Soraya</h4><p>Kennt dein Geburtshoroskop und den Himmel von heute</p></div>
+            <div><h4>Chat mit Soraya</h4></div>
           </div>
           <input id="conversationId" type="hidden" />
           <picture class="bewegt kugel"><source media="(prefers-reduced-motion: reduce)" srcset="/brand/kugel-3d.webp"><img class="chat-kugel" src="/brand/kugel-bewegt.webp" alt="" width="392" height="480" loading="lazy" decoding="async"></picture>
@@ -515,8 +515,7 @@
             <button class="round" id="chatSendButton" onclick="sendChat()" title="Senden" aria-label="Nachricht senden">➤</button>
           </div>
           <div class="c43-chat-footer">
-            <button class="btn btn-sm" onclick="clearChatView()">Neues Gespräch</button>
-            <button class="btn btn-sm" onclick="quickChat('Gib mir bitte eine kurze, klare Tagesbotschaft.')">Tagesbotschaft</button>
+            <button class="text-link" type="button" onclick="clearChatView()">Neues Gespräch</button>
           </div>
         </div>
       </section>
