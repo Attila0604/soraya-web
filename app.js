@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v79";
+  const APP_VERSION = "web-v80";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2994,6 +2994,8 @@
   async function teileTrio() {
     if (!TRIO) return;
     const zeilen = [[t("Sonne"), TRIO.sun], [t("Mond"), TRIO.moon], [t("Aszendent"), TRIO.asc]].filter((z) => z[1]);
+    // 3D-Medaillons aus Blender (brand/zeichen-3d/<key>.webp); fehlt eins, wird der Goldkreis gezeichnet
+    const bilder = await Promise.all(zeilen.map(([, p]) => { const k = zeichenKey(p); return k && !p.uncertain ? ladeBild("/brand/zeichen-3d/" + k.toLowerCase() + ".webp") : null; }));
     const blob = await teilenLeinwand((g) => {
       g.fillStyle = "#C9A86A"; g.font = '500 30px "Inter", sans-serif';
       if ("letterSpacing" in g) g.letterSpacing = "6px";
@@ -3002,11 +3004,16 @@
       const start = 600, schritt = zeilen.length === 3 ? 320 : 420;
       zeilen.forEach(([was, punkt], i) => {
         const y = start + i * schritt, key = zeichenKey(punkt);
-        g.strokeStyle = "rgba(230,207,156,.7)"; g.lineWidth = 3;
-        g.beginPath(); g.arc(540, y + 70, 78, 0, Math.PI * 2); g.stroke();
-        g.fillStyle = "rgba(233,207,156,.08)"; g.fill();
-        g.fillStyle = "#E9CF9C"; g.font = '86px "SorayaZeichen", serif';
-        g.fillText(ZEICHEN_GLYPHE[key] || "✦", 540, y + 100);
+        if (bilder[i]) {
+          g.save(); g.shadowColor = "rgba(0,0,0,.55)"; g.shadowBlur = 30; g.shadowOffsetY = 10;
+          g.drawImage(bilder[i], 540 - 84, y + 62 - 84, 168, 168); g.restore();
+        } else {
+          g.strokeStyle = "rgba(230,207,156,.7)"; g.lineWidth = 3;
+          g.beginPath(); g.arc(540, y + 70, 78, 0, Math.PI * 2); g.stroke();
+          g.fillStyle = "rgba(233,207,156,.08)"; g.fill();
+          g.fillStyle = "#E9CF9C"; g.font = '86px "SorayaZeichen", serif';
+          g.fillText(ZEICHEN_GLYPHE[key] || "✦", 540, y + 100);
+        }
         g.fillStyle = "#8f83ad"; g.font = '500 28px "Inter", sans-serif';
         if ("letterSpacing" in g) g.letterSpacing = "6px";
         g.fillText(was.toUpperCase(), 543, y + 196);
@@ -3022,13 +3029,32 @@
   async function teileSynastrie() {
     if (!SYN_TEILEN) return;
     const { prozent, a, b, label } = SYN_TEILEN;
+    const ringe = await ladeBild("/brand/ringe-3d.webp");
     const blob = await teilenLeinwand((g) => {
       g.fillStyle = "#C9A86A"; g.font = '500 30px "Inter", sans-serif';
       if ("letterSpacing" in g) g.letterSpacing = "6px";
       g.fillText(t("Unsere Verbindung").toUpperCase(), 546, 540);
       if ("letterSpacing" in g) g.letterSpacing = "0px";
-      // zwei verschlungene Ringe mit dem Ergebnis in der Mitte
-      // Ergebnis-Ring wie in der App: feine Spur + goldener Bogen bis zum Prozentwert
+      if (ringe) {
+        // zwei verschlungene 3D-Ringe (Blender), darunter die Prozentzahl mit goldenem Balken
+        g.save(); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 40; g.shadowOffsetY = 14;
+        g.drawImage(ringe, 540 - 300, 600, 600, 451); g.restore();
+        g.fillStyle = "#F6E3B4"; g.font = '600 150px "Cormorant Garamond", serif';
+        g.fillText(prozent + " %", 540, 1205);
+        const breite = 520, anteil = Math.max(0, Math.min(100, Number(prozent) || 0)) / 100;
+        g.lineCap = "round"; g.lineWidth = 10; g.strokeStyle = "rgba(195,183,218,.16)";
+        g.beginPath(); g.moveTo(540 - breite / 2, 1250); g.lineTo(540 + breite / 2, 1250); g.stroke();
+        g.strokeStyle = "#E6CF9C"; g.beginPath(); g.moveTo(540 - breite / 2, 1250); g.lineTo(540 - breite / 2 + breite * anteil, 1250); g.stroke();
+        g.lineCap = "butt";
+        g.fillStyle = "#EFE8F8"; g.font = '600 64px "Cormorant Garamond", serif';
+        g.fillText(a + " & " + b, 540, 1350);
+        if (label) {
+          g.fillStyle = "#C3B7DA"; g.font = '400 38px "Inter", sans-serif';
+          textZeilen(g, label, 860).slice(0, 2).forEach((z, i) => g.fillText(z, 540, 1425 + i * 52));
+        }
+        return;
+      }
+      // Ersatz ohne Bild: Ergebnis-Ring wie in der App (feine Spur + goldener Bogen bis zum Prozentwert)
       g.lineWidth = 14; g.strokeStyle = "rgba(195,183,218,.14)";
       g.beginPath(); g.arc(540, 900, 220, 0, Math.PI * 2); g.stroke();
       g.lineCap = "round"; g.strokeStyle = "#E6CF9C";
@@ -3238,11 +3264,29 @@
   async function teileJahr() {
     if (!JAHR_DATEN) return;
     const d = JAHR_DATEN.inhalt || {}, jahr = String(JAHR_DATEN.jahr);
+    const portal = await ladeBild("/brand/portal-3d.webp");
     const blob = await teilenLeinwand((g) => {
       g.fillStyle = "#C9A86A"; g.font = '500 30px "Inter", sans-serif';
       if ("letterSpacing" in g) g.letterSpacing = "6px";
       g.fillText(t("Mein Jahr").toUpperCase(), 546, 500);
       if ("letterSpacing" in g) g.letterSpacing = "0px";
+      if (portal) {
+        // 3D-Portal (Blender) als Tor ins neue Jahr, darunter Jahreszahl, Motto und Themen etwas kompakter
+        g.save(); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 36; g.shadowOffsetY = 12;
+        g.drawImage(portal, 540 - 160, 540, 320, 293); g.restore();
+        g.fillStyle = "#E9CF9C"; g.font = '600 190px "Cormorant Garamond", serif';
+        g.fillText(jahr, 540, 1010);
+        g.fillStyle = "#F6E3B4"; g.font = '600 58px "Cormorant Garamond", serif';
+        const zz = textZeilen(g, d.titel || "", 860).slice(0, 2);
+        zz.forEach((z, i) => g.fillText(z, 540, 1110 + i * 70));
+        let yy = 1110 + zz.length * 70 + 30;
+        (d.themen || []).slice(0, 3).forEach((x) => {
+          g.fillStyle = "#E6CF9C"; g.font = '34px "Inter", sans-serif'; g.fillText("✦", 540, yy);
+          g.fillStyle = "#EFE8F8"; g.font = '600 46px "Cormorant Garamond", serif'; g.fillText(x.titel || "", 540, yy + 56);
+          yy += 112;
+        });
+        return;
+      }
       g.fillStyle = "#E9CF9C"; g.font = '600 230px "Cormorant Garamond", serif';
       g.fillText(jahr, 540, 740);
       g.fillStyle = "#F6E3B4"; g.font = '600 64px "Cormorant Garamond", serif';
