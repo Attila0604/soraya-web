@@ -2089,3 +2089,7 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 /* Sonne/Mond/Aszendent am schmalen Handy: lange Woerter (ASZCENDENS, ASCENDENTE) passen ganz in die Karte (v97) */
 @media (max-width:380px){.c4-big-three-grid{gap:6px} .c4-big-three-grid .card.c41-big-card{padding-left:4px; padding-right:4px} .c4-big-three-grid .c41-big-card .eyebrow.eng{letter-spacing:0; font-size:11.5px}}
 
+/* Deine Menschen: Blender-Sternbild, solange noch niemand angelegt ist (v98) */
+.menschen-3d{display:block; width:min(220px, 62%); height:auto; margin:2px auto 12px; filter:drop-shadow(0 6px 16px rgba(0,0,0,.4))}
+@media (prefers-reduced-motion:no-preference){.menschen-3d{animation:schweben 8s ease-in-out infinite}}
+

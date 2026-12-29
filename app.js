@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v97";
+  const APP_VERSION = "web-v98";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2025,7 +2025,7 @@
     const people = (serverPeople || readPeopleCache())
       .filter((p) => p && p.id && p.id !== selfId && !p.is_self && String(p.relation || "").toLowerCase() !== "self");
     if (!people.length) {
-      box.innerHTML = '<p class="people-empty" data-more="1">' + escapeHtml(t("Lege eine Person an – Partner, Freundin, Familie – und Soraya zeigt euch, wie ihr zusammenpasst.")) + '</p>';
+      box.innerHTML = '<img class="menschen-3d" src="/brand/menschen-3d.webp" alt="" width="440" height="213" loading="lazy" decoding="async"><p class="people-empty" data-more="1">' + escapeHtml(t("Lege eine Person an – Partner, Freundin, Familie – und Soraya zeigt euch, wie ihr zusammenpasst.")) + '</p>';
       return;
     }
     box.innerHTML = people.slice(0, 6).map((p) =>
