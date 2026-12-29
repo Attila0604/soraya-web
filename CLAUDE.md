@@ -132,6 +132,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 - **Deine Menschen mit Medaillons (30.12., v90):** Personen auf der Startseite zeigen das 3D-Medaillon ihres Sonnenzeichens
   (`personAvatar()`, `sonnenKeyAusDatum()` aus `birth_date`; an Wechseltagen ±1 Tag bleiben die Anfangsbuchstaben).
 - **Sprachprüfung (30.12., v91):** alle 890 Texte in EN/HU/IT gelesen; Auslassungspunkte einheitlich „…“ (EN/HU/IT ohne Leerzeichen davor, Deutsch mit Leerzeichen), HU „meghívólink“ zusammen, IT „begli incontri“/„e-mail“, „Soraya-Mitglied“ mit Bindestrich. Prüfskript: fehlende Schlüssel, Platzhalter, deutsche Reste – war sauber.
+- **Sternzeichen-Seiten mit Münzen (30.12., Landing):** Fakten Element/Qualität/Herrscher zeigen Gold-Münzen (`soraya-landing/brand/fakten/<feuer|erde|luft|wasser|kardinal|fix|beweglich|mars|venus|merkur|mond|sonne|jupiter|saturn|uranus|neptun|pluto>.webp`, 96 px), `FAKT_MUENZE`/`herrscherHtml` in `tools/seiten.mjs`. Landing-Texte sprachlich geprüft (HU „Skorpió-horoszkóp“ mit Bindestrich, „párkapcsolati összevetés“ wie in der App).
 - **Teilen-Bilder in 3D (29.12., v80):** Story-Bilder nutzen die Blender-Bilder: Trio = 3D-Medaillons (`brand/zeichen-3d/<key>.webp`, 420 px,
   nur beim Teilen geladen), Partner = `ringe-3d.webp` + Prozent + Goldbalken, Jahr = `portal-3d.webp` über der Jahreszahl; fehlt ein Bild,
   wird die alte gezeichnete Fassung genommen.
