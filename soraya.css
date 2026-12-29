@@ -1981,3 +1981,40 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 @media (max-width:300px){ .c41-planet-list > .c41-planet-row{grid-template-columns:40px 1fr} }
 .c41-planet-glyph.mit-bild{line-height:0}
 .c41-planet-row:hover .planet-3d, .transit-list .row:hover .planet-3d{transform:rotate(-8deg) scale(1.06); transition:transform .4s ease}
+
+/* 3D-Elemente (29.12., Blender) in der Elemente-Balance und beim Sonnenzeichen */
+.element-3d{flex:0 0 34px; width:34px; height:34px; margin:-6px -4px -6px -6px; filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.element-3d.klein{display:inline-block; vertical-align:-6px; width:22px; height:22px; margin:0 4px 0 -2px}
+
+/* ============ SCHRIFTSTUFEN AM HANDY (29.12., v79) ============
+   Eine ruhige, einheitliche Leiter statt vieler Einzelgrößen:
+   Mini 12 · Klein 14 · Text 15 · Lesetext (Serif) 16.5 · Karten-Titel 17 · Titel 20 · Seiten-Titel 28 */
+@media (max-width:520px){
+  /* Mini: Augenbrauen, Abzeichen, Reiter – nie unter 12 px */
+  .eyebrow, .badge, .tabbar button span, .r5-toc-time, small.fach{font-size:12px}
+  /* Text */
+  #dailyFocusText, #horoFocusText, #horoLoveText, #horoWorkText, #horoRitualText{font-size:15px; line-height:1.55}
+  .bubble.assistant{font-size:15.5px; line-height:1.6}
+  .bubble.assistant .rd-h{font-size:16.5px}
+  /* Lesetext (Deutung, Horoskop, Partner) */
+  .reading, .reading p, .reading li, #horoBody, .syn-reading, .syn-reading p{font-size:16.5px; line-height:1.6}
+  .reading p:first-child{font-size:17px; line-height:1.55}
+  .reading .rd-h{font-size:19px}
+  /* Karten-Titel */
+  h4, .card-title h4, .qs-horo h4, .ana-step, .r5-moon-row .c4-center-title{font-size:17px}
+  .guest-gate h4, .syn-result h4{font-size:19px}
+  /* Titel */
+  .card h3, #horoMood, .r5-today .c46-focus-layout h3, .tageskarte .tk-titel{font-size:20px}
+  .c41-aspect-cards b{font-size:24px}
+  /* Seiten-Titel: überall gleich groß */
+  .page-title h2, #chat .page-title h2,
+  body:not(.soraya-no-profile) #home .page-title h2,
+  body.soraya-logged-out.soraya-no-profile #home .page-title h2{font-size:28px; line-height:1.15}
+  /* Feinschliff: Ausreißer in die Leiter holen */
+  .c4-big-three-grid .eyebrow, .c41-aspect-cards span{font-size:12px}
+  .transit-list .row h4{font-size:15px}
+  .transit-list .row p{font-size:13.5px}
+  #home #dailyFocusText{font-size:15px}
+  .c41-planet-name{font-size:15px}
+  .c45-stats .stat b{font-size:17px}
+}
