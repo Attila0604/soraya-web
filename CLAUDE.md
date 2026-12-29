@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v87`, `APP_VERSION` in `app.js` = `web-v87`).
+  `soraya-v88`, `APP_VERSION` in `app.js` = `web-v88`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -125,6 +125,8 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   `brand/partner/<harmonie|spannung|magnet|dialog>.webp`), je 64 px: Goldmünze mit dunkler Nacht-Emaille und klassischem Zeichen als Goldlinie.
   Szene `symbol_medaillon.py <ziel> <kante> <samples> <stern|venus|sonne|mond|trigon|quadrat|ringe|merkur>`. Keine verspielten Emoji-Formen mehr.
   **Wichtig:** `/brand/*` wird am Handy 1 Tag zwischengespeichert – wer ein Bild unter gleichem Namen ersetzt, hängt `?v=<n>` an (hier `?v=2`), sonst sieht man bis zu 24 h das alte.
+- **Jahreshoroskop-Medaillons (30.12., v88):** gleicher Münz-Stil im Bereich Jahr: Themen I/II/III (`brand/jahr/<eins|zwei|drei>.webp`),
+  „Deine Sternstunden“ = Jupiter ♃, „Hier langsamer“ = Saturn ♄ (`brand/jahr/<jupiter|saturn>.webp`, `.r7-kopf`). Szene `symbol_medaillon.py … <jupiter|saturn|eins|zwei|drei>`.
 - **Teilen-Bilder in 3D (29.12., v80):** Story-Bilder nutzen die Blender-Bilder: Trio = 3D-Medaillons (`brand/zeichen-3d/<key>.webp`, 420 px,
   nur beim Teilen geladen), Partner = `ringe-3d.webp` + Prozent + Goldbalken, Jahr = `portal-3d.webp` über der Jahreszahl; fehlt ein Bild,
   wird die alte gezeichnete Fassung genommen.

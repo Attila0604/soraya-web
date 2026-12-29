@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v87";
+  const APP_VERSION = "web-v88";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -3113,7 +3113,7 @@
     setText("jahrPortraitTitel", por.titel || "");
     setText("jahrPortrait", por.text || "");
     $("jahrThemen").innerHTML = (d.themen || []).map((x, i) =>
-      `<div class="card r7-thema"><span class="r7-nr">${i + 1}</span><h4>${e(x.titel || "")}</h4><p>${e(x.text || "")}</p></div>`).join("");
+      `<div class="card r7-thema"><h4 class="r7-kopf"><img class="r7-nr" src="/brand/jahr/${["eins", "zwei", "drei"][i] || "drei"}.webp?v=1" alt="${i + 1}." width="36" height="36" decoding="async"><span>${e(x.titel || "")}</span></h4><p>${e(x.text || "")}</p></div>`).join("");
     $("jahrStern").innerHTML = (d.sternstunden || []).map((x) => `<li><b>${e(x.wann || "")}</b>${e(x.text || "")}</li>`).join("");
     $("jahrLangsam").innerHTML = (d.langsam || []).map((x) => `<li><b>${e(x.wann || "")}</b>${e(x.text || "")}</li>`).join("");
     setText("jahrLangsamHinweis", d.langsam_hinweis || "");

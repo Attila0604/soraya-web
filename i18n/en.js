@@ -1,6 +1,8 @@
 /* Soraya — English. Key = German source text (see i18n.js). */
 window.SORAYA_STRINGS = window.SORAYA_STRINGS || {};
 window.SORAYA_STRINGS.en = {
+  "Deine Sternstunden": "Your star moments",
+  "Hier langsamer": "Time to slow down",
   "{n} Tage in Folge": "{n} days in a row",
   "Dein Sternbild ist vollständig · {n} Tage": "Your constellation is complete · {n} days",
   "Dein erster Stern – morgen leuchtet der nächste": "Your first star – the next one lights up tomorrow",

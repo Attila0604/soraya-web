@@ -1,6 +1,8 @@
 /* Soraya — Magyar. Kulcs = német forrásszöveg (lásd i18n.js). */
 window.SORAYA_STRINGS = window.SORAYA_STRINGS || {};
 window.SORAYA_STRINGS.hu = {
+  "Deine Sternstunden": "A csillagóráid",
+  "Hier langsamer": "Ilyenkor lassíts",
   "{n} Tage in Folge": "{n} napja egymás után",
   "Dein Sternbild ist vollständig · {n} Tage": "Teljes a csillagképed · {n} nap",
   "Dein erster Stern – morgen leuchtet der nächste": "Az első csillagod – holnap kigyúl a következő",
