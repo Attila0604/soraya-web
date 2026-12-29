@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v96";
+  const APP_VERSION = "web-v97";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -1014,10 +1014,14 @@
     }
   }
 
+  // Sternenbuch (Blender) nur solange es noch keine Deutung gibt – wie Kugel im Chat und Ringe im Partner-Bereich
+  function deutungBuch(an) { const b = $("deutungBuch"); if (b) b.hidden = !an; }
+
   function showAnalysis(data) {
     const analysis = data.data && data.data.analysis ? data.data.analysis : {};
     const reading = analysis.reading || data.data.reading || data.data.text || "";
     if (!reading) return false;
+    deutungBuch(false);
     const source = data.data.source;
     if ($("analysisSource")) $("analysisSource").textContent = source === "created" ? t("neu") : t("gespeichert");
     if ($("analysisReading")) {
@@ -1074,6 +1078,7 @@
         setAnalysisButtons(false);
         if ($("analysisSource")) $("analysisSource").textContent = t("bereit");
         if ($("analysisReading")) $("analysisReading").textContent = t("Deine persönliche Analyse ist noch nicht erstellt. Tippe auf „Analyse erstellen“ – Soraya schreibt sie in etwa einer Minute.");
+        deutungBuch(true);
       }
     } catch (error) {
       setAnalysisButtons(false);
@@ -1081,6 +1086,7 @@
         reading.textContent = isNetworkError(error)
           ? t("Deine gespeicherte Analyse ist gerade nicht erreichbar. Versuch es gleich noch einmal.")
           : t("Deine persönliche Analyse ist noch nicht erstellt. Tippe auf „Analyse erstellen“ – Soraya schreibt sie in etwa einer Minute.");
+        deutungBuch(!isNetworkError(error));
       }
     }
   }
@@ -1193,6 +1199,7 @@
   }
 
   function anaBegin(job, state) {
+    deutungBuch(false);
     anaRunning = true;
     anaState = { ...state, empfangen: Date.now() };
     if ($("analysisSource")) $("analysisSource").textContent = t("läuft");
