@@ -2102,3 +2102,8 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 .guest-gate .gast-ringe{display:block; width:min(180px, 56%); height:auto; margin:2px auto 12px; filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
 @media (prefers-reduced-motion:no-preference){.guest-gate .gast-ringe{animation:schweben 8s ease-in-out infinite}}
 
+/* Horoskop: Gold-Muenze je Zeitraum neben der Ueberschrift (v101) */
+.horo-kopf{display:flex; align-items:center; gap:12px; margin:var(--s2) 0}
+.horo-kopf #horoMood{margin:0; min-width:0}
+.horo-muenze{flex:none; width:44px; height:44px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+

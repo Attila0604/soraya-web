@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v100";
+  const APP_VERSION = "web-v101";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -1415,6 +1415,14 @@
     return ($("period") && $("period").value) || "daily";
   }
 
+  // Gold-Muenze neben der Ueberschrift: Tag = Sonne am Horizont, Woche = sieben Perlen, Monat = Dreifach-Mond (Blender)
+  function horoMuenze() {
+    const img = $("horoMuenze"); if (!img) return;
+    const name = { daily: "tag", weekly: "woche", monthly: "monat" }[currentPeriod()] || "tag";
+    const src = "/brand/horoskop/" + name + ".webp";
+    if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+  }
+
   function fetchHoroscope(period) {
     const key = horoscopeKey(period);
     const hit = horoscopeCache[period];
@@ -1448,6 +1456,7 @@
   }
 
   async function loadHoroscope(options) {
+    horoMuenze();
     const silent = !!(options && options.silent);
     if (!getCurrentPersonId()) {
       const preview = readPreview();
