@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v91`, `APP_VERSION` in `app.js` = `web-v91`).
+  `soraya-v92`, `APP_VERSION` in `app.js` = `web-v92`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -133,6 +133,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   (`personAvatar()`, `sonnenKeyAusDatum()` aus `birth_date`; an Wechseltagen ±1 Tag bleiben die Anfangsbuchstaben).
 - **Sprachprüfung (30.12., v91):** alle 890 Texte in EN/HU/IT gelesen; Auslassungspunkte einheitlich „…“ (EN/HU/IT ohne Leerzeichen davor, Deutsch mit Leerzeichen), HU „meghívólink“ zusammen, IT „begli incontri“/„e-mail“, „Soraya-Mitglied“ mit Bindestrich. Prüfskript: fehlende Schlüssel, Platzhalter, deutsche Reste – war sauber.
 - **Sternzeichen-Seiten mit Münzen (30.12., Landing):** Fakten Element/Qualität/Herrscher zeigen Gold-Münzen (`soraya-landing/brand/fakten/<feuer|erde|luft|wasser|kardinal|fix|beweglich|mars|venus|merkur|mond|sonne|jupiter|saturn|uranus|neptun|pluto>.webp`, 96 px), `FAKT_MUENZE`/`herrscherHtml` in `tools/seiten.mjs`. Landing-Texte sprachlich geprüft (HU „Skorpió-horoszkóp“ mit Bindestrich, „párkapcsolati összevetés“ wie in der App).
+- **Profil mit Medaillons (30.12., v92):** Profil-Karte zeigt statt „✦“/Anfangsbuchstabe das 3D-Medaillon des eigenen Sonnenzeichens (`profilAvatar()`) und kleine Medaillons über Sonne/Mond/Aszendent (`profilMedaillons()`, nur bei sicherem Zeichen). Hinweis: die Karte „Dein Kern“ (`.c46-hero-dashboard`, `#sunProps`) auf Home ist ausgeblendet – dort nichts Neues einbauen.
 - **Teilen-Bilder in 3D (29.12., v80):** Story-Bilder nutzen die Blender-Bilder: Trio = 3D-Medaillons (`brand/zeichen-3d/<key>.webp`, 420 px,
   nur beim Teilen geladen), Partner = `ringe-3d.webp` + Prozent + Goldbalken, Jahr = `portal-3d.webp` über der Jahreszahl; fehlt ein Bild,
   wird die alte gezeichnete Fassung genommen.

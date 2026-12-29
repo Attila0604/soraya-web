@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v91";
+  const APP_VERSION = "web-v92";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2676,6 +2676,7 @@
     setText("statSun", sun);
     setText("statMoon", moon);
     setText("statAsc", asc || t("offen"));
+    profilMedaillons();
     if ($("trioTeilen")) $("trioTeilen").hidden = false;
     coreLine = t("Mond in {sign}", { sign: moon }) + " · " + (asc ? t("Aszendent {sign}", { sign: asc }) : t("Aszendent: Geburtszeit fehlt"));
     setText("sunRange", coreLine);
@@ -2812,7 +2813,7 @@
     const birth = readJson(KEYS.birth, null);
 
     setText("profileTitle", savedName || t("Dein Profil"));
-    setText("profileInitial", savedName ? savedName[0].toUpperCase() : "✦");
+    profilAvatar(savedName ? savedName[0].toUpperCase() : "✦");
     const topAvatar = $("authTopButton");
     if (topAvatar && topAvatar.classList.contains("is-avatar") && savedName) topAvatar.textContent = savedName[0].toUpperCase();
     renderGreeting();
@@ -2925,6 +2926,29 @@
   const ZEICHEN_DE = { Widder: "Ari", Stier: "Tau", Zwillinge: "Gem", Krebs: "Can", "Löwe": "Leo", Loewe: "Leo", Jungfrau: "Vir", Waage: "Lib",
     Skorpion: "Sco", "Schütze": "Sag", Schuetze: "Sag", Steinbock: "Cap", Wassermann: "Aqu", Fische: "Pis" };
   const LANDING = "https://www.sorayaluxuryastroguide.com/";
+
+  // Profil: eigenes Sonnen-Medaillon statt Anfangsbuchstabe, kleine Medaillons ueber Sonne/Mond/Aszendent
+  function profilAvatar(ersatz) {
+    const node = $("profileInitial"); if (!node) return;
+    let tr = null; try { tr = TRIO; } catch (e) {}
+    const key = tr && tr.sun && !tr.sun.uncertain ? zeichenKey(tr.sun) : "";
+    if (!key) { node.classList.remove("hat-med"); node.textContent = ersatz; return; }
+    if (node.dataset.med === key && node.querySelector("img")) return;
+    node.dataset.med = key; node.classList.add("hat-med");
+    node.innerHTML = '<img src="/brand/zeichen-3d/klein/' + key.toLowerCase() + '.webp" alt="" width="64" height="64" decoding="async">';
+  }
+  function profilMedaillons() {
+    let t3 = {}; try { t3 = TRIO || {}; } catch (e) {}
+    for (const [id, pkt] of [["statSun", t3.sun], ["statMoon", t3.moon], ["statAsc", t3.asc]]) {
+      const b = $(id), box = b && b.parentElement; if (!box) continue;
+      const key = pkt && !pkt.uncertain ? zeichenKey(pkt) : "";
+      const alt = box.querySelector(".stat-med");
+      if (alt && alt.dataset.med === key) continue;
+      if (alt) alt.remove();
+      if (key) box.insertAdjacentHTML("afterbegin", '<img class="stat-med" data-med="' + key + '" src="/brand/zeichen-3d/klein/' + key.toLowerCase() + '.webp" alt="" width="40" height="40" loading="lazy" decoding="async">');
+    }
+    const n = $("profileInitial"); if (n && !n.classList.contains("hat-med")) profilAvatar(n.textContent);
+  }
 
   function zeichenKey(p) { return p ? (ZEICHEN_GLYPHE[p.sign] ? p.sign : ZEICHEN_DE[p.sign_de] || "") : ""; }
 
@@ -4612,7 +4636,7 @@
   function previewIdentityFromForm() {
     const typed = ($("pName") && $("pName").value.trim()) || localStorage.getItem(KEYS.name) || "";
     setText("profileTitle", typed || t("Dein Profil"));
-    setText("profileInitial", typed ? typed[0].toUpperCase() : "✦");
+    profilAvatar(typed ? typed[0].toUpperCase() : "✦");
 
     const day = Number(($("pDay") && $("pDay").value) || 0);
     const month = Number(($("pMonth") && $("pMonth").value) || 0);
