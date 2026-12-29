@@ -37,6 +37,7 @@
       animation:pulse 3.2s ease-in-out infinite;
     }
     @keyframes pulse{0%,100%{opacity:.55} 50%{opacity:1}}
+    .sigil img{display:block; margin:0 auto; height:auto; filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
     h1{
       font-family:"Cormorant Garamond",Georgia,serif; font-weight:600;
       font-size:29px; color:var(--gold-soft); margin:22px 0 14px; letter-spacing:.01em;
@@ -54,7 +55,7 @@
 </head>
 <body>
   <div class="shell">
-    <div class="sigil"><img src="/brand/zeichen.svg" alt="" width="96" height="91"></div>
+    <div class="sigil"><img src="/brand/portal-3d.webp" alt="" width="120" height="110" onerror="this.onerror=null;this.src='/brand/zeichen.svg';this.width=96;this.height=91"></div>
     <h1>Die Sterne sind kurz nicht erreichbar</h1>
     <p>Du bist offline. Soraya braucht eine aktive Internetverbindung, um deine Geburtshoroskope, Horoskope und Deutungen zu berechnen.</p>
     <button onclick="location.reload()">Erneut verbinden</button>
