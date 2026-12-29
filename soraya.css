@@ -871,6 +871,8 @@ body.soraya-no-profile #home .c46-dashboard-grid .card{padding:var(--s4)}
 .people-list{display:grid; gap:2px}
 .people-row{display:grid; grid-template-columns:40px 1fr auto; align-items:center; gap:var(--s3); padding:10px 0; border-top:1px solid var(--line-soft)}
 .people-row:first-child{border-top:none}
+.people-avatar.hat-med{background:none; border:0}
+.people-avatar.hat-med img{display:block; width:100%; height:100%; filter:drop-shadow(0 2px 6px rgba(233,170,80,.2))}
 .people-avatar{width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--panel-2); border:1px solid var(--line); font-family:var(--display); color:var(--gold-soft); font-size:15px}
 .people-info{min-width:0; display:flex; flex-direction:column}
 .people-info b{font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
