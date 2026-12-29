@@ -1983,8 +1983,9 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 .c41-planet-row:hover .planet-3d, .transit-list .row:hover .planet-3d{transform:rotate(-8deg) scale(1.06); transition:transform .4s ease}
 
 /* 3D-Elemente (29.12., Blender) in der Elemente-Balance und beim Sonnenzeichen */
-.element-3d{flex:0 0 34px; width:34px; height:34px; margin:-6px -4px -6px -6px; filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
-.element-3d.klein{display:inline-block; vertical-align:-6px; width:22px; height:22px; margin:0 4px 0 -2px}
+.element-3d{flex:0 0 44px; width:44px; height:44px; margin:-8px -2px -8px -6px; filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.element-3d img{display:block; width:100%; height:100%}
+.element-3d.klein{display:inline-block; vertical-align:-7px; width:24px; height:24px; margin:0 4px 0 -2px}
 
 /* ============ SCHRIFTSTUFEN AM HANDY (29.12., v79) ============
    Eine ruhige, einheitliche Leiter statt vieler Einzelgrößen:

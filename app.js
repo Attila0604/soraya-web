@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v80";
+  const APP_VERSION = "web-v81";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2685,7 +2685,7 @@
     setText("sunRange", coreLine || dayMonthShort(sign.from[1], sign.from[0]) + " – " + dayMonthShort(sign.to[1], sign.to[0]));
     setText("sunElement", t(sign.el));
     const elFeld = $("sunElement");
-    if (elFeld && ELEMENT_BILD[sign.el]) elFeld.insertAdjacentHTML("afterbegin", `<img class="element-3d klein" src="/brand/elemente/${ELEMENT_BILD[sign.el]}.webp" alt="" width="22" height="22" decoding="async">`);
+    if (elFeld && ELEMENT_BILD[sign.el]) elFeld.insertAdjacentHTML("afterbegin", elementBild(ELEMENT_BILD[sign.el], 24, "element-3d klein"));
     setText("sunQuality", t(sign.q));
     setText("sunRuler", sign.r.split(" & ").map(trPlanet).join(" & "));
     if ($("sunProps")) $("sunProps").style.display = "grid";
@@ -3547,7 +3547,7 @@
         const count = Number(val) || 0;
         const pct = Math.min(100, Math.max(6, count * 12));
         const bild = ELEMENT_BILD[key];
-        return `<div class="c41-balance-row">${bild ? `<img class="element-3d" src="/brand/elemente/${bild}.webp" alt="" width="34" height="34" loading="lazy" decoding="async">` : ""}<span>${escapeHtml(label)}</span><i><em style="width:${pct}%"></em></i><b>${count}</b></div>`;
+        return `<div class="c41-balance-row">${bild ? elementBild(bild, 44, "element-3d") : ""}<span>${escapeHtml(label)}</span><i><em style="width:${pct}%"></em></i><b>${count}</b></div>`;
       }).join("") : "";
 
       aspectSummary.innerHTML = `
@@ -3778,6 +3778,10 @@
   // 3D-Planeten (Blender, brand/planeten/*.webp) statt flacher Planetenzeichen; andere Zeichen bleiben Text
   // 3D-Elemente (Blender, brand/elemente/*.webp)
   const ELEMENT_BILD = { fire: "fire", earth: "earth", air: "air", water: "water", Feuer: "fire", Erde: "earth", Luft: "air", Wasser: "water" };
+  // bewegtes 3D-Element (Flamme flackert, Kristall dreht sich, Wind zieht, Wellen laufen); bei „weniger Bewegung“ das Standbild
+  function elementBild(k, gr, cls) {
+    return `<picture class="${cls}"><source media="(prefers-reduced-motion: reduce)" srcset="/brand/elemente/${k}.webp"><img src="/brand/elemente/${k}-bewegt.webp" alt="" width="${gr}" height="${gr}" loading="lazy" decoding="async"></picture>`;
+  }
   const PLANET_BILD = { "☉": "sun", "☾": "moon", "☿": "mercury", "♀": "venus", "♂": "mars", "♃": "jupiter", "♄": "saturn", "♅": "uranus", "♆": "neptune", "♇": "pluto" };
   function glyphHtml(glyph) {
     const k = PLANET_BILD[glyph];
