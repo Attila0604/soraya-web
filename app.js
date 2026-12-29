@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v89";
+  const APP_VERSION = "web-v90";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -1989,6 +1989,27 @@
 
   const RELATION_LABELS = { partner: t("Partner/in"), friend: t("Freund/in"), family: t("Familie"), other: t("Person") };
 
+  // Sonnenzeichen aus dem Geburtsdatum; an Wechseltagen (±1 Tag) unsicher -> null, dann bleiben die Anfangsbuchstaben
+  const ZEICHEN_START = [[1, 20, "aqu"], [2, 19, "pis"], [3, 21, "ari"], [4, 20, "tau"], [5, 21, "gem"], [6, 21, "can"],
+    [7, 23, "leo"], [8, 23, "vir"], [9, 23, "lib"], [10, 23, "sco"], [11, 22, "sag"], [12, 22, "cap"]];
+  function sonnenKeyAusDatum(datum) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(datum || ""));
+    if (!m) return null;
+    const mon = Number(m[2]), tag = Number(m[3]);
+    let key = "cap";
+    for (const [sm, sd, k] of ZEICHEN_START) {
+      if (mon === sm && Math.abs(tag - sd) <= 1) return null;
+      if (mon > sm || (mon === sm && tag >= sd)) key = k;
+    }
+    return key;
+  }
+
+  function personAvatar(p) {
+    const key = sonnenKeyAusDatum(p && p.birth_date);
+    if (!key) return '<span class="people-avatar">' + escapeHtml(initials(p && p.name, "?")) + "</span>";
+    return '<span class="people-avatar hat-med"><img src="/brand/zeichen-3d/klein/' + key + '.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span>';
+  }
+
   function renderHomePeople() {
     const box = $("homePeopleList");
     if (!box) return;
@@ -2001,7 +2022,7 @@
     }
     box.innerHTML = people.slice(0, 6).map((p) =>
       '<div class="people-row">' +
-        '<span class="people-avatar">' + escapeHtml(initials(p.name, "?")) + "</span>" +
+        personAvatar(p) +
         '<div class="people-info"><b>' + escapeHtml(p.name || t("Unbenannt")) + "</b><small>" + escapeHtml(RELATION_LABELS[p.relation] || t("Person")) + "</small></div>" +
         '<button type="button" class="text-link people-compare" data-person="' + escapeHtml(p.id) + '">' + escapeHtml(t("Vergleichen ›")) + '</button>' +
       "</div>"
