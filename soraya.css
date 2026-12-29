@@ -2107,3 +2107,7 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 .horo-kopf #horoMood{margin:0; min-width:0}
 .horo-muenze{flex:none; width:44px; height:44px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
 
+/* Einladung: goldener Umschlag mit Siegel aus Blender (v102) */
+.einladung-3d{display:block; width:min(180px, 52%); height:auto; margin:0 auto 10px; filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+@media (prefers-reduced-motion:no-preference){.einladung-3d{animation:schweben 7s ease-in-out infinite}}
+

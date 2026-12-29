@@ -8,7 +8,7 @@
   Bei jeder Aenderung die CACHE_VERSION erhoehen, dann raeumt der SW alte Caches auf.
 */
 
-const CACHE_VERSION = "soraya-v101";
+const CACHE_VERSION = "soraya-v102";
 const OFFLINE_URL = "/offline";
 
 // App-Schale, die vorab gecacht wird.
@@ -38,6 +38,7 @@ const PRECACHE = [
   "/favicon.svg",
   "/favicon-32.png",
   "/brand/zeichen.svg",
+  "/brand/portal-3d.webp",
   "/brand/mond.webp",
   "/fonts/soraya-zeichen.woff2",
   "/apple-touch-icon.png",
