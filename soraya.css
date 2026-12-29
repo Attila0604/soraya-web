@@ -1972,3 +1972,12 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 @keyframes medAuf{from{opacity:0; transform:scale(.7) rotate(-20deg)}to{opacity:1; transform:none}}
 @media (max-width:560px){ .qs-sign .hat-med .medaillon{width:44px; height:44px} }
 @media (prefers-reduced-motion: reduce){ .hat-med .medaillon{animation:none} }
+
+/* 3D-Planeten (29.12., Blender) in der Planetenliste und bei „Was heute auf dich wirkt“ */
+.planet-3d{display:block; width:38px; height:38px; margin:-6px auto; filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
+.transit-list .orb-sm{flex:0 0 40px; width:40px; display:grid; place-items:center; text-align:center}
+.orb-sm.mit-bild{background:none; border:0; box-shadow:none}
+.c41-planet-list > .c41-planet-row{grid-template-columns:40px minmax(64px,1fr) auto auto}
+@media (max-width:300px){ .c41-planet-list > .c41-planet-row{grid-template-columns:40px 1fr} }
+.c41-planet-glyph.mit-bild{line-height:0}
+.c41-planet-row:hover .planet-3d, .transit-list .row:hover .planet-3d{transform:rotate(-8deg) scale(1.06); transition:transform .4s ease}
