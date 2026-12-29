@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v81";
+  const APP_VERSION = "web-v82";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -1575,10 +1575,18 @@
     deckel.type = "button";
     deckel.className = "tageskarte";
     deckel.setAttribute("aria-label", t("Tippe, um deinen Tag aufzudecken"));
-    deckel.innerHTML = '<span class="tk-muster" aria-hidden="true"></span><img src="/brand/zeichen.svg" alt="" width="84" height="80">' +
+    deckel.innerHTML = '<span class="tk-muster" aria-hidden="true"></span><img class="tk-sphaere" src="/brand/armillar-3d.webp" alt="" width="112" height="112" decoding="async">' +
       '<span class="tk-titel"></span><span class="tk-hinweis"></span>';
     deckel.querySelector(".tk-titel").textContent = t("Dein Tag") + " · " + longDate(new Date());
     deckel.querySelector(".tk-hinweis").textContent = t("Tippe, um deinen Tag aufzudecken");
+    // goldene Armillarsphaere aus Blender: erst das Standbild, die drehende Fassung (~250 KB) laedt danach im Hintergrund
+    const sph = deckel.querySelector(".tk-sphaere");
+    const spar = navigator.connection && navigator.connection.saveData;
+    if (!spar && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const bewegt = new Image();
+      bewegt.onload = () => { if (sph.isConnected) sph.src = bewegt.src; };
+      setTimeout(() => { bewegt.src = "/brand/armillar-bewegt.webp"; }, 1200);
+    }
     deckel.addEventListener("click", (ev) => {
       ev.stopPropagation();
       try { localStorage.setItem(schluessel, heute); } catch (e) {}
