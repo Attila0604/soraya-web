@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v92";
+  const APP_VERSION = "web-v93";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2270,9 +2270,21 @@
       .join("");
   }
 
+  // Partner-Kopf: 3D-Medaillon des Sonnenzeichens statt Anfangsbuchstaben (an Wechseltagen bleiben die Buchstaben)
+  function orbMedaillon(id, key, ersatz) {
+    const node = $(id); if (!node) return;
+    if (!key) { node.classList.remove("hat-med"); delete node.dataset.med; node.textContent = ersatz; return; }
+    if (node.dataset.med === key && node.querySelector("img")) return;
+    node.dataset.med = key; node.classList.add("hat-med");
+    node.innerHTML = '<img src="/brand/zeichen-3d/klein/' + key + '.webp" alt="" width="64" height="64" decoding="async">';
+  }
+
   function updateSynastryNames() {
     const selfName = localStorage.getItem(KEYS.name) || t("Du");
-    setText("synAInitial", initials(selfName, t("Du")));
+    let selfKey = "";
+    try { selfKey = TRIO && TRIO.sun && !TRIO.sun.uncertain ? zeichenKey(TRIO.sun).toLowerCase() : ""; } catch (e) {}
+    if (!selfKey) { const bd = readJson(KEYS.birth, null); if (bd && bd.year && bd.month && bd.day) selfKey = sonnenKeyAusDatum(bd.year + "-" + String(bd.month).padStart(2, "0") + "-" + String(bd.day).padStart(2, "0")) || ""; }
+    orbMedaillon("synAInitial", selfKey, initials(selfName, t("Du")));
     setText("synAName", selfName);
 
     const select = $("synPersonSelect");
@@ -2282,7 +2294,9 @@
     // Nur der Name (ohne " · Partner/in"), sonst landet "·" im Kuerzel ("J·")
     const partner = label && select.value ? label.replace(/\s*\(.+\)\s*$/, "").split(" · ")[0] : t("Zweite Person");
 
-    setText("synBInitial", initials(partner, "?"));
+    const pid = select && select.value;
+    const pers = pid ? (serverPeople || readPeopleCache() || []).find((x) => x && String(x.id) === String(pid)) : null;
+    orbMedaillon("synBInitial", pers ? sonnenKeyAusDatum(pers.birth_date) || "" : "", initials(partner, "?"));
     setText("synBName", partner);
     if ($("synPersonDelete")) $("synPersonDelete").hidden = !(select && select.value);
   }

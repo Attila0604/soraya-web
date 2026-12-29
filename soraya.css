@@ -2058,3 +2058,7 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 @media (max-width:400px){.c45-stats{gap:6px}.c45-stats .stat span{letter-spacing:.04em; white-space:nowrap}}
 @media (max-width:340px){.c45-profile-hero{padding-left:16px; padding-right:16px}.c45-stats .stat span{letter-spacing:0; font-size:11.5px}}
 
+/* Partner-Kopf mit 3D-Medaillons (v93) */
+.c44-person-orb span.hat-med{width:64px; height:64px; background:none; border:0; overflow:visible}
+.c44-person-orb span.hat-med img{display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 5px 12px rgba(0,0,0,.45))}
+
