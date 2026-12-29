@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v94";
+  const APP_VERSION = "web-v95";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -817,8 +817,8 @@
 
       if (topButton) {
         const who = (localStorage.getItem(KEYS.name) || email || "").trim();
-        topButton.textContent = (who[0] || "✦").toUpperCase();
         topButton.classList.add("is-avatar");
+        kopfAvatar((who[0] || "✦").toUpperCase());
         topButton.onclick = () => showSection("profile");
         topButton.setAttribute("aria-label", t("Profil öffnen"));
       }
@@ -843,7 +843,8 @@
     if ($("profileSaveButton")) $("profileSaveButton").textContent = t("Kostenlos registrieren & speichern");
 
     if (topButton) {
-      topButton.classList.remove("is-avatar");
+      topButton.classList.remove("is-avatar", "hat-med");
+      delete topButton.dataset.med;
       topButton.textContent = "☾";
       topButton.onclick = openLogin;
       topButton.setAttribute("aria-label", t("Einloggen"));
@@ -2279,12 +2280,28 @@
     node.innerHTML = '<img src="/brand/zeichen-3d/klein/' + key + '.webp" alt="" width="64" height="64" decoding="async">';
   }
 
+  // Eigenes Sonnenzeichen: aus dem Horoskop (sicher) oder aus dem gespeicherten Geburtsdatum (nicht an Wechseltagen)
+  function eigenerSonnenKey() {
+    let key = "";
+    try { key = TRIO && TRIO.sun && !TRIO.sun.uncertain ? zeichenKey(TRIO.sun).toLowerCase() : ""; } catch (e) {}
+    if (!key) { const bd = readJson(KEYS.birth, null); if (bd && bd.year && bd.month && bd.day) key = sonnenKeyAusDatum(bd.year + "-" + String(bd.month).padStart(2, "0") + "-" + String(bd.day).padStart(2, "0")) || ""; }
+    return key;
+  }
+
+  // Kopfzeile oben links: eigenes Medaillon statt Anfangsbuchstabe (nur angemeldet)
+  function kopfAvatar(ersatz) {
+    const node = $("authTopButton");
+    if (!node || !node.classList.contains("is-avatar")) return;
+    const key = eigenerSonnenKey();
+    if (!key) { node.classList.remove("hat-med"); delete node.dataset.med; if (ersatz) node.textContent = ersatz; return; }
+    if (node.dataset.med === key && node.querySelector("img")) return;
+    node.dataset.med = key; node.classList.add("hat-med");
+    node.innerHTML = '<img src="/brand/zeichen-3d/klein/' + key + '.webp" alt="" width="44" height="44" decoding="async">';
+  }
+
   function updateSynastryNames() {
     const selfName = localStorage.getItem(KEYS.name) || t("Du");
-    let selfKey = "";
-    try { selfKey = TRIO && TRIO.sun && !TRIO.sun.uncertain ? zeichenKey(TRIO.sun).toLowerCase() : ""; } catch (e) {}
-    if (!selfKey) { const bd = readJson(KEYS.birth, null); if (bd && bd.year && bd.month && bd.day) selfKey = sonnenKeyAusDatum(bd.year + "-" + String(bd.month).padStart(2, "0") + "-" + String(bd.day).padStart(2, "0")) || ""; }
-    orbMedaillon("synAInitial", selfKey, initials(selfName, t("Du")));
+    orbMedaillon("synAInitial", eigenerSonnenKey(), initials(selfName, t("Du")));
     setText("synAName", selfName);
 
     const select = $("synPersonSelect");
@@ -2829,7 +2846,7 @@
     setText("profileTitle", savedName || t("Dein Profil"));
     profilAvatar(savedName ? savedName[0].toUpperCase() : "✦");
     const topAvatar = $("authTopButton");
-    if (topAvatar && topAvatar.classList.contains("is-avatar") && savedName) topAvatar.textContent = savedName[0].toUpperCase();
+    if (topAvatar && topAvatar.classList.contains("is-avatar") && savedName) kopfAvatar(savedName[0].toUpperCase());
     renderGreeting();
 
     if (birth) {
@@ -2962,6 +2979,7 @@
       if (key) box.insertAdjacentHTML("afterbegin", '<img class="stat-med" data-med="' + key + '" src="/brand/zeichen-3d/klein/' + key.toLowerCase() + '.webp" alt="" width="40" height="40" loading="lazy" decoding="async">');
     }
     const n = $("profileInitial"); if (n && !n.classList.contains("hat-med")) profilAvatar(n.textContent);
+    kopfAvatar("");
   }
 
   function zeichenKey(p) { return p ? (ZEICHEN_GLYPHE[p.sign] ? p.sign : ZEICHEN_DE[p.sign_de] || "") : ""; }
