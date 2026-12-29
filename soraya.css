@@ -1962,3 +1962,11 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
   .schreibt-bahn .sb-stern{animation:none}
   #chat .bubble.assistant:last-child, #jahrInhalt.jahr-kommt *{animation:none!important}
 }
+
+/* 3D-Medaillons (28.12.) auf den Karten Sonne/Mond/Aszendent und im Schnellstart */
+.hat-med{line-height:0!important; text-shadow:none!important}
+.hat-med .medaillon{width:58px; height:58px; display:inline-block; filter:drop-shadow(0 6px 14px rgba(0,0,0,.5)); animation:medAuf .7s cubic-bezier(.2,.7,.2,1) both}
+.qs-sign .hat-med .medaillon{width:64px; height:64px}
+@keyframes medAuf{from{opacity:0; transform:scale(.7) rotate(-20deg)}to{opacity:1; transform:none}}
+@media (max-width:560px){ .qs-sign .hat-med .medaillon{width:44px; height:44px} }
+@media (prefers-reduced-motion: reduce){ .hat-med .medaillon{animation:none} }

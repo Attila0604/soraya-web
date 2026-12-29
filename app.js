@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v75";
+  const APP_VERSION = "web-v76";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2893,6 +2893,18 @@
 
   function zeichenKey(p) { return p ? (ZEICHEN_GLYPHE[p.sign] ? p.sign : ZEICHEN_DE[p.sign_de] || "") : ""; }
 
+  // 3D-Medaillon (Blender, brand/zeichen-3d/klein) statt des flachen Zeichens; ohne Zeichen bleibt das Symbol (☉/☾/AC)
+  function medaillon(id, punkt, ersatz) {
+    const node = $(id);
+    if (!node) return;
+    const key = zeichenKey(punkt);
+    if (!key || (punkt && punkt.uncertain)) { node.classList.remove("hat-med"); delete node.dataset.med; node.textContent = ersatz; return; }
+    if (node.dataset.med === key && node.querySelector("img")) return;
+    node.dataset.med = key;
+    node.classList.add("hat-med");
+    node.innerHTML = '<img class="medaillon" src="/brand/zeichen-3d/klein/' + key.toLowerCase() + '.webp" alt="" width="72" height="72" decoding="async">';
+  }
+
   function ladeBild(src) {
     return new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   }
@@ -3430,6 +3442,9 @@
     bigSign("bigSunSign", sun);
     bigSign("bigMoonSign", moon);
     bigSign("bigAscSign", asc);
+    medaillon("bigSunGlyph", sun, "☉");
+    medaillon("bigMoonGlyph", moon, "☾");
+    medaillon("bigAscGlyph", asc, "AC");
     setText("bigSunText", sun && sun.house && timeKnown ? t("Haus {n} · Identität und Wille", { n: sun.house }) : t("Identität · Ausdruck · Lebenslicht"));
     setText("bigMoonText", moon && moon.house && timeKnown ? t("Haus {n} · Gefühl und Sicherheit", { n: moon.house }) : t("Gefühl · Bedürfnis · innere Welt"));
     setText("bigAscText", asc ? t("Dein Auftreten und dein Weg") : timeKnown ? t("Auftreten · Weg · Wirkung") : t("Braucht deine Geburtszeit"));
@@ -3494,6 +3509,8 @@
         const nameOf = (p) => (ASTRO ? ASTRO.sign(p.sign) : p.sign_de || p.sign) + (p.uncertain ? " ?" : "");
         setText("bigSunSign", nameOf(r.sun));
         setText("bigMoonSign", nameOf(r.moon));
+        medaillon("bigSunGlyph", r.sun, "☉");
+        medaillon("bigMoonGlyph", r.moon, "☾");
         setText("bigAscText", t("Mit Geburtszeit und Ort im Profil"));
       }
       if (details) details.textContent = t("Speichere zuerst dein Profil, dann berechnet Soraya dein echtes Geburtshoroskop.");
@@ -3869,6 +3886,8 @@
     const moonKey = moon.sign || SIGN_KEY_BY_DE[moon.sign_de];
     const zodiac = ZODIAC.find((z) => z.s === sun.sign_de);
     setText("qsSunGlyph", zodiac ? zodiac.g : "☉");
+    medaillon("qsSunGlyph", sun, zodiac ? zodiac.g : "☉");
+    medaillon("qsMoonGlyph", moon, "☾");
     setText("qsSun", signDisplay(sun));
     setText("qsSunText", sun.uncertain ? t("Du bist an einem Wechseltag geboren – mit deiner Geburtszeit sagt Soraya dir genau, welches Zeichen es ist.") : (SUN_TEXTS[sunKey] ? t(SUN_TEXTS[sunKey]) : ""));
     setText("qsMoon", signDisplay(moon));

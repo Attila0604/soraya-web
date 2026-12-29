@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v75`, `APP_VERSION` in `app.js` = `web-v75`).
+  `soraya-v76`, `APP_VERSION` in `app.js` = `web-v76`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -99,6 +99,8 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   (`.jahr-kommt`). Einmal am Tag eine Sternschnuppe über dem Kopf der Startseite (`sternschnuppe()`, `soraya_schnuppe`). Landing: 3D-Medaillons
   (`brand/zeichen-3d/klein/`, auch in `tools/seiten.mjs`), Kacheln/Funktions-Karten neigen sich mit Glanz, Sternschnuppen im Kopfbereich.
   Engine: Chat-Antworten mit deutschen Resten (en/hu/it) bekommen einen Lektorat-Durchgang (`chat.py`).
+- **Medaillons (29.12., v76):** Karten Sonne/Mond/Aszendent und Schnellstart-Ergebnis zeigen die 3D-Medaillons (`medaillon()`,
+  `brand/zeichen-3d/klein/` auch in soraya-web; bei unsicherem Zeichen bleibt das Symbol). Landing: Ergebnis „Probier es“ ebenso.
 - Logo „Portal“ (Art-déco-Bogen mit Mond und Stern) in `brand/`, Favicons/Icons im Root.
 - **Jahreshoroskop + PDFs – LIVE seit 29.11.** (Freigabe Attila nach zwei Gutachten-Runden): Web `JAHR_AKTIV = true` in `app.js`;
   Engine an, Railway `JAHR_AKTIV=0` schaltet aus. Lebensphasen nach Alter (`jahr.lebensphase`), harte Phasen nach Stärke
