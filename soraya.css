@@ -1740,6 +1740,10 @@ details.r6-row{display:block; padding:0}
 details.r6-row > summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:var(--s3); min-height:52px}
 details.r6-row > summary::-webkit-details-marker{display:none}
 details.r6-row > summary b{flex:none; width:28px; font-size:18px; text-align:center; color:var(--gold-soft)}
+details.r6-row > summary b.bereich-3d{width:32px; height:32px; margin:0 -2px}
+details.r6-row > summary b.bereich-3d img{display:block; width:32px; height:32px; filter:drop-shadow(0 2px 6px rgba(233,170,80,.18)); transition:transform .35s ease}
+details.r6-row[open] > summary b.bereich-3d img{transform:scale(1.08)}
+@media (prefers-reduced-motion: reduce){ details.r6-row > summary b.bereich-3d img{transition:none} }
 details.r6-row > summary .eyebrow{flex:1; margin:0; font-size:12.5px}
 details.r6-row > summary i{flex:none; width:7px; height:7px; margin-right:4px; border-right:1.5px solid var(--gold-soft); border-bottom:1.5px solid var(--gold-soft);
   transform:translateY(-2px) rotate(45deg); transition:transform .3s var(--ease)}
