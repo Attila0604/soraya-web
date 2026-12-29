@@ -341,7 +341,7 @@
       safeSetAfterPath();
       localStorage.setItem(LOGIN_KEYS.lastEmail, fields.email);
 
-      setLoginStatus(T("Login läuft ..."));
+      setLoginStatus(T("Login läuft …"));
       var client = getLoginClient();
       var result = await withTimeout(client.auth.signInWithPassword({ email: fields.email, password: fields.password }), 15000, T("Login dauerte zu lange."));
 
@@ -362,7 +362,7 @@
       if (!localStorage.getItem(LOGIN_KEYS.name)) localStorage.setItem(LOGIN_KEYS.name, userEmail.split("@")[0]);
 
       var backendOk = await verifyBackendSession(sessionResult.data.session);
-      setLoginStatus(backendOk ? T("✅ Login erfolgreich. Soraya öffnet die App ...") : T("✅ Login erfolgreich. Soraya öffnet die App und prüft Backend erneut ..."), "ok");
+      setLoginStatus(backendOk ? T("✅ Login erfolgreich. Soraya öffnet die App …") : T("✅ Login erfolgreich. Soraya öffnet die App und prüft Backend erneut …"), "ok");
       returnToApp(500);
     } catch (error) {
       var notConfirmed = /email not confirmed|not confirmed/i.test((error && error.message) || "");
@@ -442,7 +442,7 @@
       safeSetAfterPath();
       localStorage.setItem(LOGIN_KEYS.lastEmail, fields.email);
 
-      setLoginStatus(T("Registrierung läuft ..."));
+      setLoginStatus(T("Registrierung läuft …"));
       var client = getLoginClient();
       var redirectTo = window.location.origin + "/login?return=1";
       var daten = { lang: (window.SorayaI18n && window.SorayaI18n.lang) || "en" };
@@ -458,7 +458,7 @@
       if (result.error) throw result.error;
 
       if (result.data && result.data.session) {
-        setLoginStatus(T("✅ Registrierung erfolgreich. Soraya öffnet die App ..."), "ok");
+        setLoginStatus(T("✅ Registrierung erfolgreich. Soraya öffnet die App …"), "ok");
         returnToApp(650);
         return;
       }
@@ -487,7 +487,7 @@
       setBusy(true);
       var fields = validateLoginFields(false);
       localStorage.setItem(LOGIN_KEYS.lastEmail, fields.email);
-      setLoginStatus(T("Passwort-E-Mail wird gesendet ..."));
+      setLoginStatus(T("Passwort-E-Mail wird gesendet …"));
 
       var client = getLoginClient();
       var result = await withTimeout(client.auth.resetPasswordForEmail(fields.email, {
@@ -582,7 +582,7 @@
     var recovery = type === "recovery";
     if (recovery) document.body.classList.add("soraya-reset-mode");
     try {
-      setLoginStatus(T("Link wird geprüft ..."));
+      setLoginStatus(T("Link wird geprüft …"));
       var result = await withTimeout(getLoginClient().auth.verifyOtp({ token_hash: tokenHash, type: type }), 15000, T("Das dauerte zu lange."));
       if (result.error) throw result.error;
       if (recovery) {
@@ -590,7 +590,7 @@
         setLoginStatus(T("Gib jetzt dein neues Passwort ein."), "ok");
         if (el("newPassword")) el("newPassword").focus();
       } else {
-        setLoginStatus(T("✅ E-Mail bestätigt. Soraya öffnet die App ..."), "ok");
+        setLoginStatus(T("✅ E-Mail bestätigt. Soraya öffnet die App …"), "ok");
         returnToApp(900);
       }
     } catch (error) {
@@ -607,10 +607,10 @@
     if (password.length < 6) { setLoginStatus(T("Bitte ein Passwort mit mindestens 6 Zeichen eingeben."), "bad"); return; }
     try {
       setBusy(true);
-      setLoginStatus(T("Passwort wird gespeichert ..."));
+      setLoginStatus(T("Passwort wird gespeichert …"));
       var result = await withTimeout(getLoginClient().auth.updateUser({ password: password }), 15000, T("Das dauerte zu lange."));
       if (result.error) throw result.error;
-      setLoginStatus(T("✅ Neues Passwort gespeichert. Soraya öffnet die App ..."), "ok");
+      setLoginStatus(T("✅ Neues Passwort gespeichert. Soraya öffnet die App …"), "ok");
       returnToApp(900);
     } catch (error) {
       setLoginStatus(T("Passwort konnte nicht gespeichert werden: {error}", { error: friendlyError(error, T("Bitte erneut versuchen.")) }), "bad");
@@ -658,7 +658,7 @@
     try {
       setBusy(true);
       safeSetAfterPath();
-      setLoginStatus(T("Login läuft ..."));
+      setLoginStatus(T("Login läuft …"));
       var client = getLoginClient();
       var result = await withTimeout(client.auth.signInWithIdToken({ provider: "google", token: response.credential, nonce: googleNonce }),
         15000, T("Login dauerte zu lange."));
@@ -671,7 +671,7 @@
         if (user && user.email) localStorage.setItem(LOGIN_KEYS.lastEmail, user.email);
       } catch (error) {}
       var backendOk = await verifyBackendSession(result.data && result.data.session);
-      setLoginStatus(backendOk ? T("✅ Login erfolgreich. Soraya öffnet die App ...") : T("✅ Login erfolgreich. Soraya öffnet die App und prüft Backend erneut ..."), "ok");
+      setLoginStatus(backendOk ? T("✅ Login erfolgreich. Soraya öffnet die App …") : T("✅ Login erfolgreich. Soraya öffnet die App und prüft Backend erneut …"), "ok");
       returnToApp(500);
     } catch (error) {
       setLoginStatus(T("Anmeldung mit Google fehlgeschlagen: {error}", { error: friendlyError(error, T("Bitte erneut versuchen.")) }), "bad");
