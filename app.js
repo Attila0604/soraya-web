@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v76";
+  const APP_VERSION = "web-v77";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2893,6 +2893,22 @@
 
   function zeichenKey(p) { return p ? (ZEICHEN_GLYPHE[p.sign] ? p.sign : ZEICHEN_DE[p.sign_de] || "") : ""; }
 
+  // Ueberschriften der drei Karten bleiben einzeilig und auf gleicher Hoehe (Medaillons symmetrisch)
+  function eyebrowEinpassen() {
+    document.querySelectorAll(".c4-big-three-grid .eyebrow").forEach((el) => {
+      el.classList.remove("eng");
+      const karte = el.parentElement;
+      if (!karte) return;
+      const cs = getComputedStyle(karte), platz = karte.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (platz > 0 && el.scrollWidth > platz + 0.5) el.classList.add("eng");
+    });
+  }
+  // auch, wenn der Bereich sichtbar wird oder sich die Breite aendert
+  if (window.ResizeObserver) {
+    const grid = document.getElementById("bigThreeGrid");
+    if (grid) new ResizeObserver(() => { try { eyebrowEinpassen(); } catch (e) {} }).observe(grid);
+  }
+
   // 3D-Medaillon (Blender, brand/zeichen-3d/klein) statt des flachen Zeichens; ohne Zeichen bleibt das Symbol (☉/☾/AC)
   function medaillon(id, punkt, ersatz) {
     const node = $(id);
@@ -3442,6 +3458,7 @@
     bigSign("bigSunSign", sun);
     bigSign("bigMoonSign", moon);
     bigSign("bigAscSign", asc);
+    eyebrowEinpassen();
     medaillon("bigSunGlyph", sun, "☉");
     medaillon("bigMoonGlyph", moon, "☾");
     medaillon("bigAscGlyph", asc, "AC");
