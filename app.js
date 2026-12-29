@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v98";
+  const APP_VERSION = "web-v99";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -845,7 +845,9 @@
     if (topButton) {
       topButton.classList.remove("is-avatar", "hat-med");
       delete topButton.dataset.med;
-      topButton.textContent = "☾";
+      // Gaeste: Gold-Muenze mit Mondsichel (Blender), passend zur Ringe-Muenze rechts
+      topButton.classList.add("gast-med");
+      topButton.innerHTML = '<img src="/brand/kopf-mond.webp" alt="" width="44" height="44" decoding="async">';
       topButton.onclick = openLogin;
       topButton.setAttribute("aria-label", t("Einloggen"));
     }
@@ -2299,6 +2301,7 @@
   function kopfAvatar(ersatz) {
     const node = $("authTopButton");
     if (!node || !node.classList.contains("is-avatar")) return;
+    node.classList.remove("gast-med");
     const key = eigenerSonnenKey();
     if (!key) { node.classList.remove("hat-med"); delete node.dataset.med; if (ersatz) node.textContent = ersatz; return; }
     if (node.dataset.med === key && node.querySelector("img")) return;
