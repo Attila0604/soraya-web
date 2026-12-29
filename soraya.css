@@ -1715,7 +1715,7 @@ body.soraya-horo-empty #horoRows{display:none}
 /* Login: Logo, Sprache, Felder, ein Knopf */
 .login-logo p, .login-shell .register-perks, body.soraya-register-mode .login-shell .register-perks{display:none}
 .login-logo{margin-bottom:var(--s3)}
-.login-logo .sigil img{width:56px; height:auto}
+.login-logo .sigil img{width:88px; height:auto; filter:drop-shadow(0 6px 18px rgba(233,170,80,.22))}
 .lang-picker-compact .lang-option span[aria-hidden]{display:none}
 .lang-picker-compact .lang-option{min-height:40px; font-size:14px}
 .login-mini-actions{justify-content:space-between}
@@ -2042,3 +2042,7 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
   .c41-aspect-cards b{font-size:22px !important; min-width:2ch}
   .c41-aspect-cards span{margin-top:0}
 }
+
+/* Sprachwahl auf der Anmeldung: Namen nie mitten im Wort trennen (z. B. „Deutsc-h“ am schmalen Handy) */
+.lang-picker-compact .lang-option{white-space:nowrap; overflow-wrap:normal; letter-spacing:0}
+@media (max-width:400px){ .lang-picker-compact{gap:4px} .lang-picker-compact .lang-option{padding:6px 2px; font-size:12.5px} }
