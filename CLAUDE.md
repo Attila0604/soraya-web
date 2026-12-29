@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v85`, `APP_VERSION` in `app.js` = `web-v85`).
+  `soraya-v86`, `APP_VERSION` in `app.js` = `web-v86`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -120,8 +120,10 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   „Dein Sternbild ist vollständig …“, 4 Sprachen); neuer Stern leuchtet einmal auf (`.neuer-stern`). Szene `siebengestirn.py <ziel> <breite> <samples> <n>`.
 - **Aspekt-Symbole (29.12., v84):** Karten Harmonisch/Spannung/Neutral in der Analyse mit Blender-Symbolen (`brand/aspekte/<harmonisch|spannung|neutral>(-bewegt).webp`,
   Trigon in Gold, Quadrat in Roségold, Konjunktion = zwei Perlen im Goldring; wiegen sich sanft, `aspektBild()`). Szene `aspekte.py <ziel> <kante> <samples> <art> [phase]`.
-- **Horoskop-Bereiche (30.12., v85):** Zeilen Fokus/Liebe/Beruf/Ritual im Bereich Horoskop mit Blender-Symbolen statt ✦♡◇☾
-  (`brand/bereiche/<fokus|liebe|beruf|ritual>.webp`, 64 px: Kompass-Stern, Herz in Roségold, Smaragd in Goldfassung, Kerze). Szene `lebensbereiche.py <ziel> <kante> <samples> <art>`.
+- **Symbol-Medaillons (30.12., v86, „seriöser“ auf Attilas Wunsch):** Zeilen im Horoskop (Fokus ✶ Polarstern, Liebe ♀, Beruf ☉, Ritual ☾ →
+  `brand/bereiche/<fokus|liebe|beruf|ritual>.webp`) und im Partner-Bereich (Harmonie △, Spannung □, Magnetismus ⚭, Dialog ☿ →
+  `brand/partner/<harmonie|spannung|magnet|dialog>.webp`), je 64 px: Goldmünze mit dunkler Nacht-Emaille und klassischem Zeichen als Goldlinie.
+  Szene `symbol_medaillon.py <ziel> <kante> <samples> <stern|venus|sonne|mond|trigon|quadrat|ringe|merkur>`. Keine verspielten Emoji-Formen mehr.
 - **Teilen-Bilder in 3D (29.12., v80):** Story-Bilder nutzen die Blender-Bilder: Trio = 3D-Medaillons (`brand/zeichen-3d/<key>.webp`, 420 px,
   nur beim Teilen geladen), Partner = `ringe-3d.webp` + Prozent + Goldbalken, Jahr = `portal-3d.webp` über der Jahreszahl; fehlt ein Bild,
   wird die alte gezeichnete Fassung genommen.
