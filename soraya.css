@@ -2073,3 +2073,12 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 #authTopButton.is-avatar.hat-med{background:none; border-color:transparent; padding:0; overflow:visible; box-shadow:none}
 #authTopButton.is-avatar.hat-med img{display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
 
+/* Kopfzeile rechts: Partner-Knopf als Gold-Muenze mit zwei Ringen (v96), passend zum Medaillon links */
+#profileTopButton.hat-med{background:none; border-color:transparent; padding:0; overflow:visible; box-shadow:none}
+#profileTopButton.hat-med img{display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45)); transition:transform .25s ease}
+#profileTopButton.hat-med:hover img, #profileTopButton.hat-med:focus-visible img{transform:scale(1.06)}
+@media (prefers-reduced-motion: reduce){#profileTopButton.hat-med img{transition:none}}
+/* Kopfzeile am schmalen Handy: Untertitel bleibt einzeilig */
+@media (max-width:380px){.brand{min-width:0}.brand .sub{white-space:nowrap; letter-spacing:.2em; font-size:11.5px}}
+@media (max-width:340px){.brand .sub{letter-spacing:.11em}}
+

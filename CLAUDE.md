@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v95`, `APP_VERSION` in `app.js` = `web-v95`).
+  `soraya-v96`, `APP_VERSION` in `app.js` = `web-v96`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -137,6 +137,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 - **Partner-Kopf mit Medaillons (30.12., v93):** oben im Partner-Bereich zeigen „Du“ und die zweite Person das 3D-Medaillon ihres Sonnenzeichens (`orbMedaillon()`, eigenes Zeichen aus `TRIO`/`KEYS.birth`, Partner aus `birth_date`; an Wechseltagen Anfangsbuchstaben). **Achtung beim Versionswechsel:** `sw.js` nie mit `open(...,'w').write(open(...).read())` ändern – das leert die Datei.
 - **Soraya-Münze im Chat (30.12., v94):** jede Antwort von Soraya (nicht die Begrüßung mit der Kugel, nicht die Warte-Anzeige) beginnt mit einer Gold-Münze mit dem Portal-Logo (`brand/soraya-muenze.webp`, 80 px, nur CSS `.bubble.assistant:not(.greet):not(.typing)::before`), darunter eine feine Goldlinie. Szene `symbol_medaillon.py … portal`.
 - **Kopfzeile mit Medaillon (30.12., v95):** angemeldet zeigt der runde Knopf oben links das eigene Sternzeichen-Medaillon statt des Anfangsbuchstabens (`kopfAvatar()`, Zeichen über `eigenerSonnenKey()` – auch vom Partner-Kopf genutzt); Gäste sehen weiter den Mond-Knopf.
+- **Kopfzeile rechts (30.12., v96):** Partner-Knopf oben rechts ist eine Gold-Münze mit zwei Ringen (`brand/kopf-ringe.webp`, 128 px, Szene `symbol_medaillon.py … ringe`), gleich groß wie das Medaillon links. Untertitel „Luxury Astro Guide“ bleibt am Handy einzeilig.
 - **Teilen-Bilder in 3D (29.12., v80):** Story-Bilder nutzen die Blender-Bilder: Trio = 3D-Medaillons (`brand/zeichen-3d/<key>.webp`, 420 px,
   nur beim Teilen geladen), Partner = `ringe-3d.webp` + Prozent + Goldbalken, Jahr = `portal-3d.webp` über der Jahreszahl; fehlt ein Bild,
   wird die alte gezeichnete Fassung genommen.
