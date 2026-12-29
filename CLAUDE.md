@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v82`, `APP_VERSION` in `app.js` = `web-v82`).
+  `soraya-v83`, `APP_VERSION` in `app.js` = `web-v83`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -115,6 +115,9 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 - **Tageskarte mit Armillarsphäre (29.12., v82):** Rückseite von „Dein Tag“ zeigt eine goldene Armillarsphäre aus Blender (`brand/armillar-3d.webp`,
   Szene `soraya-landing/tools/blender/armillar.py <ziel> <kante> <samples> [phase]`); die drehende Fassung `armillar-bewegt.webp` (~280 KB) lädt erst
   1,2 s später nach (nicht bei „weniger Bewegung“ oder Datensparmodus).
+- **Siebengestirn (29.12., v83):** „Tage in Folge“ unten in „Dein Tag“ wieder sichtbar, aber ruhig: Blender-Sternbild `brand/siebengestirn/<1–7>.webp`
+  (je Tag ein goldener Stern mehr, Goldlinie dazwischen, ab 7 vollständig) + kurze Zeile („{n} Tage in Folge“ / „Dein erster Stern …“ /
+  „Dein Sternbild ist vollständig …“, 4 Sprachen); neuer Stern leuchtet einmal auf (`.neuer-stern`). Szene `siebengestirn.py <ziel> <breite> <samples> <n>`.
 - **Teilen-Bilder in 3D (29.12., v80):** Story-Bilder nutzen die Blender-Bilder: Trio = 3D-Medaillons (`brand/zeichen-3d/<key>.webp`, 420 px,
   nur beim Teilen geladen), Partner = `ringe-3d.webp` + Prozent + Goldbalken, Jahr = `portal-3d.webp` über der Jahreszahl; fehlt ein Bild,
   wird die alte gezeichnete Fassung genommen.

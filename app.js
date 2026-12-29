@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v82";
+  const APP_VERSION = "web-v83";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -1531,12 +1531,16 @@
     const today = localDayKey();
     const yesterday = localDayKey(new Date(Date.now() - 86400000));
     let st = readJson(KEYS.streak, null);
-    if (!st || !st.last) st = { last: today, n: 1 };
-    else if (st.last !== today) st = { last: today, n: st.last === yesterday ? (Number(st.n) || 1) + 1 : 1 };
+    let neu = false;
+    if (!st || !st.last) { st = { last: today, n: 1 }; neu = true; }
+    else if (st.last !== today) { st = { last: today, n: st.last === yesterday ? (Number(st.n) || 1) + 1 : 1 }; neu = true; }
     try { writeJson(KEYS.streak, st); } catch (error) {}
-    box.textContent = st.n >= 2
-      ? t("✦ {n} Tage in Folge bei Soraya – morgen wartet dein nächster Impuls.", { n: st.n })
-      : t("✦ Morgen wartet ein neuer Impuls für dich – schau einfach wieder vorbei.");
+    // Siebengestirn aus Blender: je Tag in Folge leuchtet ein Stern mehr (ab 7 Tagen ist das Sternbild vollstaendig)
+    const sterne = Math.max(1, Math.min(7, Number(st.n) || 1));
+    box.innerHTML = '<img class="gestirn" src="/brand/siebengestirn/' + sterne + '.webp" alt="" width="180" height="60" decoding="async"><span></span>';
+    box.querySelector("span").textContent = st.n >= 7 ? t("Dein Sternbild ist vollständig · {n} Tage", { n: st.n })
+      : st.n >= 2 ? t("{n} Tage in Folge", { n: st.n }) : t("Dein erster Stern – morgen leuchtet der nächste");
+    box.classList.toggle("neuer-stern", neu && st.n <= 7);
     box.hidden = false;
   }
 

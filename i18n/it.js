@@ -1,6 +1,9 @@
 /* Soraya — Italiano. Chiave = testo sorgente tedesco (vedi i18n.js). */
 window.SORAYA_STRINGS = window.SORAYA_STRINGS || {};
 window.SORAYA_STRINGS.it = {
+  "{n} Tage in Folge": "{n} giorni di fila",
+  "Dein Sternbild ist vollständig · {n} Tage": "La tua costellazione è completa · {n} giorni",
+  "Dein erster Stern – morgen leuchtet der nächste": "La tua prima stella – domani si accende la prossima",
   "+ Person hinzufügen": "+ Aggiungi persona",
   "AC": "ASC",
   "Abbrechen": "Annulla",
