@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v77";
+  const APP_VERSION = "web-v78";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -3476,7 +3476,7 @@
         const degree = formatDegree(p.degree);
         const house = p.house && timeKnown ? t("Haus {n}", { n: p.house }) : "";
         return `<div class="c41-planet-row">
-          <span class="c41-planet-glyph">${escapeHtml(glyph)}</span>
+          <span class="c41-planet-glyph${PLANET_BILD[glyph] ? " mit-bild" : ""}">${glyphHtml(glyph)}</span>
           <span class="c41-planet-name">${escapeHtml(name)}</span>
           <span class="c41-planet-sign">${escapeHtml(sign)} ${escapeHtml(degree)}</span>
           <span class="c41-planet-house">${escapeHtml(house)}</span>
@@ -3728,8 +3728,15 @@
     return [trPlanet(a.transit || a.transit_de), ASTRO ? ASTRO.aspect(a.type || a.type_de).toLowerCase() : a.type_de, trPlanet(a.natal || a.natal_de)].filter(Boolean).join(" – ");
   }
 
+  // 3D-Planeten (Blender, brand/planeten/*.webp) statt flacher Planetenzeichen; andere Zeichen bleiben Text
+  const PLANET_BILD = { "☉": "sun", "☾": "moon", "☿": "mercury", "♀": "venus", "♂": "mars", "♃": "jupiter", "♄": "saturn", "♅": "uranus", "♆": "neptune", "♇": "pluto" };
+  function glyphHtml(glyph) {
+    const k = PLANET_BILD[glyph];
+    return k ? '<img class="planet-3d" src="/brand/planeten/' + k + '.webp" alt="" width="56" height="56" loading="lazy" decoding="async">' : escapeHtml(glyph);
+  }
+
   function transitRow(glyph, title, sub, right = "", fach = "") {
-    return '<div class="row"><div class="left"><span class="orb-sm">' + escapeHtml(glyph) + '</span><div><h4>' +
+    return '<div class="row"><div class="left"><span class="orb-sm' + (PLANET_BILD[glyph] ? " mit-bild" : "") + '">' + glyphHtml(glyph) + '</span><div><h4>' +
       escapeHtml(title) + '</h4><p>' + escapeHtml(sub) + (fach ? '<small class="fach">' + escapeHtml(fach) + "</small>" : "") + '</p></div></div><span>' + escapeHtml(right) + '</span></div>';
   }
 

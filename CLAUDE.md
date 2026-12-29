@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v77`, `APP_VERSION` in `app.js` = `web-v77`).
+  `soraya-v78`, `APP_VERSION` in `app.js` = `web-v78`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -101,6 +101,10 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   Engine: Chat-Antworten mit deutschen Resten (en/hu/it) bekommen einen Lektorat-Durchgang (`chat.py`).
 - **Medaillons (29.12., v76):** Karten Sonne/Mond/Aszendent und Schnellstart-Ergebnis zeigen die 3D-Medaillons (`medaillon()`,
   `brand/zeichen-3d/klein/` auch in soraya-web; bei unsicherem Zeichen bleibt das Symbol). Landing: Ergebnis „Probier es“ ebenso.
+- **3D-Planeten (29.12., v78):** eigene Blender-Planeten (Sonne…Pluto, Mond mit NASA-Karte, feine Goldbahn; Saturn/Uranus mit eigenen
+  Ringen) in `brand/planeten/<sun…pluto>.webp` (112 px, zusammen ~30 KB) in der Planetenliste der Analyse und bei „Was heute auf dich wirkt“/
+  Himmel (`glyphHtml()`, `PLANET_BILD`: Planetenzeichen → Bild, andere Zeichen wie AC bleiben Text). Szene `soraya-landing/tools/blender/planeten.py`
+  (`python planeten.py <ziel.png> 256 40 <Sun|Moon|…> [mondtextur.jpg]`, bpy 5.0 unter Python 3.11).
 - Logo „Portal“ (Art-déco-Bogen mit Mond und Stern) in `brand/`, Favicons/Icons im Root.
 - **Jahreshoroskop + PDFs – LIVE seit 29.11.** (Freigabe Attila nach zwei Gutachten-Runden): Web `JAHR_AKTIV = true` in `app.js`;
   Engine an, Railway `JAHR_AKTIV=0` schaltet aus. Lebensphasen nach Alter (`jahr.lebensphase`), harte Phasen nach Stärke
