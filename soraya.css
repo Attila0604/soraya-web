@@ -2048,3 +2048,13 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 /* Sprachwahl auf der Anmeldung: Namen nie mitten im Wort trennen (z. B. „Deutsc-h“ am schmalen Handy) */
 .lang-picker-compact .lang-option{white-space:nowrap; overflow-wrap:normal; letter-spacing:0}
 @media (max-width:400px){ .lang-picker-compact{gap:4px} .lang-picker-compact .lang-option{padding:6px 2px; font-size:12.5px} }
+
+/* Profil mit 3D-Medaillons (v92) */
+.profile-avatar.hat-med{background:none; border:0; box-shadow:none; overflow:visible}
+.profile-avatar.hat-med img{display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.stats .stat-med{display:block; width:40px; height:40px; margin:0 auto 6px; filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}
+.c45-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c45-stats .stat b{white-space:nowrap; font-size:clamp(19px,5.8vw,26px)}
+@media (max-width:400px){.c45-stats{gap:6px}.c45-stats .stat span{letter-spacing:.04em; white-space:nowrap}}
+@media (max-width:340px){.c45-profile-hero{padding-left:16px; padding-right:16px}.c45-stats .stat span{letter-spacing:0; font-size:11.5px}}
+
