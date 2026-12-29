@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v78`, `APP_VERSION` in `app.js` = `web-v78`).
+  `soraya-v79`, `APP_VERSION` in `app.js` = `web-v79`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -105,6 +105,10 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
   Ringen) in `brand/planeten/<sun…pluto>.webp` (112 px, zusammen ~30 KB) in der Planetenliste der Analyse und bei „Was heute auf dich wirkt“/
   Himmel (`glyphHtml()`, `PLANET_BILD`: Planetenzeichen → Bild, andere Zeichen wie AC bleiben Text). Szene `soraya-landing/tools/blender/planeten.py`
   (`python planeten.py <ziel.png> 256 40 <Sun|Moon|…> [mondtextur.jpg]`, bpy 5.0 unter Python 3.11).
+- **3D-Elemente + Schriftstufen (29.12., v79):** Blender-Elemente Feuer/Erde/Luft/Wasser (`brand/elemente/<fire|earth|air|water>.webp`,
+  `ELEMENT_BILD`) in der Elemente-Balance der Analyse und beim Element des Sonnenzeichens; Szene `soraya-landing/tools/blender/elemente.py`.
+  Am Handy (≤520 px) feste Schriftleiter am Ende von `soraya.css` („SCHRIFTSTUFEN AM HANDY“): Mini 12 · Klein 13,5–14 · Text 15 · Lesetext 16,5 ·
+  Karten-Titel 17 · Titel 20 · Seiten-Titel 28 – neue Texte bitte in diese Stufen einordnen.
 - Logo „Portal“ (Art-déco-Bogen mit Mond und Stern) in `brand/`, Favicons/Icons im Root.
 - **Jahreshoroskop + PDFs – LIVE seit 29.11.** (Freigabe Attila nach zwei Gutachten-Runden): Web `JAHR_AKTIV = true` in `app.js`;
   Engine an, Railway `JAHR_AKTIV=0` schaltet aus. Lebensphasen nach Alter (`jahr.lebensphase`), harte Phasen nach Stärke
