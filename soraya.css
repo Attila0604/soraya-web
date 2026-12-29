@@ -2093,3 +2093,12 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 .menschen-3d{display:block; width:min(220px, 62%); height:auto; margin:2px auto 12px; filter:drop-shadow(0 6px 16px rgba(0,0,0,.4))}
 @media (prefers-reduced-motion:no-preference){.menschen-3d{animation:schweben 8s ease-in-out infinite}}
 
+/* Gaeste (v99): Mond-Muenze oben links, Astrolabium in der Analyse-Karte, Ringe in der Partner-Karte */
+#authTopButton.gast-med{background:none; border-color:transparent; padding:0; overflow:visible; box-shadow:none}
+#authTopButton.gast-med img{display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+@media (hover:hover){#authTopButton.gast-med:hover img{transform:scale(1.06)}}
+.gast-bild{display:block; width:min(200px, 58%); margin:0 auto 10px}
+.gast-bild img{display:block; width:100%; height:auto; filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+.guest-gate .gast-ringe{display:block; width:min(180px, 56%); height:auto; margin:2px auto 12px; filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+@media (prefers-reduced-motion:no-preference){.guest-gate .gast-ringe{animation:schweben 8s ease-in-out infinite}}
+
