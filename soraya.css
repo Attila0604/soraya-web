@@ -1793,9 +1793,11 @@ body.soraya-logged-out:not(.r5-qs-shown) #quickStartCard{border-color:rgba(231,2
 .r7-themen{display:grid;gap:12px;margin:0 0 16px}
 @media (min-width:760px){.r7-themen{grid-template-columns:repeat(3,1fr)}}
 .r7-thema{margin:0}
-.r7-thema h4{margin:4px 0 6px}
+.r7-thema h4{margin:0 0 8px}
 .r7-thema p{margin:0}
-.r7-nr{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--gold,#e6cf9c);line-height:1}
+.r7-kopf{display:flex; align-items:center; gap:12px}
+.r7-kopf img{flex:none; width:32px; height:32px; filter:drop-shadow(0 2px 6px rgba(233,170,80,.18))}
+.r7-thema .r7-kopf img.r7-nr{width:36px; height:36px}
 .r7-liste{list-style:none;margin:0;padding:0}
 .r7-liste li{border-left:2px solid rgba(230,207,156,.35);padding:2px 0 2px 12px;margin:0 0 12px}
 .r7-liste li b{display:block}
