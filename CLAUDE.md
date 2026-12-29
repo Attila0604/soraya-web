@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v104`, `APP_VERSION` in `app.js` = `web-v104`).
+  `soraya-v105`, `APP_VERSION` in `app.js` = `web-v105`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -147,6 +147,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 - **Einladung + Offline (30.12., v102):** Einladungskarte (`#inviteCard`) zeigt oben einen goldenen Blender-Umschlag mit Siegel-Münze (`brand/umschlag-3d.webp`, `.einladung-3d`, schwebt); `offline.html` zeigt das 3D-Portal (in `sw.js` vorab gespeichert, sonst `zeichen.svg`). Szene `soraya-landing/tools/blender/umschlag.py <ziel> <breite> <samples>`.
 - **Profil-Münzen (30.12., v103):** Karten Login / Sprache / Geburtsdaten im Profil mit Gold-Münze vor dem Titel (Schlüssel, Weltkugel, Sanduhr; `brand/profil/<schluessel|globus|sanduhr>.webp`, `h4.mit-muenze` + `.titel-muenze`, Text im `<span>` bleibt übersetzbar). Einladung: Jahresfeld breiter (`#inviteForm .form-row-3`). Szene `symbol_medaillon.py … <schluessel|globus|sanduhr>`.
 - **Partner-Münzen (30.12., v104):** Karten „Partner einladen“ (Brief mit Stern) und „Zweite Person anlegen“ (Büste mit Plus) im Partner-Bereich mit Gold-Münze vor dem Titel (`brand/partner/<brief|person>.webp`, gleiche Klassen `h4.mit-muenze`/`.titel-muenze` wie im Profil). Szene `symbol_medaillon.py … <brief|person>`.
+- **Analyse-Münzen (30.12., v105):** Karten „Dein Himmelsbild“ (Tierkreis-Rad mit Achsen), „Planeten & Häuser“ (Sonne mit Bahnen) und „Harmonie & Balance“ (Waage) mit Gold-Münze vor dem Titel (`brand/analyse/<rad|bahnen|waage>.webp`, `h4.mit-muenze`/`.titel-muenze`). Szene `symbol_medaillon.py … <rad|bahnen|waage>`.
 - **Teilen-Bilder in 3D (29.12., v80):** Story-Bilder nutzen die Blender-Bilder: Trio = 3D-Medaillons (`brand/zeichen-3d/<key>.webp`, 420 px,
   nur beim Teilen geladen), Partner = `ringe-3d.webp` + Prozent + Goldbalken, Jahr = `portal-3d.webp` über der Jahreszahl; fehlt ein Bild,
   wird die alte gezeichnete Fassung genommen.
