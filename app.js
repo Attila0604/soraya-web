@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v83";
+  const APP_VERSION = "web-v84";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -3564,9 +3564,9 @@
 
       aspectSummary.innerHTML = `
         <div class="c41-aspect-cards">
-          <div><b>${harmonious}</b><span>${escapeHtml(t("Harmonisch"))}</span></div>
-          <div><b>${challenging}</b><span>${escapeHtml(t("Spannung"))}</span></div>
-          <div><b>${neutral}</b><span>${escapeHtml(t("Neutral"))}</span></div>
+          <div>${aspektBild("harmonisch")}<b>${harmonious}</b><span>${escapeHtml(t("Harmonisch"))}</span></div>
+          <div>${aspektBild("spannung")}<b>${challenging}</b><span>${escapeHtml(t("Spannung"))}</span></div>
+          <div>${aspektBild("neutral")}<b>${neutral}</b><span>${escapeHtml(t("Neutral"))}</span></div>
         </div>
         ${elementRows ? `<div class="c41-balance">${elementRows}</div>` : `<div class="c41-empty">${escapeHtml(t("Elemente-Balance wird geladen, sobald verfügbar."))}</div>`}
       `;
@@ -3791,6 +3791,11 @@
   // 3D-Elemente (Blender, brand/elemente/*.webp)
   const ELEMENT_BILD = { fire: "fire", earth: "earth", air: "air", water: "water", Feuer: "fire", Erde: "earth", Luft: "air", Wasser: "water" };
   // bewegtes 3D-Element (Flamme flackert, Kristall dreht sich, Wind zieht, Wellen laufen); bei „weniger Bewegung“ das Standbild
+  // Aspekt-Symbole aus Blender: Trigon (harmonisch), Quadrat (Spannung), Konjunktion (neutral); bewegt, Standbild bei weniger Bewegung
+  function aspektBild(k) {
+    return `<picture class="aspekt-3d"><source media="(prefers-reduced-motion: reduce)" srcset="/brand/aspekte/${k}.webp"><img src="/brand/aspekte/${k}-bewegt.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></picture>`;
+  }
+
   function elementBild(k, gr, cls) {
     return `<picture class="${cls}"><source media="(prefers-reduced-motion: reduce)" srcset="/brand/elemente/${k}.webp"><img src="/brand/elemente/${k}-bewegt.webp" alt="" width="${gr}" height="${gr}" loading="lazy" decoding="async"></picture>`;
   }
