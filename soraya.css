@@ -593,6 +593,8 @@ html, body{overflow-x:hidden}
   display:block; margin-top:6px; font-size:12px; letter-spacing:.06em;
   text-transform:uppercase; color:var(--mist-dim); overflow-wrap:anywhere; hyphens:auto;
 }
+.c41-aspect-cards .aspekt-3d{display:block; width:40px; height:40px; margin:-4px auto 4px}
+.c41-aspect-cards .aspekt-3d img{display:block; width:100%; height:100%}
 /* Elemente-Balance: Label · Balken · Zahl */
 .c41-balance{display:flex; flex-direction:column; gap:11px}
 .c41-balance-row{display:flex; align-items:center; gap:var(--s3)}
@@ -2022,4 +2024,15 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
   #home #dailyFocusText{font-size:15px}
   .c41-planet-name{font-size:15px}
   .c45-stats .stat b{font-size:17px}
+}
+/* Aspekt-Karten: Bezeichnung in einer Zeile (kein „HARMO-NISCH“) */
+.c41-aspect-cards > div{padding-inline:4px}
+.c41-aspect-cards span{letter-spacing:.02em !important; hyphens:manual; overflow-wrap:normal}
+/* sehr schmale Handys: drei ruhige Zeilen (Symbol · Zahl · Name) statt drei enger Kacheln */
+@media (max-width:340px){
+  .c41-aspect-cards{flex-direction:column; gap:6px}
+  .c41-aspect-cards > div{display:flex; align-items:center; gap:10px; text-align:left; padding:6px 12px}
+  .c41-aspect-cards .aspekt-3d{margin:0; width:32px; height:32px; flex:none}
+  .c41-aspect-cards b{font-size:22px !important; min-width:2ch}
+  .c41-aspect-cards span{margin-top:0}
 }
