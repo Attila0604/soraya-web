@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v102`, `APP_VERSION` in `app.js` = `web-v102`).
+  `soraya-v103`, `APP_VERSION` in `app.js` = `web-v103`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -145,6 +145,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 - **Horoskop-Münzen (30.12., v101):** neben „Dein Horoskop“ eine Gold-Münze je Zeitraum – Tag = Sonne am Horizont, Woche = sieben Perlen im Bogen, Monat = Dreifach-Mond (`brand/horoskop/<tag|woche|monat>.webp`, 128 px, `#horoMuenze`, `horoMuenze()` aus `loadHoroscope`). Szene `symbol_medaillon.py … <tag|woche|monat>`.
 - **Landing-Schluss in Gold (30.12.):** „Dein Himmel wartet“ zeigt das 3D-Portal (`soraya-landing/brand/portal-3d.webp`, `.cta-portal`, auch am Handy), die Versprechen Tirol / ohne Werbung / alle Geräte sind Gold-Münzen (`brand/werte/<berg|schild|geraete>.webp`, `.wert-med`). Szene `symbol_medaillon.py … <berg|schild|geraete>`.
 - **Einladung + Offline (30.12., v102):** Einladungskarte (`#inviteCard`) zeigt oben einen goldenen Blender-Umschlag mit Siegel-Münze (`brand/umschlag-3d.webp`, `.einladung-3d`, schwebt); `offline.html` zeigt das 3D-Portal (in `sw.js` vorab gespeichert, sonst `zeichen.svg`). Szene `soraya-landing/tools/blender/umschlag.py <ziel> <breite> <samples>`.
+- **Profil-Münzen (30.12., v103):** Karten Login / Sprache / Geburtsdaten im Profil mit Gold-Münze vor dem Titel (Schlüssel, Weltkugel, Sanduhr; `brand/profil/<schluessel|globus|sanduhr>.webp`, `h4.mit-muenze` + `.titel-muenze`, Text im `<span>` bleibt übersetzbar). Einladung: Jahresfeld breiter (`#inviteForm .form-row-3`). Szene `symbol_medaillon.py … <schluessel|globus|sanduhr>`.
 - **Teilen-Bilder in 3D (29.12., v80):** Story-Bilder nutzen die Blender-Bilder: Trio = 3D-Medaillons (`brand/zeichen-3d/<key>.webp`, 420 px,
   nur beim Teilen geladen), Partner = `ringe-3d.webp` + Prozent + Goldbalken, Jahr = `portal-3d.webp` über der Jahreszahl; fehlt ein Bild,
   wird die alte gezeichnete Fassung genommen.

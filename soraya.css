@@ -2111,3 +2111,10 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 .einladung-3d{display:block; width:min(180px, 52%); height:auto; margin:0 auto 10px; filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
 @media (prefers-reduced-motion:no-preference){.einladung-3d{animation:schweben 7s ease-in-out infinite}}
 
+/* Profil: Gold-Muenzen vor den Karten-Titeln (v103) */
+.card-title h4.mit-muenze{display:flex; align-items:center; gap:10px; min-width:0}
+.titel-muenze{flex:none; width:40px; height:40px; margin:-4px 0; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+/* Einladung: Jahresfeld am kleinen Handy breiter, damit „JJJJ“ ganz zu sehen ist */
+#inviteForm .form-row-3{grid-template-columns:1fr 1fr 1.25fr}
+@media (max-width:360px){#inviteForm .form-row-3{gap:8px} #inviteForm .form-row-3 input{padding-left:10px; padding-right:8px}}
+
