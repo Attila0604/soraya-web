@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v99`, `APP_VERSION` in `app.js` = `web-v99`).
+  `soraya-v100`, `APP_VERSION` in `app.js` = `web-v100`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -141,6 +141,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 - **Sternenbuch (30.12., v97):** In der Analyse steht über „Deine persönliche Analyse ist noch nicht erstellt“ ein goldenes Blender-Buch mit Sternbildern auf den Seiten, darüber dreht sich ein Stern, Funken steigen (`brand/buch-3d.webp` / `buch-bewegt.webp`, `#deutungBuch`, `deutungBuch(an)`; weg, sobald die Deutung da ist oder erstellt wird). Szene `soraya-landing/tools/blender/buch.py <ziel> <kante> <samples> [phase]`. Sonne/Mond/Aszendent-Karten ≤380 px: Wörter wie „ASZCENDENS“ passen ganz hinein.
 - **Deine Menschen mit Sternbild (30.12., v98):** Solange noch niemand angelegt ist, zeigt „Deine Menschen“ auf der Startseite ein Blender-Sternbild (großer Stern = du, zwei verbundene Goldsterne, ein dunkler Stern wartet mit Punktlinie; `brand/menschen-3d.webp`, `.menschen-3d`, schwebt sanft). Szene `soraya-landing/tools/blender/menschen.py <ziel> <breite> <samples>`.
 - **Gäste in Gold (30.12., v99):** Gäste sehen oben links eine Gold-Münze mit Mondsichel (`brand/kopf-mond.webp`, Klasse `.gast-med`, öffnet den Login), die Konto-Karte der Analyse zeigt ein goldenes Astrolabium, dessen Netz sich dreht (`brand/astrolab-3d.webp` / `astrolab-bewegt.webp`, `.gast-bild`; Szene `soraya-landing/tools/blender/astrolab.py <ziel> <kante> <samples> [phase]`), die Partner-Konto-Karte die Ringe (`ringe-3d.webp`, freigestellt, schwebt).
+- **HU „Fontos személyek“ (30.12., v100):** „Deine Menschen“ heißt auf Ungarisch „Fontos személyek“ (Attilas Wunsch), auch im Hinweis zum Partner-Vergleich.
 - **Teilen-Bilder in 3D (29.12., v80):** Story-Bilder nutzen die Blender-Bilder: Trio = 3D-Medaillons (`brand/zeichen-3d/<key>.webp`, 420 px,
   nur beim Teilen geladen), Partner = `ringe-3d.webp` + Prozent + Goldbalken, Jahr = `portal-3d.webp` über der Jahreszahl; fehlt ein Bild,
   wird die alte gezeichnete Fassung genommen.
