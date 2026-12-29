@@ -1192,7 +1192,9 @@ body.soraya-logged-out #horoscope .c58-period-tabs{display:none !important}
 body{font-variant-numeric:lining-nums}
 .stat b, .energy-ring strong, .compat strong, .invite-score strong, .c41-aspect-cards b, .syn-counts b, .c41-balance-row > b{font-variant-numeric:lining-nums tabular-nums}
 /* Big-Three: "ASZCENDENS"/"ASCENDENTE" passt in die Karte */
-.c4-big-three-grid .eyebrow{letter-spacing:.14em; font-size:11.5px; max-width:100%; overflow-wrap:anywhere}
+.c4-big-three-grid .eyebrow{letter-spacing:.14em; font-size:11.5px; max-width:100%; white-space:nowrap; overflow-wrap:normal}
+/* Lange Woerter (ASZCENDENS, ASCENDENTE) bekommen etwas engere Buchstaben statt einer zweiten Zeile (app.js eyebrowEinpassen) */
+.c4-big-three-grid .eyebrow.eng{letter-spacing:.04em}
 
 /* ============================================================
    Runde 4 (v38): Feinschliff
