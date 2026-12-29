@@ -1549,6 +1549,11 @@ body:not(.soraya-no-profile) #home .c54-hero-ribbon{margin-top:var(--s3)}
 .r5-energy-how-text{margin:0 0 var(--s1) !important; font-size:13.5px !important; line-height:1.55; color:var(--mist-dim)}
 .r5-energy-how-text b{color:var(--mist); font-weight:600}
 .c46-streak{border-top:0; padding-top:0}
+#dailyStreak{display:flex; align-items:center; gap:10px; font-size:12px !important; letter-spacing:.04em; color:var(--gold-soft) !important}
+.c46-streak .gestirn{flex:none; width:132px; height:44px; margin:-4px 0 -4px -6px; filter:drop-shadow(0 2px 8px rgba(233,170,80,.22))}
+.c46-streak.neuer-stern .gestirn{animation:sternNeu 1.6s ease-out .6s both}
+@keyframes sternNeu{0%{filter:drop-shadow(0 0 0 rgba(255,200,110,0)) brightness(.8)}40%{filter:drop-shadow(0 0 14px rgba(255,200,110,.7)) brightness(1.25)}100%{filter:drop-shadow(0 2px 8px rgba(233,170,80,.22))}}
+@media (prefers-reduced-motion: reduce){ .c46-streak.neuer-stern .gestirn{animation:none} }
 /* Kern-Karte: kleine Knöpfe oben rechts */
 .c4-kern-knoepfe .btn{min-height:36px; padding:0 13px; font-size:14px}
 /* Onboarding-Schritte: Text-Links statt drei Knöpfe */
@@ -1650,7 +1655,6 @@ body.soraya-logged-out.soraya-no-profile #home .page-title h2{font-size:28px; li
 .r5-today #dailyFocusText{font-size:14.5px; margin-top:2px}
 .r5-today-actions{display:flex; align-items:center; gap:var(--s4); margin-top:var(--s3)}
 .r5-today-actions .btn{flex:none}
-#dailyStreak{display:none !important}
 .r5-energy-info{margin-top:var(--s3)}
 
 /* Ruhige Zeilen statt Kachel-Raster (Horoskop + Partner) */
