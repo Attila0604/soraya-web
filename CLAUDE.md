@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v105`, `APP_VERSION` in `app.js` = `web-v105`).
+  `soraya-v106`, `APP_VERSION` in `app.js` = `web-v106`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -152,7 +152,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 - **Agent-Posts in Gold (30.12.):** Karussell-Folien zeigen statt flacher Zahlenkreise Gold-Münzen I–IV (`Soraya-Agent/bild3d/muenzen/<eins…vier>.webp`, `muenze_3d()`), Schlussfolie und Reel-Endkarte das 3D-Portal (`bild3d/portal-3d.webp`, 865 px, `portal_3d()`; fehlt es, bleibt das gezeichnete Zeichen). Versionen `bild-14` / `reel-44`. Szene `symbol_medaillon.py … vier`, Portal `objekte.py <ziel> 900 64 portal`.
 - **Landing-FAQ mit Münzen (30.12.):** jede Frage in „Gut zu wissen“ mit Gold-Münze (Geschenk, Sanduhr, Schild, Rad, Geräte; `soraya-landing/brand/faq/*.webp`, `.faq-med`), Fragetext im `<span data-t>` (Übersetzung bleibt), Pfeil rechts. Szene `symbol_medaillon.py … geschenk`. Ein kleines 3D-Portal oben auf den Agent-Bildern wurde getestet und verworfen (bei ~100 px dunkler/unschärfer als das gezeichnete Logo).
 - **Landing-Zeichenknöpfe (30.12.):** Auswahl „Dein Horoskop heute“ im Kopfbereich zeigt 3D-Medaillons (`brand/zeichen-3d/klein/`, 28 px, `.hh-med`, bei Ladefehler das Zeichen); 4 Spalten, damit lange Namen (Capricorno, Wassermann) ganz passen – vorher ragten sie bei 6 Spalten aus dem Bild.
-- **Landing ruhig am Handy (30.12.):** Neigen/Anheben der Kacheln (`.neigt`, `a.zk:hover`, `.zk:hover .zk-med`) nur mit Maus (`hover:hover` + `pointer:fine`) – am Handy sprangen die 12 Sternzeichen beim Wischen hin und her. Handy-Kacheln: Medaillon fest 44 px, Name darunter.
+- **Landing ruhig am Handy (30.12.):** Neigen/Anheben der Kacheln (`.neigt`, `a.zk:hover`, `.zk:hover .zk-med`) nur mit Maus (`hover:hover` + `pointer:fine`) – am Handy sprangen die 12 Sternzeichen beim Wischen hin und her. Gleiches in der App (v106): `neigeKarten()` nur mit Maus. Handy-Kacheln: Medaillon fest 44 px, Name darunter.
 - **Teilen-Bilder in 3D (29.12., v80):** Story-Bilder nutzen die Blender-Bilder: Trio = 3D-Medaillons (`brand/zeichen-3d/<key>.webp`, 420 px,
   nur beim Teilen geladen), Partner = `ringe-3d.webp` + Prozent + Goldbalken, Jahr = `portal-3d.webp` über der Jahreszahl; fehlt ein Bild,
   wird die alte gezeichnete Fassung genommen.

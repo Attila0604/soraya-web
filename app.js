@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v105";
+  const APP_VERSION = "web-v106";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2441,6 +2441,8 @@
   function neigeKarten() {
     const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still) return;
+    // nur mit Maus: am Handy kippten die Karten beim Wischen hin und her (30.12.)
+    if (!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches)) return;
     document.querySelectorAll(".c41-big-card, #jahrKarte").forEach((k) => {
       if (k.dataset.neigt) return;
       k.dataset.neigt = "1";
