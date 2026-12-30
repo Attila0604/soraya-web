@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v109`, `APP_VERSION` in `app.js` = `web-v109`).
+  `soraya-v110`, `APP_VERSION` in `app.js` = `web-v110`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -157,6 +157,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 - **Home-Münzen (30.12., v107):** „Was heute auf dich wirkt“ (Sternschnuppe) und „Deine Menschen“ (zwei Büsten) mit Gold-Münze vor dem Titel (`brand/home/<schnuppe|menschen>.webp`, `h4.mit-muenze`/`.titel-muenze`). Szene `symbol_medaillon.py … <schnuppe|menschen>`.
 - **Weitere Münzen (30.12., v108):** „Der Himmel heute“ (Fernrohr, `brand/home/himmel.webp`), Jahr „Monat für Monat“ (Mond im Kranz aus 12 Perlen, `brand/jahr/monate.webp`), Analyse „Deutung“ (Schreibfeder, `brand/analyse/feder.webp`). Szene `symbol_medaillon.py … <fernrohr|monate|feder>`.
 - **Start-Münzen + Storys (30.12., v109):** Schnellstart „Dein Kosmos in 10 Sekunden“ = Sonne+Mondsichel (`brand/home/kosmos.webp`), „Erste Schritte“ = Perlenweg (`schritte.webp`), App-Hinweise = Handy (`handy.webp`). **Agent-Storys wechseln täglich** (Attilas Wunsch, `bild-15`): nennt die Story ein Sternzeichen → 3D-Medaillon/3D-Element, sonst Symbol, jeden 4. Tag der echte Mond; Symbole als goldene 3D-Münzen aus Blender (`bild3d/symbole/<motiv>.webp`, alle 22 aus `symbole.MOTIVE`, `symbol_3d()`, `bild-16`, seit `bild-17` auch auf Feed-Titelbildern, seit `reel-45` als drehende Münze im Reel (`motive.Symbol`); Szene `symbol_medaillon.py … s_<motiv>`); Knopf rotiert (Horoskop gratis / Wie gut passt ihr? / Mondzeichen gratis / Frag Soraya, `STORY_KNOPF`, `story_tag()` in `medien.py`).
+- **Letzte flache Stellen (30.12., v110):** Trio-Leiste oben auf Home zeigt ☉/☾ als kleine 3D-Planeten (`trioGlyph()`, `.trio-pl`, AC bleibt Text); Partner-Kopf: Herz-Münze zwischen den Personen (`brand/partner/herz.webp`, aus Agent-Symbol `herz`), ohne gewählte Person die Münze „Person mit Plus“ (`person.webp`) statt „?“. Landing: Funktion Geburtshoroskop = 3D-Astrolabium (`brand/funktionen/astrolab.webp`), App-Bild im Funktionen-Bereich mit Medaillons (`.am-med`). Bewusst flach geblieben: Navigationsleiste unten, Marken-Logos (Instagram/TikTok/Facebook/Google Play), Glyphen im Radix-Rad (Fachdiagramm), kleines Logo oben links.
 - **Teilen-Bilder in 3D (29.12., v80):** Story-Bilder nutzen die Blender-Bilder: Trio = 3D-Medaillons (`brand/zeichen-3d/<key>.webp`, 420 px,
   nur beim Teilen geladen), Partner = `ringe-3d.webp` + Prozent + Goldbalken, Jahr = `portal-3d.webp` über der Jahreszahl; fehlt ein Bild,
   wird die alte gezeichnete Fassung genommen.

@@ -2118,3 +2118,6 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 #inviteForm .form-row-3{grid-template-columns:1fr 1fr 1.25fr}
 @media (max-width:360px){#inviteForm .form-row-3{gap:8px} #inviteForm .form-row-3 input{padding-left:10px; padding-right:8px}}
 
+/* v110: Trio-Leiste mit 3D-Sonne/-Mond, Herz-Muenze zwischen den Personen im Partner-Kopf */
+.c54-hero-ribbon .trio-pl{width:20px; height:20px; vertical-align:-5px; margin-right:1px; filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.c44-link-symbol .link-muenze{display:block; width:36px; height:36px; filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}

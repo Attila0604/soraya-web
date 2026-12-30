@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v109";
+  const APP_VERSION = "web-v110";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -2290,6 +2290,12 @@
   }
 
   // Partner-Kopf: 3D-Medaillon des Sonnenzeichens statt Anfangsbuchstaben (an Wechseltagen bleiben die Buchstaben)
+  // Trio-Leiste oben auf Home: Sonne/Mond als kleine 3D-Planeten aus Blender, AC bleibt Text
+  function trioGlyph(g) {
+    const k = { "☉": "sun", "☾": "moon" }[g];
+    return k ? '<img class="trio-pl" src="/brand/planeten/' + k + '.webp" alt="' + g + '" width="20" height="20" decoding="async">' : escapeHtml(g);
+  }
+
   function orbMedaillon(id, key, ersatz) {
     const node = $(id); if (!node) return;
     if (!key) { node.classList.remove("hat-med"); delete node.dataset.med; node.textContent = ersatz; return; }
@@ -2333,6 +2339,11 @@
     const pid = select && select.value;
     const pers = pid ? (serverPeople || readPeopleCache() || []).find((x) => x && String(x.id) === String(pid)) : null;
     orbMedaillon("synBInitial", pers ? sonnenKeyAusDatum(pers.birth_date) || "" : "", initials(partner, "?"));
+    const bNode = $("synBInitial");
+    if (!pers && bNode) {   // noch niemand gewaehlt: Gold-Muenze mit Person statt "?"/Kuerzel
+      bNode.dataset.med = "person"; bNode.classList.add("hat-med");
+      bNode.innerHTML = '<img src="/brand/partner/person.webp" alt="" width="64" height="64" decoding="async">';
+    }
     setText("synBName", partner);
     if ($("synPersonDelete")) $("synPersonDelete").hidden = !(select && select.value);
   }
@@ -2736,7 +2747,7 @@
     if (ribbon) {
       ribbon.innerHTML = [["☉", sun], ["☾", moon], asc ? [t("AC"), asc] : null]
         .filter(Boolean)
-        .map(([glyph, sign], i) => '<span style="--i:' + i + '"><b>' + escapeHtml(glyph) + "</b> " + escapeHtml(sign) + "</span>")
+        .map(([glyph, sign], i) => '<span style="--i:' + i + '"><b>' + trioGlyph(glyph) + "</b> " + escapeHtml(sign) + "</span>")
         .join("");
       const kennung = ribbon.textContent;
       if (!ribbon.classList.contains("is-personal") || ribbon.dataset.trio !== kennung) {
@@ -4089,7 +4100,7 @@
     const ribbon = $("heroRibbon");
     if (!getCurrentPersonId()) setText("heroSub", t("Das verraten Sonne und Mond über dich – und so wird dein Tag heute."));
     if (ribbon && !getCurrentPersonId()) {
-      ribbon.innerHTML = "<span><b>☉</b> " + escapeHtml(signDisplay(sun)) + "</span><span><b>☾</b> " + escapeHtml(signDisplay(moon)) + "</span>";
+      ribbon.innerHTML = "<span><b>" + trioGlyph("☉") + "</b> " + escapeHtml(signDisplay(sun)) + "</span><span><b>" + trioGlyph("☾") + "</b> " + escapeHtml(signDisplay(moon)) + "</span>";
       ribbon.classList.add("is-personal");
     }
 
