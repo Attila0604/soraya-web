@@ -2121,3 +2121,9 @@ picture.bewegt.kugel img{mix-blend-mode:normal}
 /* v110: Trio-Leiste mit 3D-Sonne/-Mond, Herz-Muenze zwischen den Personen im Partner-Kopf */
 .c54-hero-ribbon .trio-pl{width:20px; height:20px; vertical-align:-5px; margin-right:1px; filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
 .c44-link-symbol .link-muenze{display:block; width:36px; height:36px; filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+
+/* v111: Gold-Münzen statt ♡/◆/✦ in Knöpfen und Monaten */
+.knopf-muenze{width:20px;height:20px;flex:none;vertical-align:-5px;margin-right:6px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.btn:has(.knopf-muenze){display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn .knopf-muenze{margin-right:0}
+.monat-muenze{width:18px;height:18px;vertical-align:-4px;margin-right:6px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}

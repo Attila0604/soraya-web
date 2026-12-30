@@ -611,6 +611,8 @@ window.SORAYA_STRINGS.en = {
   "◈ Verbindung ist aktiv.": "◈ Connection is active.",
   "◈ Zweite Person gespeichert.\nName: {name}": "◈ Second person saved.\nName: {name}",
   "☾ Transite": "☾ Transits",
+  "Einladen": "Invite",
+  "Einladungslink teilen": "Share invite link",
   "♡ Einladen": "♡ Invite",
   "♡ Einladungslink teilen": "♡ Share invite link",
   "♡ Synastrie": "♡ Synastry",

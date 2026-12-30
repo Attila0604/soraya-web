@@ -611,6 +611,8 @@ window.SORAYA_STRINGS.it = {
   "◈ Verbindung ist aktiv.": "◈ La connessione è attiva.",
   "◈ Zweite Person gespeichert.\nName: {name}": "◈ Seconda persona salvata.\nNome: {name}",
   "☾ Transite": "☾ Transiti",
+  "Einladen": "Invita",
+  "Einladungslink teilen": "Condividi il link d'invito",
   "♡ Einladen": "♡ Invita",
   "♡ Einladungslink teilen": "♡ Condividi il link d'invito",
   "♡ Synastrie": "♡ Sinastria",

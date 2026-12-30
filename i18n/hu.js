@@ -611,6 +611,8 @@ window.SORAYA_STRINGS.hu = {
   "◈ Verbindung ist aktiv.": "◈ A kapcsolat aktív.",
   "◈ Zweite Person gespeichert.\nName: {name}": "◈ A második személy elmentve.\nNév: {name}",
   "☾ Transite": "☾ Tranzitok",
+  "Einladen": "Meghívás",
+  "Einladungslink teilen": "Meghívólink megosztása",
   "♡ Einladen": "♡ Meghívás",
   "♡ Einladungslink teilen": "♡ Meghívólink megosztása",
   "♡ Synastrie": "♡ Szinasztria",

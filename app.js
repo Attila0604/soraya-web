@@ -51,7 +51,7 @@
   let lastSkyTodayAt = 0;
   let skyToday = null;
   let chatBusy = false;
-  const APP_VERSION = "web-v110";
+  const APP_VERSION = "web-v111";
   let chartCache = { personId: null, json: null };
   let sb = null;
   let homeSkyTimer = null;
@@ -118,7 +118,7 @@
     if (!node) return;
     node.classList.remove("ok", "bad");
     if (type) node.classList.add(type);
-    node.textContent = typeof text === "string" ? text : JSON.stringify(text, null, 2);
+    node.textContent = typeof text === "string" ? text.replace(/^◈\s*/, "") : JSON.stringify(text, null, 2);
   }
 
   function friendlyError(error, fallback) {
@@ -3233,8 +3233,8 @@
         + `<span class="r7-wort">${e(m.wort || "")}</span><span class="r7-dots" aria-hidden="true">${jahrPunkte(w.liebe)}</span></summary>`
         + `<p class="r7-himmel">${e(m.himmel || "")}</p>`
         + (m.bezug ? `<p class="r7-bezug">${e(m.bezug)}</p>` : "")
-        + `<p><b>♡ ${e(t("Liebe & Familie"))}</b> ${e(m.liebe || "")}</p><p><b>◆ ${e(t("Arbeit & Geld"))}</b> ${e(m.arbeit || "")}</p>`
-        + `<p class="r7-tipp"><b>✦ ${e(t("Für dich"))}</b> ${e(m.tipp || "")}</p>`
+        + `<p><b><img class="monat-muenze" src="/brand/bereiche/liebe.webp?v=2" alt="" width="18" height="18" decoding="async">${e(t("Liebe & Familie"))}</b> ${e(m.liebe || "")}</p><p><b><img class="monat-muenze" src="/brand/bereiche/beruf.webp?v=2" alt="" width="18" height="18" decoding="async">${e(t("Arbeit & Geld"))}</b> ${e(m.arbeit || "")}</p>`
+        + `<p class="r7-tipp"><b><img class="monat-muenze" src="/brand/bereiche/fokus.webp?v=2" alt="" width="18" height="18" decoding="async">${e(t("Für dich"))}</b> ${e(m.tipp || "")}</p>`
         + `<p class="r7-tag">${e(t("Besonderer Tag"))}: <b>${e(m.tag || "")}</b></p>`
         + `<p class="r7-werte">${e(t("Liebe"))} ${jahrPunkte(w.liebe)} · ${e(t("Arbeit"))} ${jahrPunkte(w.arbeit)} · ${e(t("Energie"))} ${jahrPunkte(w.energie)}</p></details>`;
     }).join("");
