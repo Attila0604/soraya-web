@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v106`, `APP_VERSION` in `app.js` = `web-v106`).
+  `soraya-v107`, `APP_VERSION` in `app.js` = `web-v107`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -154,6 +154,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 - **Landing-Zeichenknöpfe (30.12.):** Auswahl „Dein Horoskop heute“ im Kopfbereich zeigt 3D-Medaillons (`brand/zeichen-3d/klein/`, 28 px, `.hh-med`, bei Ladefehler das Zeichen); 4 Spalten, damit lange Namen (Capricorno, Wassermann) ganz passen – vorher ragten sie bei 6 Spalten aus dem Bild.
 - **Landing ruhig am Handy (30.12.):** Neigen/Anheben der Kacheln (`.neigt`, `a.zk:hover`, `.zk:hover .zk-med`) nur mit Maus (`hover:hover` + `pointer:fine`) – am Handy sprangen die 12 Sternzeichen beim Wischen hin und her. Gleiches in der App (v106): `neigeKarten()` nur mit Maus. Handy-Kacheln: Medaillon fest 44 px, Name darunter.
 - **Landing „Probier es“ mit Münzen (30.12.):** Karten „Dein Sonnen- & Mondzeichen“ (Sonne + Mondsichel, `symbol_medaillon.py … sonnemond`) und „Dein Tageshoroskop heute“ (Sonne am Horizont) mit Gold-Münze vor dem Titel (`soraya-landing/brand/probier/*.webp`, `h3.mit-muenze` + `.t-muenze`).
+- **Home-Münzen (30.12., v107):** „Was heute auf dich wirkt“ (Sternschnuppe) und „Deine Menschen“ (zwei Büsten) mit Gold-Münze vor dem Titel (`brand/home/<schnuppe|menschen>.webp`, `h4.mit-muenze`/`.titel-muenze`). Szene `symbol_medaillon.py … <schnuppe|menschen>`.
 - **Teilen-Bilder in 3D (29.12., v80):** Story-Bilder nutzen die Blender-Bilder: Trio = 3D-Medaillons (`brand/zeichen-3d/<key>.webp`, 420 px,
   nur beim Teilen geladen), Partner = `ringe-3d.webp` + Prozent + Goldbalken, Jahr = `portal-3d.webp` über der Jahreszahl; fehlt ein Bild,
   wird die alte gezeichnete Fassung genommen.
