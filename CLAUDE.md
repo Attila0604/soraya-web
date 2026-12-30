@@ -49,7 +49,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 
 - Statisches Vanilla-JS: `index.html`, `app.js` (Hauptlogik), `soraya.css`, Module `c58…c75-*.js`,
   `sw.js` (Service Worker, network-first; **bei jeder Änderung `CACHE_VERSION` erhöhen**, aktuell
-  `soraya-v108`, `APP_VERSION` in `app.js` = `web-v108`).
+  `soraya-v109`, `APP_VERSION` in `app.js` = `web-v109`).
 - Ungarischer Artikel vor eingesetzten Wörtern: `{az:sign}` in `i18n/hu.js` ergibt „az Oroszlán“ / „a Rák“ (`i18n.js`).
 - i18n: deutsche Quelltexte sind die Schlüssel; Übersetzungen in `i18n/en.js`, `i18n/hu.js`, `i18n/it.js`
   (je ~644 Einträge), `t()` in `app.js`, `i18n.js` blendet die Seite bis zur Übersetzung aus (kein Flackern).
@@ -156,6 +156,7 @@ weiterarbeiten kann. Es gilt für alle fünf Repos (siehe unten). Stand: Oktober
 - **Landing „Probier es“ mit Münzen (30.12.):** Karten „Dein Sonnen- & Mondzeichen“ (Sonne + Mondsichel, `symbol_medaillon.py … sonnemond`) und „Dein Tageshoroskop heute“ (Sonne am Horizont) mit Gold-Münze vor dem Titel (`soraya-landing/brand/probier/*.webp`, `h3.mit-muenze` + `.t-muenze`).
 - **Home-Münzen (30.12., v107):** „Was heute auf dich wirkt“ (Sternschnuppe) und „Deine Menschen“ (zwei Büsten) mit Gold-Münze vor dem Titel (`brand/home/<schnuppe|menschen>.webp`, `h4.mit-muenze`/`.titel-muenze`). Szene `symbol_medaillon.py … <schnuppe|menschen>`.
 - **Weitere Münzen (30.12., v108):** „Der Himmel heute“ (Fernrohr, `brand/home/himmel.webp`), Jahr „Monat für Monat“ (Mond im Kranz aus 12 Perlen, `brand/jahr/monate.webp`), Analyse „Deutung“ (Schreibfeder, `brand/analyse/feder.webp`). Szene `symbol_medaillon.py … <fernrohr|monate|feder>`.
+- **Start-Münzen (30.12., v109):** Schnellstart „Dein Kosmos in 10 Sekunden“ (Sonne + Mondsichel wie auf der Landing, `brand/home/kosmos.webp`), „Erste Schritte“ (Perlenweg zum Stern, `brand/home/schritte.webp`), Hinweise „Soraya als App“ iPhone/Android (Handy mit Stern, `brand/home/handy.webp`). Szene `symbol_medaillon.py … <pfad|handy>`.
 - **Teilen-Bilder in 3D (29.12., v80):** Story-Bilder nutzen die Blender-Bilder: Trio = 3D-Medaillons (`brand/zeichen-3d/<key>.webp`, 420 px,
   nur beim Teilen geladen), Partner = `ringe-3d.webp` + Prozent + Goldbalken, Jahr = `portal-3d.webp` über der Jahreszahl; fehlt ein Bild,
   wird die alte gezeichnete Fassung genommen.
